@@ -1,5 +1,8 @@
-/** @type {import('next').NextConfig} */
+﻿/** @type {import('next').NextConfig} */
 const nextConfig = {
+  outputFileTracingIncludes: {
+    "/**": ["./src/data/data.json"],
+  },
   images: {
     unoptimized: true,
     remotePatterns: [
