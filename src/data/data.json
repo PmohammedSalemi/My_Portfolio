@@ -1,0 +1,1604 @@
+{
+  "siteConfig": {
+    "defaultLanguage": "ar",
+    "defaultTheme": "dark",
+    "profileImage": "/api/media/profile.jpg?v=1798064755796",
+    "useCustomCvFile": false,
+    "customCvPath": "/cv.pdf",
+    "copyrightYear": "2026",
+    "contactFormEndpoint": "https://formsubmit.co/ajax/pmohammadsalemi@gmail.com"
+  },
+  "personalInfo": {
+    "name": {
+      "ar": "محمد عبده السالمي",
+      "en": "Mohammed Abdo Al-Salmi"
+    },
+    "shortName": {
+      "ar": "محمد السالمي",
+      "en": "Mohammed Al-Salmi"
+    },
+    "brandMark": "M.AL-SALMI",
+    "major": {
+      "ar": "علوم الحاسب",
+      "en": "Computer Science"
+    },
+    "jobTitle": {
+      "ar": "أخصائي علوم حاسب | مطوّر ومصمم ويب |مطور تطبيقات فلاتر",
+      "en": "Computer Science Specialist | Web Developer & Designer | Tech Entrepreneur"
+    },
+    "location": {
+      "ar": "الرياض، المملكة العربية السعودية",
+      "en": "Riyadh, Saudi Arabia"
+    },
+    "googleMapsUrl": "https://www.google.com/maps/place/Riyadh,+Saudi+Arabia",
+    "email": "pmohammadsalemi@gmail.com",
+    "whatsappDisplay": "+966501063909",
+    "whatsappNumber": "966501063909",
+    "socials": {
+      "github": {
+        "url": "https://github.com/PmohammedSalemi",
+        "handle": "https://github.com/PmohammedSalemi",
+        "isPlaceholder": false
+      },
+      "linkedin": {
+        "url": "https://www.linkedin.com/in/mohammed-abdo-al-salmi-125437458",
+        "handle": "linkedin.com/in/mohammed-abdo-al-salmi-125437458",
+        "isPlaceholder": false
+      },
+      "instagram": {
+        "url": "https://instagram.com/mhmdbdhlslmy5",
+        "handle": "@mhmdbdhlslmy5",
+        "isPlaceholder": false
+      },
+      "x": {
+        "url": "https://x.com/YOUR_X_USERNAME",
+        "handle": "@YOUR_X_USERNAME",
+        "isPlaceholder": true
+      },
+      "snapchat": {
+        "url": "https://www.snapchat.com/add/YOUR_SNAPCHAT_USERNAME",
+        "handle": "@YOUR_SNAPCHAT_USERNAME",
+        "isPlaceholder": true
+      },
+      "whatsapp": {
+        "url": "https://wa.me/966501063909",
+        "handle": "+966501063909",
+        "isPlaceholder": false
+      },
+      "email": {
+        "url": "mailto:pmohammadsalemi@gmail.com",
+        "handle": "pmohammadsalemi@gmail.com",
+        "isPlaceholder": false
+      }
+    }
+  },
+  "skillCategories": [
+    {
+      "id": "flutter",
+      "file": "flutter.dart",
+      "accent": "cyan",
+      "title": {
+        "ar": "تطوير تطبيقات Flutter",
+        "en": "Flutter App Development"
+      },
+      "skills": [
+        {
+          "name": {
+            "ar": "تطوير تطبيقات فلاتر",
+            "en": "Flutter"
+          },
+          "level": 94
+        },
+        {
+          "name": {
+            "ar": "لغة دارت",
+            "en": "Dart"
+          },
+          "level": 88
+        },
+        {
+          "name": {
+            "ar": "تصميم Material & واجهات الجوال",
+            "en": "Material Design & Mobile UI"
+          },
+          "level": 92
+        },
+        {
+          "name": {
+            "ar": "التخزين المحلي بدون إنترنت (SQLite / Hive)",
+            "en": "Offline Storage (SQLite / Hive)"
+          },
+          "level": 90
+        }
+      ]
+    },
+    {
+      "id": "web",
+      "file": "frontend.tsx",
+      "accent": "blue",
+      "title": {
+        "ar": "تطوير الويب",
+        "en": "Web Development"
+      },
+      "skills": [
+        {
+          "name": {
+            "ar": "نكست جي إس",
+            "en": "Next.js"
+          },
+          "level": 88
+        },
+        {
+          "name": {
+            "ar": "ريأكت جي إس",
+            "en": "React.js"
+          },
+          "level": 86
+        },
+        {
+          "name": {
+            "ar": "تطوير واجهات HTML5 / CSS3",
+            "en": "HTML5 / CSS3"
+          },
+          "level": 94
+        },
+        {
+          "name": {
+            "ar": "Tailwind CSS وتصميم متجاوب",
+            "en": "Tailwind CSS & Responsive Design"
+          },
+          "level": 93
+        },
+        {
+          "name": {
+            "ar": "دعم العربية RTL والإنجليزية LTR",
+            "en": "Bilingual RTL / LTR Systems"
+          },
+          "level": 95
+        }
+      ]
+    },
+    {
+      "id": "uiux",
+      "file": "ui_ux.fig",
+      "accent": "gold",
+      "title": {
+        "ar": "تصميم واجهات وتجربة المستخدم UI/UX",
+        "en": "UI/UX Design"
+      },
+      "skills": [
+        {
+          "name": {
+            "ar": "فيجما (Figma)",
+            "en": "Figma"
+          },
+          "level": 88
+        },
+        {
+          "name": {
+            "ar": "نماذج تفاعلية وتجربة المستخدم",
+            "en": "Prototyping & User Flows"
+          },
+          "level": 86
+        },
+        {
+          "name": {
+            "ar": "تصميم أنظمة واجهات متكاملة",
+            "en": "Design Systems"
+          },
+          "level": 85
+        }
+      ]
+    },
+    {
+      "id": "graphic",
+      "file": "design.studio",
+      "accent": "cyan",
+      "title": {
+        "ar": "التصميم الجرافيكي",
+        "en": "Graphic Design"
+      },
+      "skills": [
+        {
+          "name": {
+            "ar": "أدوبي فوتوشوب",
+            "en": "Adobe Photoshop"
+          },
+          "level": 88
+        },
+        {
+          "name": {
+            "ar": "أدوبي إليستريتور",
+            "en": "Adobe Illustrator"
+          },
+          "level": 80
+        },
+        {
+          "name": {
+            "ar": "تصميم الهويات البصرية واللوحات الإعلانية",
+            "en": "Branding & Signage Design"
+          },
+          "level": 90
+        }
+      ]
+    },
+    {
+      "id": "data_bi",
+      "file": "analytics.pbix",
+      "accent": "gold",
+      "title": {
+        "ar": "تحليل البيانات وذكاء الأعمال",
+        "en": "Data Analysis & BI"
+      },
+      "skills": [
+        {
+          "name": {
+            "ar": "باور بي آي (Power BI)",
+            "en": "Power BI"
+          },
+          "level": 92
+        },
+        {
+          "name": {
+            "ar": "DAX و Power Query",
+            "en": "DAX & Power Query"
+          },
+          "level": 87
+        },
+        {
+          "name": {
+            "ar": "مايكروسوفت إكسل وتحليل البيانات",
+            "en": "Microsoft Excel Analytics"
+          },
+          "level": 95
+        },
+        {
+          "name": {
+            "ar": "تصميم لوحات المؤشرات والتقارير",
+            "en": "Interactive Dashboards & KPIs"
+          },
+          "level": 92
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "file": "ai_stack.prompt",
+      "accent": "blue",
+      "title": {
+        "ar": "أدوات الذكاء الاصطناعي",
+        "en": "AI Tools"
+      },
+      "skills": [
+        {
+          "name": {
+            "ar": "أدوات الذكاء الاصطناعي (ChatGPT / AI)",
+            "en": "ChatGPT / AI Tools"
+          },
+          "level": 95
+        },
+        {
+          "name": {
+            "ar": "هندسة الأوامر",
+            "en": "Prompt Engineering"
+          },
+          "level": 93
+        },
+        {
+          "name": {
+            "ar": "جوجل أنتيجرافيتي",
+            "en": "Google Antigravity"
+          },
+          "level": 95
+        },
+        {
+          "name": {
+            "ar": "برمجيات كلود (Claude Code)",
+            "en": "Claude Code"
+          },
+          "level": 92
+        }
+      ]
+    },
+    {
+      "id": "databases",
+      "file": "databases.sql",
+      "accent": "cyan",
+      "title": {
+        "ar": "قواعد البيانات",
+        "en": "Databases"
+      },
+      "skills": [
+        {
+          "name": {
+            "ar": "قواعد بيانات ماي إس كيو إل",
+            "en": "MySQL"
+          },
+          "level": 85
+        },
+        {
+          "name": {
+            "ar": "إس كيو لايت",
+            "en": "SQLite"
+          },
+          "level": 92
+        },
+        {
+          "name": {
+            "ar": "فايربيس (Firebase)",
+            "en": "Firebase"
+          },
+          "level": 85
+        }
+      ]
+    },
+    {
+      "id": "languages",
+      "file": "languages.code",
+      "accent": "blue",
+      "title": {
+        "ar": "لغات البرمجة",
+        "en": "Programming Languages"
+      },
+      "skills": [
+        {
+          "name": {
+            "ar": "بايثون",
+            "en": "Python"
+          },
+          "level": 97
+        },
+        {
+          "name": {
+            "ar": "جافا سكريبت",
+            "en": "JavaScript"
+          },
+          "level": 95
+        },
+        {
+          "name": {
+            "ar": "سي بلس بلس",
+            "en": "C++"
+          },
+          "level": 91
+        },
+        {
+          "name": {
+            "ar": "سي شارب",
+            "en": "C#"
+          },
+          "level": 85
+        },
+        {
+          "name": {
+            "ar": "دارت",
+            "en": "Dart"
+          },
+          "level": 88
+        }
+      ]
+    },
+    {
+      "id": "pm",
+      "file": "projects.plan",
+      "accent": "gold",
+      "title": {
+        "ar": "إدارة المشاريع",
+        "en": "Project Management"
+      },
+      "skills": [
+        {
+          "name": {
+            "ar": "تخطيط وتنظيم المشاريع التقنية",
+            "en": "Project Planning & Delivery"
+          },
+          "level": 88
+        },
+        {
+          "name": {
+            "ar": "التنسيق مع العملاء وفهم المتطلبات",
+            "en": "Requirements & Stakeholder Mgmt"
+          },
+          "level": 94
+        },
+        {
+          "name": {
+            "ar": "متابعة الجودة والالتزام بالمواعيد",
+            "en": "Quality Assurance & Deadlines"
+          },
+          "level": 91
+        }
+      ]
+    },
+    {
+      "id": "marketing",
+      "file": "content.media",
+      "accent": "cyan",
+      "title": {
+        "ar": "التسويق وصناعة المحتوى",
+        "en": "Marketing & Content Creation"
+      },
+      "skills": [
+        {
+          "name": {
+            "ar": "محتوى منصات التواصل الاجتماعي",
+            "en": "Social Media Content"
+          },
+          "level": 88
+        },
+        {
+          "name": {
+            "ar": "تصميم المواد التسويقية والإعلانية",
+            "en": "Advertising & Promo Visuals"
+          },
+          "level": 90
+        },
+        {
+          "name": {
+            "ar": "كتابة وتنظيم المحتوى الرقمي",
+            "en": "Digital Copywriting"
+          },
+          "level": 82
+        }
+      ]
+    },
+    {
+      "id": "business",
+      "file": "business.strategy",
+      "accent": "gold",
+      "title": {
+        "ar": "مهارات الأعمال والقيادة",
+        "en": "Business & Leadership"
+      },
+      "skills": [
+        {
+          "name": {
+            "ar": "قيادة الفريق",
+            "en": "Team Leadership"
+          },
+          "level": 97
+        },
+        {
+          "name": {
+            "ar": "التواصل مع العملاء",
+            "en": "Client Communication"
+          },
+          "level": 95
+        },
+        {
+          "name": {
+            "ar": "ريادة الأعمال التقنية",
+            "en": "Tech Entrepreneurship"
+          },
+          "level": 90
+        }
+      ]
+    }
+  ],
+  "masteredTools": [
+    {
+      "id": "tool-1798114244849",
+      "name": {
+        "ar": "Flutter",
+        "en": "Flutter"
+      },
+      "code": "TL",
+      "color": "#13B9FD",
+      "iconType": "image",
+      "iconName": "code2",
+      "imageUrl": "/api/media/uploads/1798114401523-2bbdba210b3f.jpg",
+      "skillGroupIds": [
+        "flutter"
+      ]
+    },
+    {
+      "id": "tool-1798114921816",
+      "name": {
+        "ar": "Visual Studio",
+        "en": "Visual Studio"
+      },
+      "code": "TL",
+      "color": "#5C2D91",
+      "iconType": "image",
+      "iconName": "code2",
+      "imageUrl": "/api/media/uploads/1798114930683-b87f6c6b0253.png",
+      "skillGroupIds": [
+        "languages",
+        "flutter"
+      ]
+    },
+    {
+      "id": "tool-8",
+      "name": {
+        "ar": "Antigravity",
+        "en": "Antigravity"
+      },
+      "code": "AG",
+      "color": "#F5C451",
+      "iconType": "code",
+      "iconName": "sparkles",
+      "imageUrl": "",
+      "skillGroupIds": [
+        "ai"
+      ]
+    },
+    {
+      "id": "tool-1798114581128",
+      "name": {
+        "ar": "Power BI",
+        "en": "Power BI"
+      },
+      "code": "TL",
+      "color": "#F2C811",
+      "iconType": "image",
+      "iconName": "code2",
+      "imageUrl": "/api/media/uploads/1798114594982-2a9952ab55d9.jpg",
+      "skillGroupIds": [
+        "data_bi"
+      ]
+    },
+    {
+      "id": "tool-12",
+      "name": {
+        "ar": "Figma",
+        "en": "Figma"
+      },
+      "code": "FG",
+      "color": "#A259FF",
+      "iconType": "code",
+      "iconName": "figma",
+      "imageUrl": "",
+      "skillGroupIds": [
+        "uiux"
+      ]
+    },
+    {
+      "id": "tool-5",
+      "name": {
+        "ar": "Python",
+        "en": "Python"
+      },
+      "code": "PY",
+      "color": "#3776AB",
+      "iconType": "code",
+      "iconName": "terminal",
+      "imageUrl": "",
+      "skillGroupIds": [
+        "languages"
+      ]
+    },
+    {
+      "id": "tool-7",
+      "name": {
+        "ar": "VS Code",
+        "en": "VS Code"
+      },
+      "code": "VS",
+      "color": "#007ACC",
+      "iconType": "code",
+      "iconName": "code2",
+      "imageUrl": "",
+      "skillGroupIds": [
+        "web",
+        "flutter",
+        "languages"
+      ]
+    },
+    {
+      "id": "tool-1798115386337",
+      "name": {
+        "ar": "Photoshop",
+        "en": "Photoshop"
+      },
+      "code": "TL",
+      "color": "#31A8FF",
+      "iconType": "image",
+      "iconName": "code2",
+      "imageUrl": "/api/media/uploads/1798115412919-92ce4b79add2.jpg",
+      "skillGroupIds": [
+        "graphic",
+        "marketing"
+      ]
+    },
+    {
+      "id": "tool-1",
+      "name": {
+        "ar": "Next.js",
+        "en": "Next.js"
+      },
+      "code": "NX",
+      "color": "#FFFFFF",
+      "iconType": "code",
+      "iconName": "globe",
+      "imageUrl": "",
+      "skillGroupIds": [
+        "web"
+      ]
+    },
+    {
+      "id": "tool-2",
+      "name": {
+        "ar": "React",
+        "en": "React"
+      },
+      "code": "RE",
+      "color": "#61DAFB",
+      "iconType": "code",
+      "iconName": "blocks",
+      "imageUrl": "",
+      "skillGroupIds": [
+        "web"
+      ]
+    },
+    {
+      "id": "tool-1798115350257",
+      "name": {
+        "ar": "Illustrator",
+        "en": "Illustrator"
+      },
+      "code": "TL",
+      "color": "#FF9A00",
+      "iconType": "image",
+      "iconName": "code2",
+      "imageUrl": "/api/media/uploads/1798115382032-14132eda9371.jpg",
+      "skillGroupIds": [
+        "graphic",
+        "marketing"
+      ]
+    },
+    {
+      "id": "tool-3",
+      "name": {
+        "ar": "Tailwind CSS",
+        "en": "Tailwind"
+      },
+      "code": "TW",
+      "color": "#38BDF8",
+      "iconType": "code",
+      "iconName": "palette",
+      "imageUrl": "",
+      "skillGroupIds": [
+        "web",
+        "uiux"
+      ]
+    },
+    {
+      "id": "tool-4",
+      "name": {
+        "ar": "JavaScript",
+        "en": "JavaScript"
+      },
+      "code": "JS",
+      "color": "#F7DF1E",
+      "iconType": "code",
+      "iconName": "braces",
+      "imageUrl": "",
+      "skillGroupIds": [
+        "languages",
+        "web"
+      ]
+    },
+    {
+      "id": "tool-6",
+      "name": {
+        "ar": "Git & GitHub",
+        "en": "Git & GitHub"
+      },
+      "code": "GH",
+      "color": "#E2E8F0",
+      "iconType": "code",
+      "iconName": "gitbranch",
+      "imageUrl": "",
+      "skillGroupIds": [
+        "pm",
+        "business"
+      ]
+    },
+    {
+      "id": "tool-9",
+      "name": {
+        "ar": "Cursor",
+        "en": "Cursor"
+      },
+      "code": "CR",
+      "color": "#60A5FA",
+      "iconType": "code",
+      "iconName": "bot",
+      "imageUrl": "",
+      "skillGroupIds": [
+        "ai"
+      ]
+    },
+    {
+      "id": "tool-1798114618625",
+      "name": {
+        "ar": "SQL",
+        "en": "SQL"
+      },
+      "code": "TL",
+      "color": "#00758F",
+      "iconType": "image",
+      "iconName": "code2",
+      "imageUrl": "/api/media/uploads/1798114790123-1290b48b7476.jpg",
+      "skillGroupIds": [
+        "databases",
+        "data_bi"
+      ]
+    },
+    {
+      "id": "tool-10",
+      "name": {
+        "ar": "Lovable",
+        "en": "Lovable"
+      },
+      "code": "LV",
+      "color": "#EC4899",
+      "iconType": "code",
+      "iconName": "zap",
+      "imageUrl": "",
+      "skillGroupIds": [
+        "ai",
+        "web"
+      ]
+    },
+    {
+      "id": "tool-11",
+      "name": {
+        "ar": "Bolt",
+        "en": "Bolt"
+      },
+      "code": "BT",
+      "color": "#22D3EE",
+      "iconType": "code",
+      "iconName": "rocket",
+      "imageUrl": "",
+      "skillGroupIds": [
+        "ai",
+        "web"
+      ]
+    }
+  ],
+  "experiences": [
+    {
+      "id": "exp-1798067047299",
+      "date": {
+        "ar": "2020 - 2023",
+        "en": "2020 - 2023"
+      },
+      "role": {
+        "ar": "باحث وطالب متخصص في علوم الحاسب",
+        "en": "Researcher and Computer Science Specialist Student"
+      },
+      "company": {
+        "ar": "جامعة ذمار - كلية الحاسبات والمعلوماتية",
+        "en": "Dhamar University - Faculty of Computers and Informatics"
+      },
+      "description": {
+        "ar": "التعمق في الخوارزميات وهياكل البيانات وقواعد البيانات وهندسة البرمجيات، وتنفيذ مشاريع عملية باستخدام Python و Java و C++. التخرج بتقدير جيد جداً 87% مع مشاريع تطبيقية في البرمجة وتحليل البيانات.",
+        "en": "Deep dive into algorithms, data structures, databases and software engineering, implementing practical projects using Python, Java and C++. Graduated with Very Good grade 87% with applied projects in programming and data analysis."
+      },
+      "achievements": {
+        "ar": [
+          "- التخرج بتقدير جيد جداً بنسبة 87%",
+          "- تنفيذ مشاريع عملية باستخدام Python و Java و C++",
+          "- إتقان الخوارزميات وهياكل البيانات وقواعد البيانات وهندسة البرمجيات",
+          "- الحصول على دبلوم حاسوب ودبلوم سكرتارية ودبلوم لغة إنجليزية خلال فترة الدراسة"
+        ],
+        "en": [
+          "- Graduated with Very Good grade 87%",
+          "- Implemented practical projects using Python, Java and C++",
+          "- Mastered algorithms, data structures, databases and software engineering",
+          "- Obtained Computer Diploma, Secretarial Diploma and English Language Diploma during study period"
+        ]
+      }
+    },
+    {
+      "id": "exp-1798066896426",
+      "date": {
+        "ar": "2021 - 2023",
+        "en": "2021 - 2023"
+      },
+      "role": {
+        "ar": "مطور تطبيقات ومصمم جرافيك",
+        "en": "App Developer & Graphic Designer"
+      },
+      "company": {
+        "ar": "لمسة فن للدعاية والإعلان - يريم",
+        "en": "Lamsat Fan for Advertising - Yarim"
+      },
+      "description": {
+        "ar": "تصميم المواد التسويقية ومحتوى منصات التواصل الاجتماعي باستخدام Photoshop,اليستريتور",
+        "en": "Designing marketing materials and social media content using Photoshop and Illustrator"
+      },
+      "achievements": {
+        "ar": [
+          "- تنفيذ أكثر من 443 مشروع دعاية وتصميم وطباعة",
+          "- خدمة أكثر من 638 عميل في بريم وإب، بمعدل 7-15 طلب ينجز يومياً",
+          "- قيادة فريق التصميم والتنسيق مع العملاء لفهم متطلباتهم وتنفيذها بدقة",
+          "- تصميم لوحات محلات مضيئة وشعارات ومحتوى سوشيال ميديا ناجح"
+        ],
+        "en": [
+          "- Executed more than 443 advertising, design and printing projects",
+          "- Served more than 638 clients in Buraim and Ibb, with 7-15 orders completed daily",
+          "- Led the design team and coordinated with clients to understand and implement their requirements accurately",
+          "- Designed illuminated shop signs, logos and successful social media content"
+        ]
+      }
+    },
+    {
+      "id": "exp-1798066624514",
+      "date": {
+        "ar": "2024-2025",
+        "en": "2024-2025"
+      },
+      "role": {
+        "ar": "محلل بيانات Power BI",
+        "en": "Power BI Data Analyst"
+      },
+      "company": {
+        "ar": "مشاريع مستقلة - بيانات الجامعات",
+        "en": "Freelance Projects - Universities Data"
+      },
+      "description": {
+        "ar": "إنشاء لوحات معلومات تفاعلية وإعداد التقارير المتعلقة ببيانات الجامعات الحكومية والأهلية والكليات. ربط Power BI بملفات Excel وقواعد بيانات تجريبية، وتقديم رؤى مرئية وتحليلات للأقسام الأكاديمية، وعرض بيانات الطلاب والأنشطة والمستفيدين والنقاط والنسب بمخططات واضحة.",
+        "en": "Creating interactive dashboards and reports related to government, private universities and colleges data. Connecting Power BI to Excel files and test databases, providing visual insights and analytics for academic departments, and displaying student data, activities, beneficiaries, points and percentages with clear charts."
+      },
+      "achievements": {
+        "ar": [
+          "- إنشاء لوحة التصورات للمؤشر العام 2025 للاتحاد السعودي للرياضة الجامعية بـ 9 أقسام",
+          "- عرض بيانات الطلاب للجامعات الحكومية والأهلية والكليات بمخططات تفاعلية دقيقة",
+          "- ربط Power BI بملفات Excel وقواعد بيانات وتقديم تقارير ساعدت متخذي القرار على المتابعة"
+        ],
+        "en": [
+          "- Created the General Indicator Visualizations Dashboard 2025 for SUSF with 9 sections",
+          "- Displayed student data for government, private universities and colleges with accurate interactive charts",
+          "- Connected Power BI to Excel files and databases and delivered reports that helped decision makers to follow up"
+        ]
+      }
+    },
+    {
+      "id": "exp-1798066501434",
+      "date": {
+        "ar": "2023 - 2024",
+        "en": "2023 - 2024"
+      },
+      "role": {
+        "ar": "مطوّر واجهات أمامية ومصمم تجربة مستخدم",
+        "en": "Front-End Developer & UX Designer"
+      },
+      "company": {
+        "ar": "عمل حر",
+        "en": "freelancer"
+      },
+      "description": {
+        "ar": "تصميم وبناء واجهات مستخدم حديثة باستخدام React و Next.js و Tailwind CSS، وتحويل النماذج التصميمية إلى تطبيقات سريعة وسهلة الاستخدام. تصميم واجهات تطبيقات الجوال باستخدام Figma، مع التركيز على تجربة المستخدم والتصميم المتجاوب.",
+        "en": "Designing and building modern user interfaces using React, Next.js and Tailwind CSS, converting design prototypes into fast and easy-to-use applications. Designing mobile app interfaces using Figma, focusing on user experience and responsive design."
+      },
+      "achievements": {
+        "ar": [
+          "- تصميم وتطوير واجهات متجاوبة تعمل على الجوال والكمبيوتر باحترافية",
+          "- تحويل تصاميم Figma إلى مواقع سريعة وسهلة الاستخدام",
+          "- تحسين تجربة المستخدم وسرعة تحميل المواقع"
+        ],
+        "en": [
+          "- Designed and developed responsive interfaces working professionally on mobile and desktop",
+          "- Converted Figma designs into fast and easy-to-use websites",
+          "- Improved user experience and website loading speed"
+        ]
+      }
+    },
+    {
+      "id": "exp-1798066383994",
+      "date": {
+        "ar": "2024",
+        "en": "2024"
+      },
+      "role": {
+        "ar": "مطوّر ومصمم ويب  وتطبيقات فلاتر ",
+        "en": "Web Developer & Flutter Apps Designer"
+      },
+      "company": {
+        "ar": "عمل حر",
+        "en": "Freelancer "
+      },
+      "description": {
+        "ar": "قيادة تصميم وتطوير مواقع الأعمال والمتاجر الإلكترونية والمنصات التفاعلية للعملاء ورواد الأعمال مع التركيز على الأداء الفائق والهوية البصرية الفاخرة. تطوير تطبيقات Flutter كاملة مثل تطبيق بقالتي وآلة حاسبة علمية، وبناء لوحات Power BI للجامعات، وتقديم حلول مدعومة بالذكاء الاصطناعي.",
+        "en": "Leading design and development of business websites, e-commerce stores and interactive platforms for clients and entrepreneurs, focusing on superior performance and luxurious visual identity. Developing complete Flutter apps like Baqalaty and Scientific Calculator, building Power BI dashboards for universities, and delivering AI-powered solutions."
+      },
+      "achievements": {
+        "ar": [
+          "- تطوير أكثر من 10 مشاريع حقيقية: تطبيقات Flutter ومواقع ويب ولوحات Power BI",
+          "- بناء تطبيق بقالتي المحاسبي الكامل بناءً على طلب زبون حقيقي، بجميع أقسامه الثمانية تعمل بدقة",
+          "- إطلاق 3 مواقع حية على GitHub Pages: إيوان، لمسة فن، سفرة",
+          "- زيادة رضا العملاء عبر تسليم مشاريع سريعة وعالية الجودة"
+        ],
+        "en": [
+          "- Developed more than 10 real projects: Flutter apps, websites and Power BI dashboards",
+          "- Built the complete Baqalaty accounting app based on a real customer request, with all 8 sections working accurately",
+          "- Launched 3 live websites on GitHub Pages: Iwan, Lamsa Fan, Sufra",
+          "- Increased client satisfaction by delivering fast and high-quality projects"
+        ]
+      }
+    }
+  ],
+  "projects": [
+    {
+      "id": "proj-1",
+      "category": "apps",
+      "image": "/api/media/uploads/1798148308459-06903401b7bc.png",
+      "images": [
+        "/api/media/uploads/1798148308459-06903401b7bc.png",
+        "/api/media/uploads/1798148312425-a60b03fa52ee.png",
+        "/api/media/uploads/1798148317035-a36208bee6de.png",
+        "/api/media/uploads/1798148321948-02593e54a4b9.png",
+        "/api/media/uploads/1798148326860-1652de810823.png"
+      ],
+      "title": {
+        "ar": "آلة حاسبة علمية ذكية",
+        "en": "Smart Scientific Calculator"
+      },
+      "shortDesc": {
+        "ar": "تطبيق آلة حاسبة علمية متكامل تم تطويره باستخدام إطار عمل Flutter، يوفر للطلاب والمعلمين أدوات حسابية متقدمة تشمل الدوال المثلثية واللوغاريتمات والجذور والأسس، مع واجهة سهلة وسريعة تعمل على جميع الأجهزة.",
+        "en": "A complete scientific calculator app developed using Flutter framework, provides students and teachers with advanced calculation tools including trigonometric functions, logarithms, roots and powers, with easy and fast interface working on all devices."
+      },
+      "fullDesc": {
+        "ar": "تطبيق آلة حاسبة علمية متكامل تم تطويره باستخدام إطار عمل Flutter، يوفر للطلاب والمعلمين أدوات حسابية متقدمة تشمل الدوال المثلثية واللوغاريتمات والجذور والأسس، مع واجهة سهلة وسريعة تعمل على جميع الأجهزة.",
+        "en": "A complete scientific calculator app developed using Flutter framework, provides students and teachers with advanced calculation tools including trigonometric functions, logarithms, roots and powers, with easy and fast interface working on all devices."
+      },
+      "technologies": [
+        "Flutter - Dart - Visual Studio Code - math_expressions - Material Design - GitHub"
+      ],
+      "highlights": {
+        "ar": [
+          "1. إجراء العمليات الحسابية الأساسية والعلمية بدقة عالية",
+          "2. دعم الدوال المثلثية (sin - cos - tan) واللوغاريتمات والجذور والأسس",
+          "3. واجهة سهلة وبسيطة تناسب جميع الأعمار",
+          "4. حفظ سجل العمليات السابقة واسترجاعها",
+          "5. دعم الوضع الليلي والنهاري",
+          "6. يعمل بدون انترنت",
+          "7. سريع وخفيف الحجم ويعمل على جميع الأجهزة",
+          "8. مجاني بالكامل"
+        ],
+        "en": [
+          "1. Perform basic and scientific calculations with high accuracy",
+          "2. Support trigonometric functions (sin - cos - tan), logarithms, roots and powers",
+          "3. Easy and simple interface suitable for all ages",
+          "4. Save calculation history and retrieve it anytime",
+          "5. Support Dark Mode and Light Mode",
+          "6. Works offline without internet",
+          "7. Fast, lightweight and works on all devices",
+          "8. Completely free"
+        ]
+      },
+      "liveUrl": "https://github.com/pmohammedsalemi",
+      "githubUrl": "https://github.com/pmohammedsalemi"
+    },
+    {
+      "id": "proj-2",
+      "category": "business",
+      "image": "/api/media/uploads/1798148373712-158d66b153e9.png",
+      "images": [
+        "/api/media/uploads/1798148373712-158d66b153e9.png",
+        "/api/media/uploads/1798148377695-0adb699bfea8.png",
+        "/api/media/uploads/1798148381395-82980798c7e1.png",
+        "/api/media/uploads/1798148385120-f99bbe214939.png",
+        "/api/media/uploads/1798148389394-ca053a99c5ea.png"
+      ],
+      "title": {
+        "ar": "بقالتي - نظام محاسبي متكامل لإدارة البقالات والمحلات التجارية",
+        "en": "Baqalaty - Complete Accounting System for Grocery Stores Management"
+      },
+      "shortDesc": {
+        "ar": "تطبيق بقالتي هو نظام محاسبي متكامل لإدارة البقالات، يوفر متابعة المبيعات والمخزون والديون والأرباح بشكل دقيق وسهل، تم إنشاؤه باستخدام Flutter بناءً على طلب زبون.",
+        "en": "Baqalaty is a complete accounting system for grocery stores management, provides accurate and easy tracking of sales, inventory, debts and profits, developed using Flutter based on a real customer request."
+      },
+      "fullDesc": {
+        "ar": "تطبيق بقالتي هو نظام محاسبي شامل تم تطويره باستخدام إطار عمل Flutter لتلبية احتياج حقيقي لصاحب بقالة. يضم التطبيق لوحة تحكم رئيسية تعرض مبيعات اليوم وعدد الفواتير وإجمالي الديون وربح اليوم بشكل مباشر.\n\nويحتوي على 8 أقسام رئيسية تعمل جميعها بدقة: الرئيسية، الكاشير لإصدار الفواتير، المنتجات لإدارة المخزون، العملاء لمتابعة الديون، الموردين، المشتريات، المصاريف، والتقارير التفصيلية. يعمل التطبيق بدون انترنت ويحفظ البيانات بشكل آمن، مما يغني صاحب المحل عن الدفاتر الورقية ويوفر عليه الوقت والجهد.",
+        "en": "Baqalaty is a comprehensive accounting system developed using Flutter framework to meet a real need of a grocery store owner. The app includes a main dashboard showing today's sales, number of invoices, total debts and today's profit in real-time.\n\nIt contains 8 main sections, all working accurately: Home, Cashier for invoicing, Products for inventory management, Customers for debt tracking, Suppliers, Purchases, Expenses, and Detailed Reports. The app works offline and saves data securely, which replaces paper notebooks and saves time and effort for the store owner."
+      },
+      "technologies": [
+        "Flutter - Dart - SQLite / Hive  - Barcode Scan - Visual Studio Code - GitHub"
+      ],
+      "highlights": {
+        "ar": [
+          "1. لوحة رئيسية تعرض مبيعات اليوم وعدد الفواتير وإجمالي الديون وربح اليوم",
+          "2. الكاشير: إصدار فواتير سريع ودقيق مع دعم الباركود",
+          "3. المنتجات: إدارة المخزون وتنبيه نقص الكمية وتاريخ الانتهاء",
+          "4. العملاء: إدارة بيانات العملاء ومتابعة الديون والسداد",
+          "5. الموردين: إدارة الموردين وحساباتهم",
+          "6. المشتريات: تسجيل فواتير المشتريات وتحديث المخزون تلقائياً",
+          "7. المصاريف: تسجيل جميع مصاريف المحل اليومية",
+          "8. التقارير: تقارير مفصلة للمبيعات والأرباح والديون",
+          "9. يعمل بدون انترنت ويحفظ البيانات بشكل آمن",
+          "10. واجهة عربية سهلة تناسب جميع المستخدمين"
+        ],
+        "en": [
+          "1. Home Dashboard: Shows today's sales, number of invoices, total debts, today's profit",
+          "2. Cashier: Fast and accurate invoicing with barcode support",
+          "3. Products: Inventory management with low quantity alerts",
+          "4. Customers: Manage customer data and track debts and payments",
+          "5. Suppliers: Manage suppliers and their accounts",
+          "6. Purchases: Record purchase invoices and auto-update stock",
+          "7. Expenses: Record all daily store expenses",
+          "8. Reports: Detailed reports for sales, profits and debts",
+          "9. Works offline and saves data securely",
+          "10. Easy Arabic interface suitable for all users"
+        ]
+      },
+      "liveUrl": "https://github.com/pmohammedsalemi",
+      "githubUrl": "https://github.com/pmohammedsalemi"
+    },
+    {
+      "id": "proj-3",
+      "category": "web",
+      "image": "/api/media/uploads/1798148429236-1e0cbf916969.png",
+      "images": [
+        "/api/media/uploads/1798148429236-1e0cbf916969.png",
+        "/api/media/uploads/1798148435515-dbaa6cfa2d7c.png",
+        "/api/media/uploads/1798148440038-92e36435475e.png",
+        "/api/media/uploads/1798148445112-6ab9fe3ed720.png",
+        "/api/media/uploads/1798148454727-18d232ba10ba.png"
+      ],
+      "title": {
+        "ar": "موقع إيوان استشاريون معماريون ",
+        "en": "IWAN Consulting Architects Website"
+      },
+      "shortDesc": {
+        "ar": "موقع إلكتروني ثنائي اللغة لشركة إيوان استشاريون معماريون، يعرض أهداف الشركة وقيمها وخدماتها بشكل احترافي، مع إمكانية التبديل بين العربية والإنجليزية من زر AR / EN.",
+        "en": "A bilingual website for IWAN Consulting Architects company, showcases the company's objectives, values and services professionally, with easy switching between Arabic and English via AR / EN button."
+      },
+      "fullDesc": {
+        "ar": "موقع إيوان استشاريون معماريون هو موقع تعريفي تم تطويره ونشره على GitHub Pages. الصفحة الموجودة في الصورة هي صفحة \"أهدافنا - Our Objectives\" وتحتوي على 3 أهداف رئيسية:\n\n1. التميز - Excellence: نسعى للتميز في تقديم خدماتنا بجودة واحترافية عالية\n2. الابتكار - Innovation: نستخدم أحدث التقنيات لتقديم حلول هندسية مبتكرة\n3. الاستدامة - Sustainability: نركز على التصاميم المستدامة والمسؤولية البيئية\n\nالموقع يدعم العربي والإنجليزي بالكامل، وفي الأعلى يوجد شعار IWAN، وقائمة التنقل، وزر تبديل اللغة، وتصميم أزرق أنيق يعكس هوية الشركة المعمارية.",
+        "en": "IWAN Consulting Architects website is a corporate website developed and published on GitHub Pages. The page in the image is \"Our Objectives\" page and contains 3 main objectives:\n\n1. Excellence: We strive for excellence in delivering our services with high quality and professionalism\n2. Innovation: We use the latest technologies to provide innovative engineering solutions\n3. Sustainability: We focus on sustainable designs and environmental responsibility\n\nThe website fully supports Arabic and English, with IWAN logo on top, navigation menu, language switch button, and elegant blue design reflecting the architectural company identity."
+      },
+      "technologies": [
+        "Next.js",
+        "HTML - CSS - JavaScript - GitHub Pages for Free Hosting  - RTL Support for Arabic and LTR for English"
+      ],
+      "highlights": {
+        "ar": [
+          "سرعة تحميل فائقة وتحسين SEO",
+          "تصميم فخم يبرز جودة المنتجات",
+          "سلة تسوق تفاعلية بدون إعادة تحميل"
+        ],
+        "en": [
+          "Optimized performance & SEO",
+          "Luxury product-first visual layout",
+          "Instant zero-reload shopping cart"
+        ]
+      },
+      "liveUrl": "https://pmohammedsalemi.github.io/mohammedforiwan/",
+      "githubUrl": "https://github.com/pmohammedsalemi/mohammedforiwan"
+    },
+    {
+      "id": "proj-4",
+      "category": "web",
+      "image": "/api/media/uploads/1798148492019-29623ea6e214.png",
+      "images": [
+        "/api/media/uploads/1798148492019-29623ea6e214.png",
+        "/api/media/uploads/1798148500772-f8d249a6e07a.png",
+        "/api/media/uploads/1798148517580-1a8f5893e722.png",
+        "/api/media/uploads/1798148524944-f85729a8da47.png",
+        "/api/media/uploads/1798148534332-7f74be2ce2d0.png"
+      ],
+      "title": {
+        "ar": " لمسة فن - متعهد حفلات للدعاية والإعلان",
+        "en": "Lamsat Fan - Advertising and Publicity Contractor"
+      },
+      "shortDesc": {
+        "ar": "موقع لمسة فن هو موقع إلكتروني لشركة متعهد حفلات للدعاية والإعلان في بريم / إب، يجمع كل خدمات الدعاية والتصميم والنحت بالليزر والطباعة الحرارية في مكان واحد، مع إمكانية طلب الخدمة مباشرة عبر زر اطلب الآن والواتساب.",
+        "en": "Lamsa Fan website is a website for an advertising and publicity contractor company in Buraim / Ibb, gathers all advertising, design, laser engraving and thermal printing services in one place, with direct ordering via Order Now button and WhatsApp."
+      },
+      "fullDesc": {
+        "ar": "موقع لمسة فن هو موقع تعريفي وتجاري لمتعهد حفلات للدعاية والإعلان. الصفحة الرئيسية تعرض صور حقيقية لأعمال الشركة مثل لوحات المحلات المضيئة: Shoe Arena، كرمنا KARAMNA، صيدلية المجتمع الرائد، ليالي مصر، وغيرها.\n\nويعرض الموقع إحصائيات حقيقية للشركة: 57 طلب ينجز يومياً، 1,443 مشروع منجز، 1,638 عميل في بريم واب.\n\nويحتوي الموقع على زر \"اطلب الآن\" في الأعلى، وزر \"شاهد خدماتنا\"، وزر \"واتساب\" للتواصل السريع، مع وصف واضح: \"في بريم / إب، كل خدمات الدعاية والتصميم والنحت بالليزر والطباعة الحرارية في مكان واحد\".",
+        "en": "Lamsa Fan website is a corporate and commercial website for an advertising and publicity contractor. The homepage shows real photos of the company's works such as illuminated shop signs: Shoe Arena, KARAMNA, Al-Mujtama Al-Raed Pharmacy, Layali Misr, and others.\n\nThe website shows real company statistics: 57 orders completed daily, 1,443 completed projects, 1,638 clients in Buraim and Ibb.\n\nIt contains an \"Order Now\" button on top, \"View Our Services\" button, and a \"WhatsApp\" button for fast communication, with a clear description: \"In Buraim / Ibb, all advertising, design, laser engraving and thermal printing services in one place\"."
+      },
+      "technologies": [
+        "HTML - CSS - JavaScript - GitHub Pages for Free Hosting - Responsive Design - Arabic RTL Support - Direct WhatsApp Button - Git + GitHub"
+      ],
+      "highlights": {
+        "ar": [
+          "1. عرض أعمال الشركة الحقيقية بالصور في معرض أنيق",
+          "2. عرض إحصائيات الشركة: 57 طلب يومياً، 1443 مشروع منجز، 1638 عميل",
+          "3. زر \"اطلب الآن\" للطلب السريع",
+          "4. زر \"شاهد خدماتنا\" لعرض جميع الخدمات",
+          "5. زر واتساب مباشر للتواصل الفوري مع الزبون",
+          "6. خدمات متكاملة: دعاية، تصميم، نحت بالليزر، طباعة حرارية",
+          "7. تصميم متجاوب يعمل على الجوال والكمبيوتر",
+          "8. واجهة باللغة العربية بالكامل والانجليزية وسهلة الاستخدام"
+        ],
+        "en": [
+          "1. Displaying real company works with photos in an elegant gallery",
+          "2. Showing company statistics: 57 orders daily, 1443 completed projects, 1638 clients",
+          "3. \"Order Now\" button for fast ordering",
+          "4. \"View Our Services\" button to show all services",
+          "5. Direct WhatsApp button for instant communication with customer",
+          "6. Integrated services: Advertising, Design, Laser Engraving, Thermal Printing",
+          "7. Responsive design works on mobile and desktop",
+          "8. Full Arabic interface and English, easy to use"
+        ]
+      },
+      "liveUrl": "https://pmohammedsalemi.github.io/lamsetfan/",
+      "githubUrl": "https://github.com/pmohammedsalemi"
+    },
+    {
+      "id": "proj-5",
+      "category": "apps",
+      "image": "/api/media/uploads/1798148561182-972a3123f93b.png",
+      "images": [
+        "/api/media/uploads/1798148561182-972a3123f93b.png",
+        "/api/media/uploads/1798148565907-a6ef50b81f30.png",
+        "/api/media/uploads/1798148569422-f6ff2374ffa8.png",
+        "/api/media/uploads/1798148574531-c13bb931f950.png",
+        "/api/media/uploads/1798148581248-baa56dd5eacf.png"
+      ],
+      "title": {
+        "ar": "سفرة - تطبيق توصيل طعام",
+        "en": "Sufra - Food Delivery App"
+      },
+      "shortDesc": {
+        "ar": "تطبيق سفرة هو تطبيق توصيل طعام يتيح للمستخدم تسجيل الدخول برقم الجوال، وطلب الطعام من المطاعم بسهولة، مع إمكانية تغيير اللغة بين العربية والإنجليزية، والطلب والتحدث بالصوت.",
+        "en": "Sufra is a food delivery app that allows the user to sign in with mobile number, order food from restaurants easily, with the ability to change language between Arabic and English, and order by voice."
+      },
+      "fullDesc": {
+        "ar": "تطبيق سفرة هو تطبيق توصيل طعام تم تطويره كتطبيق ويب تقدمي PWA يعمل على الجوال والكمبيوتر بدون تحميل من المتجر. صفحة الدخول الموجودة في الصورة تعرض شعار سفرة \"Welcome to Sufra\" ونص \"Sign in with your mobile number\" مع حقل إدخال رقم الجوال بمفتاح السعودية SA +966 ومثال 5055....... وزر Continue باللون البرتقالي.\n\nويمكن للمستخدم تسجيل الدخول أيضاً عبر Apple أو Google، وفي الأعلى يوجد زر \"عربي\" لتغيير اللغة إلى الإنجليزية أو العكس. ويتميز التطبيق بخاصية التحدث بالصوت لطلب الطعام والبحث عن المطاعم والأطباق بدون كتابة، مما يسهل الاستخدام لكبار السن والمستخدمين الذين يفضلون الصوت.",
+        "en": "Sufra is a food delivery app developed as a PWA Progressive Web App that works on mobile and desktop without downloading from the store. The login page in the image shows the Sufra logo \"Welcome to Sufra\" and text \"Sign in with your mobile number\" with a mobile number input field with Saudi code SA +966 and example 5055....... and an orange Continue button.\n\nThe user can also sign in via Apple or Google, and on top there is an \"Arabic\" button to change the language to English or vice versa. The app features Voice Speaking to order food and search for restaurants and dishes without typing, which makes it easy for elderly and users who prefer voice."
+      },
+      "technologies": [
+        "HTML - CSS - JavaScript - PWA Progressive Web App works like a mobile app - GitHub Pages for hosting - Bilingual Support Arabic & English - Voice Search / Voice Ordering - Login with Mobile Number + Apple + Google - Git + GitHub"
+      ],
+      "highlights": {
+        "ar": [
+          "1. تسجيل دخول برقم الجوال بمفتاح السعودية SA +966",
+          "2. تسجيل دخول سريع عبر Apple و Google",
+          "3. تغيير اللغة بين العربية والإنجليزية من زر واحد في الأعلى",
+          "4. التحدث بالصوت للبحث عن المطاعم وطلب الطعام بدون كتابة",
+          "5. تصميم برتقالي أنيق وواضح مع شعار سفرة",
+          "6. يعمل على الجوال والكمبيوتر بدون تحميل من المتجر PWA",
+          "7. واجهة سهلة وسريعة تناسب جميع المستخدمين"
+        ],
+        "en": [
+          "1. Sign in with mobile number with Saudi code SA +966",
+          "2. Fast sign in via Apple and Google",
+          "3. Change language between Arabic and English with one button on top",
+          "4. Voice Speaking to search restaurants and order food without typing",
+          "5. Elegant orange design with Sufra logo",
+          "6. Works on mobile and desktop without downloading from store PWA",
+          "7. Easy and fast interface suitable for all users"
+        ]
+      },
+      "liveUrl": "https://pmohammedsalemi.github.io/sufra-app1/",
+      "githubUrl": "https://github.com/pmohammedsalemi/sufra-app1"
+    },
+    {
+      "id": "proj-6",
+      "category": "business",
+      "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80",
+      "images": [
+        "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80",
+        "/api/media/uploads/1798148612077-86dc0be81b92.png",
+        "/api/media/uploads/1798148616635-a310be348d90.png",
+        "/api/media/uploads/1798148620667-88e593f354b4.png",
+        "/api/media/uploads/1798148625074-64c11ea06bc0.png"
+      ],
+      "title": {
+        "ar": "لوحة التصورات للمؤشر العام 2025 - الاتحاد السعودي للرياضة الجامعية SUSF",
+        "en": "General Indicator Visualizations Dashboard 2025 - Saudi Universities Sports Federation SUSF"
+      },
+      "shortDesc": {
+        "ar": "لوحة تحليلات تفاعلية مصممة باستخدام Power BI لعرض التصورات للمؤشر العام 2025 للاتحاد السعودي للرياضة الجامعية، تعرض بيانات الطلاب للجامعات الحكومية والأهلية والكليات، وجميع الأنشطة والمشاركات والمسابقات في لوحات ومخططات واضحة وسهلة.",
+        "en": "An interactive analytics dashboard designed using Power BI to display the General Indicator Visualizations for 2025 of the Saudi Universities Sports Federation, showing student data for government universities, private universities and colleges, and all activities, participations and competitions in clear and easy charts."
+      },
+      "fullDesc": {
+        "ar": "تم تصميم لوحة التصورات للمؤشر العام 2025 باستخدام Microsoft Power BI للاتحاد السعودي للرياضة الجامعية SUSF. تعرض اللوحة بيانات الطلاب للجامعات الحكومية والأهلية والكليات، مع مقارنة بينها في أعداد الأنشطة والمستفيدين والنقاط والنسب.\n\nتحتوي اللوحة الرئيسية على 9 أقسام رئيسية، كل قسم فيه لوحة ومخططات خاصة فيه:\n\n1. اللوحة العامة\n2. المسابقات الوطنية والاستضافة\n3. الأنشطة المركزية\n4. الأنشطة الداخلية\n5. الأنشطة البدنية والترويحية\n6. الأيام التوعوية والبرامج التدريبية\n7. المشاركات الدولية والأيام العالمية\n8. المشاركات الدولية\n9. بيانات الجامعات - الحكومية والأهلية والكليات\n\nعند الضغط على أي عنوان ينتقل المستخدم للوحة الخاصة فيه، وتظهر فيها بيانات الطلاب موزعة حسب نوع الجامعة: حكومية أو أهلية أو كلية، مع المخططات البيانية بشكل تفاعلي ودقيق، مما يساعد متخذي القرار على متابعة الأداء والمقارنة بين الجامعات بسهولة.",
+        "en": "The General Indicator Visualizations Dashboard 2025 was designed using Microsoft Power BI for the Saudi Universities Sports Federation SUSF. The dashboard displays student data for government universities, private universities and colleges, with comparison between them in number of activities, beneficiaries, points and percentages.\n\nThe main dashboard contains 9 main sections, each section has its own dashboard and charts:\n\n1. General Dashboard\n2. National Competitions and Hosting\n3. Central Activities\n4. Internal Activities\n5. Physical and Recreational Activities\n6. Awareness Days and Training Programs\n7. International Participations and International Days\n8. International Participations\n9. Universities Data - Government, Private and Colleges\n\nWhen clicking on any title, the user moves to its own dashboard, showing student data distributed by university type: government, private or college, with interactive and accurate charts, helping decision makers to follow performance and compare between universities easily."
+      },
+      "technologies": [
+        "Microsoft Power BI - Power Query - DAX - Excel - Interactive Charts Design - Dashboard Design - Data Processing and Analysis"
+      ],
+      "highlights": {
+        "ar": [
+          "1. لوحة رئيسية تجمع 9 أقسام في مكان واحد",
+          "2. عرض اللوحة العامة بشكل شامل ومختصر",
+          "3. عرض المسابقات الوطنية والاستضافة بالمخططات",
+          "4. عرض الأنشطة المركزية والداخلية والبدنية والترويحية",
+          "5. عرض الأيام التوعوية والبرامج التدريبية",
+          "6. عرض المشاركات الدولية والأيام العالمية",
+          "7. عرض بيانات الجامعات بشكل مفصل",
+          "8. مخططات تفاعلية تتغير عند الفلترة والضغط",
+          "9. أرقام دقيقة للمستفيدين والأنشطة والنقاط والنسب",
+          "10. تصميم بألوان وشعار الاتحاد السعودي للرياضة الجامعية SUSF"
+        ],
+        "en": [
+          "1. Main dashboard gathering 9 sections in one place",
+          "2. General Dashboard display in a comprehensive and brief way",
+          "3. National Competitions and Hosting display with charts",
+          "4. Central, Internal, Physical and Recreational Activities display",
+          "5. Awareness Days and Training Programs display",
+          "6. International Participations and International Days display",
+          "7. Detailed Universities Data display",
+          "8. Interactive charts change on filtering and clicking",
+          "9. Accurate numbers for beneficiaries, activities, points and percentages",
+          "10. Design with SUSF colors and logo"
+        ]
+      },
+      "liveUrl": "https://github.com/pmohammedsalemi",
+      "githubUrl": "https://github.com/pmohammedsalemi"
+    }
+  ],
+  "certificates": [
+    {
+      "id": "cert-1",
+      "title": {
+        "ar": "أساسيات علوم الحاسب وهندسة البرمجيات",
+        "en": "Computer Science & Software Engineering Fundamentals"
+      },
+      "issuer": {
+        "ar": "تخصص أكاديمي — علوم الحاسب",
+        "en": "Academic Specialization — CS"
+      },
+      "date": "2024",
+      "badge": "CS",
+      "color": "blue",
+      "image": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "cert-2",
+      "title": {
+        "ar": "تطوير واجهات الويب الحديثة بـ React & Next.js",
+        "en": "Modern Web Development with React & Next.js"
+      },
+      "issuer": {
+        "ar": "شهادة تدريبية متخصصة",
+        "en": "Professional Training Track"
+      },
+      "date": "2025",
+      "badge": "WEB",
+      "color": "cyan",
+      "image": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "cert-3",
+      "title": {
+        "ar": "تطبيقات الذكاء الاصطناعي وبناء المنتجات الذكية",
+        "en": "Applied AI Tools & Smart Product Building"
+      },
+      "issuer": {
+        "ar": "ورشة عملية — AI Engineering",
+        "en": "Hands-on AI Engineering"
+      },
+      "date": "2026",
+      "badge": "AI",
+      "color": "gold",
+      "image": "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=900&q=80"
+    }
+  ],
+  "ambitions": [
+    {
+      "id": "short",
+      "color": "cyan",
+      "timeframe": {
+        "ar": "قصير المدى • 2027",
+        "en": "Short-Term • 2027"
+      },
+      "title": {
+        "ar": "بناء منتجات ويب وفلاتر مؤثرة تخدم السوق السعودي",
+        "en": "Launch Impactful Web & Flutter Products for the Saudi Market"
+      },
+      "description": {
+        "ar": "أطمح في 2027 إلى توسيع معرض أعمالي بمشاريع حقيقية ومدروسة تخدم السوق السعودي، وتقديم خدمات تطوير وتصميم ويب بجودة عالمية لرواد الأعمال والشركات، وبناء سمعة قوية كخبير فلاتر ومطور موثوق يحوّل الأفكار إلى منتجات ناجحة.",
+        "en": "In 2027 , I aim to grow my portfolio with real, high-value products tailored to the Saudi market, deliver world-class web development and design services for founders and companies, and build a strong reputation as a trusted Flutter Expert who turns ideas into successful products."
+      }
+    },
+    {
+      "id": "mid",
+      "color": "blue",
+      "timeframe": {
+        "ar": "متوسط المدى • 2–3 سنوات",
+        "en": "Mid-Term • 2–3 Years"
+      },
+      "title": {
+        "ar": "إطلاق شركة تقنية ناشئة",
+        "en": "Build a Tech Startup"
+      },
+      "description": {
+        "ar": "خلال 2-3 سنوات، أطمح إلى تأسيس شركة تقنية ناشئة ومنصة مدعومة بالذكاء الاصطناعي تحل تحديات حقيقية للأعمال الصغيرة والمتوسطة، ويقودها فريق تقني طموح، وتقدم حلولاً ذكية وسريعة وقابلة للتوسع في السوق السعودي والخليجي.",
+        "en": "Within 2-3 years, I aspire to establish a tech startup and an AI-powered platform that solves real challenges for small and medium businesses, led by an ambitious technical team, and provides smart, fast and scalable solutions in the Saudi and Gulf market."
+      }
+    },
+    {
+      "id": "long",
+      "color": "gold",
+      "timeframe": {
+        "ar": "بعيد المدى • رؤية مستقبلية",
+        "en": "Long-Term • Vision"
+      },
+      "title": {
+        "ar": "قيادة أثر تقني مستدام",
+        "en": "Lead Lasting Tech Impact"
+      },
+      "description": {
+        "ar": "على المدى البعيد، أطمح إلى المساهمة الفاعلة في مسيرة التحول الرقمي ورؤية السعودية 2030، عبر بناء مشاريع تقنية مستدامة تترك أثراً حقيقياً، وتمكين الجيل القادم من المطوّرين ورواد الأعمال، وقيادة مبادرات تقنية تُلهم وتُحدث فرقاً.",
+        "en": "In the long term, I aspire to contribute meaningfully to Vision 2030 digital transformation by building sustainable tech ventures with real impact, empowering the next generation of developers and entrepreneurs, and leading tech initiatives that inspire and make a difference."
+      }
+    }
+  ],
+  "services": [
+    {
+      "id": "websites",
+      "icon": "globe",
+      "accent": "blue",
+      "code": "service.web()",
+      "title": {
+        "ar": "بناء المواقع الإلكترونية",
+        "en": "Building Websites"
+      },
+      "description": {
+        "ar": "تصميم وتطوير مواقع تعريفية ومشاريع شخصية وشركات فاخرة وسريعة الاستجابة ومهيأة لمحركات البحث وباللغتين العربية والإنجليزية.",
+        "en": "Custom-crafted personal, corporate, and landing websites that are blazing fast, SEO-ready, mobile-first, and seamlessly bilingual."
+      }
+    },
+    {
+      "id": "ecommerce",
+      "icon": "bag",
+      "accent": "gold",
+      "code": "service.store()",
+      "title": {
+        "ar": "بناء المتاجر الإلكترونية",
+        "en": "Building E-Commerce Stores"
+      },
+      "description": {
+        "ar": "متاجر إلكترونية عصرية تركز على تجربة الشراء السلسة وإبراز قيمة منتجاتك ورفع معدل التحويل على جميع الأجهزة.",
+        "en": "Conversion-focused online storefronts designed for effortless shopping, crisp product storytelling, and reliable performance."
+      }
+    },
+    {
+      "id": "apps",
+      "icon": "smartphone",
+      "accent": "cyan",
+      "code": "service.app()",
+      "title": {
+        "ar": "بناء التطبيقات",
+        "en": "Building Apps"
+      },
+      "description": {
+        "ar": "تطوير تطبيقات ويب وجوال عملية بواجهات واضحة وأداء متزن يربط أفكارك بمستخدميك بسهولة ومرونة.",
+        "en": "Building functional web and mobile applications with clean interfaces, scalable architecture, and delightful everyday UX."
+      }
+    },
+    {
+      "id": "consulting",
+      "icon": "sparkles",
+      "accent": "blue",
+      "code": "service.ai()",
+      "title": {
+        "ar": "استشارات التقنية والذكاء الاصطناعي",
+        "en": "Tech & AI Consulting"
+      },
+      "description": {
+        "ar": "مساعدتك في اختيار التقنيات المناسبة وتوظيف أدوات الذكاء الاصطناعي لتسريع عملك وتقليل التكاليف وبناء ميزة تنافسية.",
+        "en": "Guiding founders and teams on stack selection, MVP strategy, and integrating modern AI tools to move faster with confidence."
+      }
+    }
+  ],
+  "testimonials": [
+    {
+      "id": "test-1",
+      "name": {
+        "ar": "أ. عبدالله العتيبي",
+        "en": "Abdullah Al-Otaibi"
+      },
+      "role": {
+        "ar": "مؤسس متجر رقمي — الرياض",
+        "en": "E-Commerce Founder — Riyadh"
+      },
+      "quote": {
+        "ar": "محمد يتميز بذوق تصميمي راقٍ وفهم تقني عميق. سلّم موقعنا قبل الموعد وبجودة تفوق التوقعات على الجوال وسطح المكتب.",
+        "en": "Mohammed combines refined design taste with deep technical skill. He delivered ahead of schedule with outstanding polish on both mobile and desktop."
+      },
+      "rating": 5,
+      "photo": ""
+    },
+    {
+      "id": "test-2",
+      "name": {
+        "ar": "م. سارة ",
+        "en": "Sarah "
+      },
+      "role": {
+        "ar": "مديرة مشاريع تقنية",
+        "en": "Tech Project Manager"
+      },
+      "quote": {
+        "ar": "العمل مع محمد مريح جداً؛ تواصله واضح، يستوعب المتطلبات بسرعة، ويقترح دائماً تحسينات ذكية ترفع قيمة المنتج النهائي.",
+        "en": "Working with Mohammed is effortless. His communication is crystal clear, and he proactively suggests smart UX improvements that elevate the final product."
+      },
+      "rating": 5,
+      "photo": ""
+    },
+    {
+      "id": "test-3",
+      "name": {
+        "ar": "فيصل ",
+        "en": "Faisal "
+      },
+      "role": {
+        "ar": "رائد أعمال ومستشار",
+        "en": "Entrepreneur & Advisor"
+      },
+      "quote": {
+        "ar": "أعجبني دمجه الرائع بين علوم الحاسب وأدوات الذكاء الاصطناعي الحديثة؛ استطاع تحويل فكرتنا الأولية إلى نموذج رقمي مبهر خلال وقت قياسي.",
+        "en": "His blend of Computer Science fundamentals and modern AI workflows is impressive. He turned our rough concept into a stunning working product in record time."
+      },
+      "rating": 5,
+      "photo": ""
+    }
+  ],
+  "blogPosts": [
+    {
+      "id": "post-1",
+      "date": {
+        "ar": "10 ديسمبر 2026",
+        "en": "December 10, 2026"
+      },
+      "readTime": "4",
+      "category": {
+        "ar": "الذكاء الاصطناعي",
+        "en": "AI Engineering"
+      },
+      "title": {
+        "ar": "كيف غيّرت أدوات الذكاء الاصطناعي سرعة بناء المنتجات الرقمية؟",
+        "en": "How AI Tools Transformed the Speed of Building Digital Products"
+      },
+      "excerpt": {
+        "ar": "أدوات مثل Antigravity وCursor وLovable لم تستبدل المبرمج، بل ضاعفت قدرته على تحويل الأفكار إلى منتجات حقيقية.",
+        "en": "Tools like Antigravity, Cursor, and Lovable didn't replace engineers—they multiplied how fast we ship real ideas."
+      },
+      "content": {
+        "ar": [
+          "قبل سنوات قليلة كان بناء نموذج أولي متكامل يحتاج أسابيع طويلة من الإعداد والكتابة المتكررة. اليوم، بفضل أدوات الذكاء الاصطناعي الحديثة مثل Antigravity وCursor وLovable وBolt، يمكن للمطوّر أن يركز على جوهر الفكرة وتجربة المستخدم وبنية النظام.",
+          "السر الحقيقي ليس في الاعتماد الأعمى على الذكاء الاصطناعي، بل في امتلاك أساس متين في علوم الحاسب يسمح لك بتوجيه الأداة، مراجعة جودة الكود، وضمان الأداء والأمان وتنظيم المعمارية.",
+          "المطوّر الذي يجمع بين الفهم الهندسي الدقيق وإتقان أدوات AI يصبح قادراً على بناء قيمة مضاعفة في وقت قياسي."
+        ],
+        "en": [
+          "Just a few years ago, shipping a polished MVP required weeks of repetitive boilerplate and setup. Today, with AI workflows like Antigravity, Cursor, Lovable, and Bolt, builders can spend far more energy on product strategy, UX, and architecture.",
+          "The real advantage isn't blind generation—it's having strong Computer Science fundamentals so you can guide the tools effectively, audit code quality, and guarantee performance, accessibility, and maintainability.",
+          "Engineers who pair deep CS thinking with modern AI fluency can deliver extraordinary value in a fraction of the traditional timeline."
+        ]
+      }
+    },
+    {
+      "id": "post-2",
+      "date": {
+        "ar": "28 نوفمبر 2026",
+        "en": "November 28, 2026"
+      },
+      "readTime": "3",
+      "category": {
+        "ar": "علوم الحاسب",
+        "en": "Computer Science"
+      },
+      "title": {
+        "ar": "لماذا تظل أساسيات علوم الحاسب أهم استثمار للمطوّر؟",
+        "en": "Why Computer Science Fundamentals Remain Your Best Investment"
+      },
+      "excerpt": {
+        "ar": "الأطر البرمجية تتغير كل عام، لكن التفكير الخوارزمي وهياكل البيانات وتصميم الأنظمة هي المهارة التي تدوم.",
+        "en": "Frameworks shift every year, but algorithmic thinking, data structures, and system design compound forever."
+      },
+      "content": {
+        "ar": [
+          "في عالم التقنية المتسارع تظهر مكتبات وأطر عمل جديدة باستمرار، لكن المبادئ الأساسية لعلوم الحاسب مثل التعقيد الزمني، هيكلة البيانات، وقواعد البيانات العلائقية تظل الأساس الذي يُبنى عليه كل شيء.",
+          "عندما تفهم كيف تعمل الذاكرة وكيف تُنظم الطلبات بين العميل والخادم، يصبح تعلّم أي تقنية جديدة مسألة أيام لا شهور.",
+          "لذلك أنصح كل مطوّر طموح بالموازنة بين بناء المشاريع العملية الحديثة وتقوية أساسه الأكاديمي والهندسي باستمرار."
+        ],
+        "en": [
+          "In fast-moving tech ecosystems, libraries come and go constantly. Yet Computer Science fundamentals—algorithmic complexity, data structures, networking, and database modeling—remain the bedrock behind every great product.",
+          "Once you understand how systems actually behave under the hood, picking up a new framework becomes a matter of days rather than months.",
+          "That balance—shipping real modern projects while deepening core CS intuition—is what turns a coder into a dependable engineer."
+        ]
+      }
+    },
+    {
+      "id": "post-3",
+      "date": {
+        "ar": "14 نوفمبر 2026",
+        "en": "November 14, 2026"
+      },
+      "readTime": "3",
+      "category": {
+        "ar": "تصميم الواجهات",
+        "en": "UI/UX & Design"
+      },
+      "title": {
+        "ar": "سر الواجهات الفاخرة: التوازن، التباين، وراحة العين",
+        "en": "The Secret Behind Luxurious Interfaces: Balance, Contrast & Calm"
+      },
+      "excerpt": {
+        "ar": "الفخامة في الويب لا تعني كثرة المؤثرات، بل اختيار دقيق للألوان والمسافات البيضاء والتدرج البصري.",
+        "en": "Luxury on the web isn't visual noise—it's intentional spacing, crisp hierarchy, and effortless readability."
+      },
+      "content": {
+        "ar": [
+          "كثير من المواقع تفقد جاذبيتها بسبب ازدحام العناصر وكثرة الألوان والحركات المبالغ فيها. التصميم الاحترافي يبدأ بإعطاء كل عنصر مساحة تنفّس مريحة وهدفاً واضحاً.",
+          "عند دعم اللغتين العربية والإنجليزية، يجب احترام خصوصية كل لغة في الاتجاه والخطوط وتباعد السطور حتى تبدو كل نسخة وكأنها صُمّمت خصيصاً لها.",
+          "البساطة الذكية مع لمسات تفاعلية دقيقة وسريعة (300ms) هي ما يجعل المستخدم يتذكر موقعك ويستمتع بتصفحه."
+        ],
+        "en": [
+          "Many websites lose their elegance through clutter, harsh colors, and exaggerated animations. Great design starts by giving every element room to breathe and a clear purpose.",
+          "When building bilingual Arabic and English sites, each language deserves native typography, line height, and RTL/LTR balance so neither feels like an afterthought.",
+          "Thoughtful restraint paired with snappy, purposeful micro-interactions (around 300ms) is what makes an interface feel truly unforgettable."
+        ]
+      }
+    }
+  ],
+  "cv": {
+    "fullName": {
+      "ar": "محمد عبده السالمي",
+      "en": "Mohammed Abdo Al-Salmi"
+    },
+    "jobTitle": {
+      "ar": "أخصائي علوم حاسب | مطوّر ومصمم ويب |مطور تطبيقات فلاتر",
+      "en": "Computer Science Specialist | Web Developer & Designer | Tech Entrepreneur"
+    },
+    "education": {
+      "ar": "بكالوريوس علوم الحاسب — جامعة ذمار (كلية الحاسبات والمعلوماتية) • تقدير جيد جداً 87%",
+      "en": "B.Sc. in Computer Science — Dhamar University (Faculty of Computers & Informatics) • Very Good 87%"
+    },
+    "summary": {
+      "ar": "أخصائي علوم حاسب ومطوّر تطبيقات Flutter ومواقع ويب حديثة مقيم في الرياض، شغوف بتحويل الأفكار إلى منتجات رقمية عالية الأداء تجمع بين الأساس الهندسي المتين والتصميم العصري وتقنيات الذكاء الاصطناعي وتحليل البيانات.",
+      "en": "Computer Science specialist, Flutter mobile developer, and modern web designer based in Riyadh, Saudi Arabia. Passionate about turning real-world ideas into high-performance digital products combining solid engineering, refined UI/UX, BI analytics, and AI workflows."
+    },
+    "highlights": {
+      "ar": [
+        "تطوير أكثر من 10 مشاريع حقيقية تشمل تطبيقات Flutter ومواقع ويب ولوحات Power BI.",
+        "بناء تطبيق بقالتي المحاسبي الكامل بأقسامه الثمانية بناءً على طلب زبون حقيقي.",
+        "إطلاق مواقع حية على GitHub Pages: إيوان، لمسة فن، وسفرة بدعم العربية والإنجليزية.",
+        "تنفيذ أكثر من 443 مشروع دعاية وتصميم جرافيك وخدمة أكثر من 638 عميلاً.",
+        "الحصول على دبلوم حاسوب ودبلوم سكرتارية ودبلوم لغة إنجليزية."
+      ],
+      "en": [
+        "Developed 10+ real-world projects including Flutter apps, websites, and Power BI dashboards.",
+        "Built the complete Baqalaty accounting app with all 8 modules for a real store owner.",
+        "Launched live bilingual websites on GitHub Pages: Iwan, Lamsat Fan, and Sufra.",
+        "Executed 443+ graphic design & advertising projects serving 638+ clients.",
+        "Earned diplomas in Computer Applications, Secretarial Studies, and English Language."
+      ]
+    },
+    "languages": [
+      {
+        "name": {
+          "ar": "العربية",
+          "en": "Arabic"
+        },
+        "level": {
+          "ar": "اللغة الأم",
+          "en": "Native"
+        }
+      },
+      {
+        "name": {
+          "ar": "الإنجليزية",
+          "en": "English"
+        },
+        "level": {
+          "ar": "جيد جداً",
+          "en": "Very Good"
+        }
+      }
+    ],
+    "portfolioSummary": {
+      "ar": "أقدّم في ملف الأعمال هذا نظرة شاملة ومنظمة على مسيرتي المهنية، مهاراتي التقنية والتجارية، أبرز المشاريع المنفّذة، الشهادات، وآراء العملاء والشركاء الذين سعدت بالتعاون معهم.",
+      "en": "This portfolio presents a structured overview of my professional journey, technical and business skill sets, selected delivered projects, certifications, and client testimonials."
+    },
+    "selectedProjectsCount": 6,
+    "showProfilePhoto": true,
+    "showCertificates": true,
+    "showProjects": true,
+    "showHighlights": true,
+    "footerNote": {
+      "ar": "السيرة الذاتية المحدّثة — الرياض، المملكة العربية السعودية",
+      "en": "Updated Curriculum Vitae — Riyadh, Saudi Arabia"
+    }
+  }
+}
