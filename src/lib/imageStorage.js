@@ -63,8 +63,15 @@ export function isAllowedExtensionAndMime(fileName = "", fileType = "") {
   return true;
 }
 
-export function hasBlobToken() {
-  return Boolean(process.env.BLOB_READ_WRITE_TOKEN && process.env.BLOB_READ_WRITE_TOKEN.trim());
+export function getBlobToken() {
+  const token = process.env.BLOB_READ_WRITE_TOKEN?.trim();
+  return token || "";
+}
+
+export function isBlobConfigured() {
+  const hasToken = Boolean(getBlobToken());
+  const hasStoreId = Boolean(process.env.BLOB_STORE_ID?.trim());
+  return hasToken || hasStoreId;
 }
 
 export function isVercelEnvironment() {
@@ -72,7 +79,7 @@ export function isVercelEnvironment() {
 }
 
 /**
- * Stores an image buffer in Vercel Blob (preferred / required on Vercel)
+ * Stores an image buffer in Vercel Blob (via BLOB_READ_WRITE_TOKEN or OIDC via BLOB_STORE_ID)
  * or falls back to local public/uploads/ strictly during local development.
  */
 export async function storeImageBuffer({ buffer, target = "upload", detected }) {
@@ -81,18 +88,25 @@ export async function storeImageBuffer({ buffer, target = "upload", detected }) 
     .replace(/[^a-z0-9_-]/g, "") || "upload";
   const fileName = `${Date.now()}-${crypto.randomBytes(6).toString("hex")}${detected.ext}`;
 
-  if (hasBlobToken()) {
+  if (isBlobConfigured()) {
     const pathname =
       safeTarget === "profile"
         ? `portfolio/profile-${fileName}`
         : `portfolio/${safeTarget}/${fileName}`;
 
-    const blob = await put(pathname, buffer, {
+    const putOptions = {
       access: "public",
       contentType: detected.mime,
       addRandomSuffix: false,
-      token: process.env.BLOB_READ_WRITE_TOKEN,
-    });
+    };
+
+    // Pass explicit token when provided (local dev / token auth); omit to let @vercel/blob use OIDC automatically
+    const token = getBlobToken();
+    if (token) {
+      putOptions.token = token;
+    }
+
+    const blob = await put(pathname, buffer, putOptions);
 
     return {
       provider: "vercel-blob",
@@ -101,10 +115,10 @@ export async function storeImageBuffer({ buffer, target = "upload", detected }) 
     };
   }
 
-  // On Vercel without BLOB_READ_WRITE_TOKEN, local filesystem is read-only (EROFS)
+  // On Vercel without either BLOB_STORE_ID or BLOB_READ_WRITE_TOKEN, local filesystem is read-only (EROFS)
   if (isVercelEnvironment()) {
     const err = new Error(
-      "BLOB_READ_WRITE_TOKEN is not configured in Vercel Environment Variables."
+      "Neither BLOB_STORE_ID nor BLOB_READ_WRITE_TOKEN is configured in Vercel Environment Variables."
     );
     err.code = "STORAGE_NOT_CONFIGURED";
     throw err;
@@ -175,10 +189,15 @@ export async function deleteOrphanedImageIfUnused(url, dataAfterChange, ignoreCe
 
   try {
     if (isVercelBlobUrl(url)) {
-      if (!hasBlobToken()) {
-        return { deleted: false, reason: "NO_BLOB_TOKEN" };
+      if (!isBlobConfigured()) {
+        return { deleted: false, reason: "BLOB_NOT_CONFIGURED" };
       }
-      await del(url, { token: process.env.BLOB_READ_WRITE_TOKEN });
+      const token = getBlobToken();
+      if (token) {
+        await del(url, { token });
+      } else {
+        await del(url);
+      }
       return { deleted: true, provider: "vercel-blob" };
     }
 

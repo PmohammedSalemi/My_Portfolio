@@ -18,7 +18,7 @@ const ERROR_MESSAGES_AR = {
     "صيغة الملف غير مدعومة أو الملف ليس صورة حقيقية. الصيغ المسموحة: JPG و JPEG و PNG و WebP.",
   FILE_TOO_LARGE: "حجم الصورة أكبر من الحد المسموح به (5MB).",
   STORAGE_NOT_CONFIGURED:
-    "خدمة التخزين السحابي (Vercel Blob) غير مُفعّلة على الخادم. أضف المتغير BLOB_READ_WRITE_TOKEN في إعدادات Vercel وأعد النشر.",
+    "خدمة التخزين السحابي (Vercel Blob) غير مُفعّلة على الخادم. اربط Blob Store (BLOB_STORE_ID) أو أضف المتغير BLOB_READ_WRITE_TOKEN في إعدادات Vercel وأعد النشر.",
   STORAGE_FAILED:
     "فشل حفظ الصورة في خدمة التخزين. يرجى المحاولة لاحقاً أو مراجعة سجلات الخادم.",
 };
