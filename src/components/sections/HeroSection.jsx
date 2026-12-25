@@ -176,28 +176,28 @@ export default function HeroSection() {
       />
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
           {/* Text & CTAs */}
-          <div className="order-2 text-center lg:order-1 lg:col-span-7 lg:text-start">
+          <div className="order-2 min-w-0 text-center lg:order-1 lg:col-span-7 lg:text-start">
             {/* Availability pill */}
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-400/35 bg-emerald-500/10 px-4 py-1.5 text-xs font-semibold text-emerald-700 backdrop-blur-md dark:text-emerald-300">
-              <span className="relative flex h-2 w-2">
+            <div className="mb-5 inline-flex max-w-full flex-wrap items-center justify-center gap-2 rounded-full border border-emerald-400/35 bg-emerald-500/10 px-3.5 py-1.5 text-center text-xs font-semibold text-emerald-700 backdrop-blur-md dark:text-emerald-300 sm:px-4">
+              <span className="relative flex h-2 w-2 shrink-0">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
               </span>
-              <span>{t.hero.greetingBadge}</span>
+              <span className="break-words">{t.hero.greetingBadge}</span>
             </div>
 
             {/* Terminal typing effect line */}
-            <div className="mb-4 flex min-h-[34px] items-center justify-center lg:justify-start">
-              <div className="inline-flex items-center gap-2 rounded-xl border border-electric/25 bg-white/75 px-3.5 py-1.5 font-mono text-xs font-medium text-electric-deep shadow-sm backdrop-blur-md dark:border-electric-cyan/25 dark:bg-navy-900/80 dark:text-electric-cyan sm:text-sm">
-                <span>{typedText}</span>
-                <span className="inline-block h-4 w-2 rounded-[1px] bg-gold animate-blink" />
+            <div className="mb-4 flex min-h-[34px] max-w-full items-center justify-center lg:justify-start">
+              <div className="inline-flex max-w-full items-center gap-2 rounded-xl border border-electric/25 bg-white/75 px-3 py-1.5 font-mono text-[11px] font-medium text-electric-deep shadow-sm backdrop-blur-md dark:border-electric-cyan/25 dark:bg-navy-900/80 dark:text-electric-cyan sm:px-3.5 sm:text-sm">
+                <span className="min-w-0 break-words">{typedText}</span>
+                <span className="inline-block h-4 w-2 shrink-0 rounded-[1px] bg-gold animate-blink" />
               </div>
             </div>
 
             {/* Full Name */}
-            <h1 className="font-display text-[2.2rem] font-extrabold leading-[1.18] tracking-tight text-slate-900 dark:text-white sm:text-5xl lg:text-[3.35rem]">
+            <h1 className="break-words font-display text-2xl font-extrabold leading-[1.2] tracking-tight text-slate-900 dark:text-white min-[360px]:text-[1.9rem] sm:text-5xl lg:text-[3.35rem]">
               <span className="text-gradient-gold">
                 {lang === "en"
                   ? personalInfo.name[lang].replace("Al-Salmi", "Al\u2011Salmi")
@@ -206,60 +206,61 @@ export default function HeroSection() {
             </h1>
 
             {/* Job Title */}
-            <p className="mt-4 text-sm font-semibold tracking-wide text-electric-deep dark:text-electric-bright sm:text-base lg:text-lg">
+            <p className="mt-4 break-words text-sm font-semibold tracking-wide text-electric-deep dark:text-electric-bright sm:text-base lg:text-lg">
               {personalInfo.jobTitle[lang]}
             </p>
 
             {/* Powerful Tagline */}
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-600 dark:text-slate-300 sm:text-lg lg:mx-0">
+            <p className="mx-auto mt-4 max-w-2xl break-words text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:mt-5 sm:text-lg lg:mx-0">
               {t.hero.tagline}
             </p>
 
             {/* Primary CTA Buttons */}
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
-              <AtsExportDropdown buttonLabel={t.hero.buttons.downloadAtsCv} />
+            <div className="mt-7 flex flex-col items-stretch justify-center gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center lg:justify-start">
+              <AtsExportDropdown buttonLabel={t.hero.buttons.downloadAtsCv} fullWidthMobile />
 
               <ExportDropdown
                 type="portfolio"
                 variant="blue"
                 buttonLabel={t.hero.buttons.downloadPortfolio}
+                fullWidthMobile
               />
 
-              <MagneticButton>
+              <MagneticButton className="w-full sm:w-auto">
                 <a
                   href="#contact"
-                  className="inline-flex items-center gap-2 rounded-xl bg-electric px-5 py-3 text-sm font-bold text-white shadow-glow-blue transition-all duration-300 hover:-translate-y-0.5 hover:bg-electric-deep"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-electric px-5 py-3 text-sm font-bold text-white shadow-glow-blue transition-all duration-300 hover:-translate-y-0.5 hover:bg-electric-deep sm:w-auto"
                 >
-                  <Mail className="h-4 w-4" />
+                  <Mail className="h-4 w-4 shrink-0" />
                   <span>{t.hero.buttons.contactMe}</span>
                 </a>
               </MagneticButton>
 
-              <MagneticButton>
+              <MagneticButton className="w-full sm:w-auto">
                 <a
                   href="#projects"
-                  className="glass-panel inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-slate-800 transition-all duration-300 hover:-translate-y-0.5 hover:border-gold/60 hover:text-gold dark:text-white"
+                  className="glass-panel inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-slate-800 transition-all duration-300 hover:-translate-y-0.5 hover:border-gold/60 hover:text-gold dark:text-white sm:w-auto"
                 >
-                  <Sparkles className="h-4 w-4 text-gold" />
+                  <Sparkles className="h-4 w-4 shrink-0 text-gold" />
                   <span>{t.hero.buttons.viewWork}</span>
                 </a>
               </MagneticButton>
             </div>
 
             {/* Secondary profile action buttons */}
-            <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5 lg:justify-start">
-              <MagneticButton>
+            <div className="mt-4 flex flex-col items-stretch justify-center gap-2.5 sm:flex-row sm:flex-wrap sm:items-center lg:justify-start">
+              <MagneticButton className="w-full sm:w-auto">
                 <button
                   type="button"
                   onClick={() => handleExternalSocial("github")}
-                  className="inline-flex items-center gap-2 rounded-xl border border-slate-400/25 bg-white/75 px-4 py-2 text-xs font-semibold text-slate-800 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-slate-500 hover:bg-slate-900 hover:text-white dark:bg-navy-850/75 dark:text-slate-200 dark:hover:border-white/50"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-400/25 bg-white/75 px-4 py-2.5 text-xs font-semibold text-slate-800 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-slate-500 hover:bg-slate-900 hover:text-white dark:bg-navy-850/75 dark:text-slate-200 dark:hover:border-white/50 sm:w-auto sm:py-2"
                 >
-                  <Github className="h-4 w-4" />
+                  <Github className="h-4 w-4 shrink-0" />
                   <span>{t.hero.buttons.visitGithub}</span>
                 </button>
               </MagneticButton>
 
-              <MagneticButton>
+              <MagneticButton className="w-full sm:w-auto">
                 <a
                   href={
                     personalInfo.socials?.linkedin?.url ||
@@ -268,16 +269,16 @@ export default function HeroSection() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => showToast(t.socialTooltips.linkedin, "info", 1800)}
-                  className="inline-flex items-center gap-2 rounded-xl border border-[#0A66C2]/35 bg-[#0A66C2]/10 px-4 py-2 text-xs font-semibold text-[#0A66C2] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#0A66C2] hover:text-white hover:shadow-[0_0_22px_rgba(10,102,194,0.55)] dark:text-[#60A5FA]"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#0A66C2]/35 bg-[#0A66C2]/10 px-4 py-2.5 text-xs font-semibold text-[#0A66C2] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#0A66C2] hover:text-white hover:shadow-[0_0_22px_rgba(10,102,194,0.55)] dark:text-[#60A5FA] sm:w-auto sm:py-2"
                 >
-                  <Linkedin className="h-4 w-4" />
+                  <Linkedin className="h-4 w-4 shrink-0" />
                   <span>{t.hero.buttons.visitLinkedin}</span>
                 </a>
               </MagneticButton>
             </div>
 
             {/* Magnetic Social Media Icon Row */}
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-2.5 lg:justify-start">
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 lg:justify-start">
               {HERO_SOCIALS.map((platform) => (
                 <MagneticButton key={platform} strength={0.28}>
                   <SocialIconButton platform={platform} size="md" />
@@ -287,8 +288,8 @@ export default function HeroSection() {
           </div>
 
           {/* Profile Portrait in Glowing Gold Circle */}
-          <div className="order-1 flex flex-col items-center lg:order-2 lg:col-span-5">
-            <div className="relative flex h-72 w-72 items-center justify-center sm:h-80 sm:w-80 lg:h-[23rem] lg:w-[23rem]">
+          <div className="order-1 flex min-w-0 flex-col items-center lg:order-2 lg:col-span-5">
+            <div className="relative flex h-56 w-56 max-w-full items-center justify-center min-[390px]:h-64 min-[390px]:w-64 sm:h-80 sm:w-80 lg:h-[23rem] lg:w-[23rem]">
               {/* Rotating dashed outer ring */}
               <div
                 aria-hidden="true"
@@ -304,7 +305,7 @@ export default function HeroSection() {
                 <img
                   src={siteConfig.profileImage}
                   alt={t.hero.photoAlt}
-                  className="h-full w-full rounded-full object-cover object-top"
+                  className="h-full w-full max-w-full rounded-full object-cover object-top"
                   loading="eager"
                 />
               </div>
@@ -312,9 +313,9 @@ export default function HeroSection() {
               {/* Floating code badge */}
               <div
                 dir="ltr"
-                className="glass-panel-strong absolute -bottom-1 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border-gold/40 px-4 py-1.5 font-mono text-[11px] font-semibold text-slate-900 shadow-lg dark:text-gold"
+                className="glass-panel-strong absolute -bottom-1 left-1/2 max-w-[calc(100vw-2rem)] -translate-x-1/2 truncate whitespace-nowrap rounded-full border-gold/40 px-3.5 py-1.5 font-mono text-[10px] font-semibold text-slate-900 shadow-lg dark:text-gold sm:px-4 sm:text-[11px]"
               >
-                <span className="me-2 inline-block h-2 w-2 rounded-full bg-emerald-400" />
+                <span className="me-1.5 inline-block h-2 w-2 rounded-full bg-emerald-400 sm:me-2" />
                 {t.hero.statusTag}
               </div>
             </div>
@@ -322,21 +323,21 @@ export default function HeroSection() {
         </div>
 
         {/* Stats Bar */}
-        <div className="glass-panel mt-14 grid grid-cols-2 gap-4 rounded-2xl p-5 sm:p-6 md:grid-cols-4 lg:mt-16">
+        <div className="glass-panel mt-12 grid grid-cols-2 gap-3 rounded-2xl p-4 sm:mt-14 sm:gap-4 sm:p-6 md:grid-cols-4 lg:mt-16">
           {t.stats.map((item, idx) => (
             <div
               key={item.label}
-              className={`flex flex-col items-center justify-center text-center ${
+              className={`flex min-w-0 flex-col items-center justify-center text-center ${
                 idx !== 0 ? "md:border-s md:border-slate-400/15" : ""
               }`}
             >
               <span
                 dir="ltr"
-                className="font-display text-3xl font-extrabold text-gradient-gold sm:text-4xl"
+                className="font-display text-2xl font-extrabold text-gradient-gold sm:text-4xl"
               >
                 {item.value}
               </span>
-              <span className="mt-1 text-xs font-medium text-slate-600 dark:text-slate-300 sm:text-sm">
+              <span className="mt-1 break-words text-xs font-medium text-slate-600 dark:text-slate-300 sm:text-sm">
                 {item.label}
               </span>
             </div>

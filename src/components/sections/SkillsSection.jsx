@@ -157,22 +157,22 @@ export default function SkillsSection() {
   return (
     <section
       id="skills"
-      className="relative border-y border-slate-400/10 bg-slate-100/50 py-20 dark:bg-navy-900/40 md:py-28"
+      className="relative w-full border-y border-slate-400/10 bg-slate-100/50 py-16 dark:bg-navy-900/40 sm:py-20 md:py-28"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Tools I Master */}
         <Reveal delay={60}>
-          <div className="glass-panel rounded-3xl p-6 sm:p-8">
-            <div className="mb-8 text-center">
-              <h2 className="font-display text-2xl font-extrabold text-slate-900 dark:text-white sm:text-3xl">
+          <div className="glass-panel min-w-0 rounded-3xl p-4 sm:p-8">
+            <div className="mb-6 text-center sm:mb-8">
+              <h2 className="break-words font-display text-2xl font-extrabold text-slate-900 dark:text-white sm:text-3xl">
                 {s.toolsTitle}
               </h2>
-              <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+              <p className="mt-2 break-words text-sm text-slate-600 dark:text-slate-400">
                 {s.toolsSubtitle}
               </p>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 md:grid-cols-4 lg:grid-cols-6">
               {masteredTools.map((tool, idx) => {
                 const toolId = tool.id || `tool-${idx}`;
                 const label = getToolName(tool, lang);
@@ -185,7 +185,7 @@ export default function SkillsSection() {
                     onClick={() => handleToggleTool(toolId)}
                     aria-expanded={isOpen}
                     aria-controls="tool-skills-panel"
-                    className={`group relative flex w-full touch-manipulation flex-col items-center justify-center gap-2 rounded-2xl border p-4 text-center transition-all duration-300 ${
+                    className={`group relative flex w-full min-w-0 touch-manipulation flex-col items-center justify-center gap-2 rounded-2xl border p-3 text-center transition-all duration-300 sm:p-4 ${
                       isOpen
                         ? "-translate-y-0.5 border-gold bg-gold/10 shadow-glow-gold dark:bg-gold/10"
                         : "border-slate-400/15 bg-white/75 hover:-translate-y-1 hover:border-gold/50 hover:shadow-lg dark:bg-navy-850/75"
@@ -194,7 +194,7 @@ export default function SkillsSection() {
                     <ToolBadge tool={tool} />
                     <span
                       dir={isPureLatinText(label) ? "ltr" : "auto"}
-                      className="text-center font-mono text-xs font-medium text-slate-700 dark:text-slate-200"
+                      className="max-w-full break-words text-center font-mono text-[11px] font-medium text-slate-700 dark:text-slate-200 sm:text-xs"
                     >
                       <bdi>{label}</bdi>
                     </span>
@@ -222,15 +222,15 @@ export default function SkillsSection() {
                   : "pointer-events-none mt-0 grid-rows-[0fr] opacity-0"
               }`}
             >
-              <div className="overflow-hidden">
+              <div className="min-w-0 overflow-hidden">
                 {activeTool ? (
-                  <div className="rounded-2xl border border-gold/40 bg-white/80 p-5 shadow-lg backdrop-blur-md dark:bg-navy-900/85 sm:p-6">
-                    <div className="mb-5 flex items-center justify-between gap-3 border-b border-slate-400/15 pb-4">
-                      <div className="flex min-w-0 items-center gap-3">
+                  <div className="rounded-2xl border border-gold/40 bg-white/80 p-4 shadow-lg backdrop-blur-md dark:bg-navy-900/85 sm:p-6">
+                    <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-slate-400/15 pb-3.5 sm:mb-5 sm:flex-nowrap sm:pb-4">
+                      <div className="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3">
                         <ToolBadge tool={activeTool} size="sm" />
                         <h3
                           dir={isPureLatinText(getToolName(activeTool, lang)) ? "ltr" : "auto"}
-                          className="truncate font-display text-lg font-bold text-slate-900 dark:text-white"
+                          className="min-w-0 break-words font-display text-base font-bold text-slate-900 dark:text-white sm:text-lg"
                         >
                           <bdi>{getToolName(activeTool, lang)}</bdi>
                         </h3>
@@ -247,12 +247,12 @@ export default function SkillsSection() {
 
                     {activeSkillGroups.length > 0 ? (
                       <div
-                        className={`grid gap-5 ${
+                        className={`grid grid-cols-1 gap-4 sm:gap-5 ${
                           activeSkillGroups.length >= 3
                             ? "md:grid-cols-2 lg:grid-cols-3"
                             : activeSkillGroups.length === 2
                               ? "md:grid-cols-2"
-                              : "grid-cols-1"
+                              : ""
                         }`}
                       >
                         {activeSkillGroups.map((cat) => (
@@ -261,9 +261,9 @@ export default function SkillsSection() {
                             title={cat.file || `${cat.id}.code`}
                             accent={cat.accent || "blue"}
                             className="h-full"
-                            bodyClassName="p-5"
+                            bodyClassName="p-4 sm:p-5"
                           >
-                            <h4 className="mb-4 font-display text-base font-bold text-slate-900 dark:text-white sm:text-lg">
+                            <h4 className="mb-4 break-words font-display text-base font-bold text-slate-900 dark:text-white sm:text-lg">
                               {typeof cat.title === "string"
                                 ? cat.title
                                 : cat.title?.[lang] || cat.title?.ar || cat.title?.en}

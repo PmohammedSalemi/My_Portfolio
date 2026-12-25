@@ -80,40 +80,40 @@ export default function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative border-t border-slate-400/10 bg-slate-100/60 py-20 dark:bg-navy-900/50 md:py-28"
+      className="relative w-full border-t border-slate-400/10 bg-slate-100/60 py-16 dark:bg-navy-900/50 sm:py-20 md:py-28"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader tag={s.tag} title={s.title} subtitle={s.subtitle} />
 
-        <div className="grid gap-8 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-12">
           {/* Contact Form */}
-          <Reveal className="lg:col-span-7">
-            <CodeWindow title={s.formTabTitle} accent="gold" bodyClassName="p-6 sm:p-8">
+          <Reveal className="min-w-0 lg:col-span-7">
+            <CodeWindow title={s.formTabTitle} accent="gold" bodyClassName="p-4 sm:p-6 md:p-8">
               {status === "success" || status === "fallback" ? (
-                <div className="flex flex-col items-center py-10 text-center animate-zoom-in">
+                <div className="flex flex-col items-center py-8 text-center animate-zoom-in sm:py-10">
                   <span className="flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-500">
                     <CheckCircle2 className="h-9 w-9" />
                   </span>
-                  <h3 className="mt-5 font-display text-2xl font-extrabold text-slate-900 dark:text-white">
+                  <h3 className="mt-5 break-words font-display text-xl font-extrabold text-slate-900 dark:text-white sm:text-2xl">
                     {s.successTitle}
                   </h3>
-                  <p className="mt-2.5 max-w-md text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                  <p className="mt-2.5 max-w-md break-words text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                     {status === "success" ? s.successBody : s.fallbackBody}
                   </p>
-                  <div className="mt-6 flex flex-wrap justify-center gap-3">
+                  <div className="mt-6 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row sm:flex-wrap">
                     {status === "fallback" ? (
                       <a
                         href={buildMailto()}
-                        className="inline-flex items-center gap-2 rounded-xl bg-electric px-5 py-2.5 text-sm font-bold text-white transition hover:bg-electric-deep"
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-electric px-5 py-2.5 text-sm font-bold text-white transition hover:bg-electric-deep sm:w-auto"
                       >
-                        <ExternalLink className="h-4 w-4" />
+                        <ExternalLink className="h-4 w-4 shrink-0" />
                         <span>{s.openMailApp}</span>
                       </a>
                     ) : null}
                     <button
                       type="button"
                       onClick={resetForm}
-                      className="inline-flex items-center gap-2 rounded-xl border border-gold/50 px-5 py-2.5 text-sm font-bold text-slate-800 transition hover:bg-gold hover:text-navy-950 dark:text-gold"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-gold/50 px-5 py-2.5 text-sm font-bold text-slate-800 transition hover:bg-gold hover:text-navy-950 dark:text-gold sm:w-auto"
                     >
                       {s.sendAnother}
                     </button>
@@ -121,7 +121,7 @@ export default function ContactSection() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} noValidate className="space-y-5">
-                  <div className="grid gap-5 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <div>
                       <label
                         htmlFor="contact-name"
@@ -197,21 +197,21 @@ export default function ContactSection() {
           </Reveal>
 
           {/* Direct Channels & Social Links */}
-          <Reveal delay={100} className="space-y-5 lg:col-span-5">
-            <div className="glass-panel rounded-3xl p-6 sm:p-7">
-              <h3 className="font-display text-lg font-bold text-slate-900 dark:text-white">
+          <Reveal delay={100} className="min-w-0 space-y-5 lg:col-span-5">
+            <div className="glass-panel min-w-0 rounded-3xl p-4 sm:p-6 md:p-7">
+              <h3 className="break-words font-display text-lg font-bold text-slate-900 dark:text-white">
                 {s.directChannelsTitle}
               </h3>
 
-              <div className="mt-5 space-y-4">
+              <div className="mt-5 space-y-3.5 sm:space-y-4">
                 <a
                   href={`mailto:${personalInfo.email}`}
-                  className="flex items-center gap-3.5 rounded-2xl border border-slate-400/15 bg-white/70 p-3.5 transition hover:border-gold/55 dark:bg-navy-950/60"
+                  className="flex min-w-0 items-center gap-3 rounded-2xl border border-slate-400/15 bg-white/70 p-3 transition hover:border-gold/55 dark:bg-navy-950/60 sm:gap-3.5 sm:p-3.5"
                 >
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gold/15 text-amber-700 dark:text-gold">
                     <Mail className="h-5 w-5" />
                   </span>
-                  <span dir="ltr" className="truncate font-mono text-sm font-semibold text-slate-800 dark:text-slate-100">
+                  <span dir="ltr" className="min-w-0 flex-1 break-all font-mono text-xs font-semibold text-slate-800 dark:text-slate-100 sm:break-words sm:text-sm">
                     {personalInfo.email}
                   </span>
                 </a>
@@ -220,12 +220,12 @@ export default function ContactSection() {
                   href={`https://wa.me/${personalInfo.whatsappNumber}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3.5 rounded-2xl border border-slate-400/15 bg-white/70 p-3.5 transition hover:border-[#25D366]/60 dark:bg-navy-950/60"
+                  className="flex min-w-0 items-center gap-3 rounded-2xl border border-slate-400/15 bg-white/70 p-3 transition hover:border-[#25D366]/60 dark:bg-navy-950/60 sm:gap-3.5 sm:p-3.5"
                 >
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#25D366]/15 text-[#16a34a] dark:text-[#25D366]">
                     <MessageCircle className="h-5 w-5" />
                   </span>
-                  <span dir="ltr" className="font-mono text-sm font-bold text-slate-800 dark:text-slate-100">
+                  <span dir="ltr" className="min-w-0 flex-1 break-words font-mono text-xs font-bold text-slate-800 dark:text-slate-100 sm:text-sm">
                     {personalInfo.whatsappDisplay}
                   </span>
                 </a>
@@ -237,12 +237,12 @@ export default function ContactSection() {
                   }
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3.5 rounded-2xl border border-slate-400/15 bg-white/70 p-3.5 transition hover:border-[#0A66C2]/60 dark:bg-navy-950/60"
+                  className="flex min-w-0 items-center gap-3 rounded-2xl border border-slate-400/15 bg-white/70 p-3 transition hover:border-[#0A66C2]/60 dark:bg-navy-950/60 sm:gap-3.5 sm:p-3.5"
                 >
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0A66C2]/15 text-[#0A66C2] dark:text-[#60A5FA]">
                     <Linkedin className="h-5 w-5" />
                   </span>
-                  <span dir="ltr" className="truncate font-mono text-xs font-semibold text-slate-800 dark:text-slate-100 sm:text-sm">
+                  <span dir="ltr" className="min-w-0 flex-1 break-all font-mono text-xs font-semibold text-slate-800 dark:text-slate-100 sm:break-words sm:text-sm">
                     {personalInfo.socials?.linkedin?.handle || "linkedin.com/in/mohammed-abdo-al-salmi-125437458"}
                   </span>
                 </a>
@@ -251,12 +251,12 @@ export default function ContactSection() {
                   href={personalInfo.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3.5 rounded-2xl border border-slate-400/15 bg-white/70 p-3.5 transition hover:border-electric/60 dark:bg-navy-950/60"
+                  className="flex min-w-0 items-center gap-3 rounded-2xl border border-slate-400/15 bg-white/70 p-3 transition hover:border-electric/60 dark:bg-navy-950/60 sm:gap-3.5 sm:p-3.5"
                 >
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-electric/15 text-electric-deep dark:text-electric-bright">
                     <MapPin className="h-5 w-5" />
                   </span>
-                  <span className="text-sm font-semibold text-slate-800 dark:text-slate-100">
+                  <span className="min-w-0 flex-1 break-words text-sm font-semibold text-slate-800 dark:text-slate-100">
                     {personalInfo.location[lang]}
                   </span>
                 </a>
@@ -264,7 +264,7 @@ export default function ContactSection() {
 
               {/* Interactive Social Buttons */}
               <div className="mt-6 border-t border-slate-400/15 pt-5">
-                <div className="flex flex-wrap gap-2.5">
+                <div className="flex flex-wrap gap-2 sm:gap-2.5">
                   {SOCIAL_PLATFORMS.map((platform) => (
                     <SocialIconButton key={platform} platform={platform} size="lg" />
                   ))}

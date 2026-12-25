@@ -205,7 +205,7 @@ export default function SocialIconButton({
       {tooltip ? (
         <div
           role="status"
-          className="pointer-events-none absolute bottom-[calc(100%+10px)] left-1/2 z-40 -translate-x-1/2 whitespace-nowrap rounded-lg border border-gold/40 bg-navy-900/95 px-3 py-1.5 text-xs font-medium text-white shadow-xl animate-zoom-in"
+          className="pointer-events-none absolute bottom-[calc(100%+10px)] left-1/2 z-40 max-w-[calc(100vw-2rem)] -translate-x-1/2 truncate whitespace-nowrap rounded-lg border border-gold/40 bg-navy-900/95 px-3 py-1.5 text-xs font-medium text-white shadow-xl animate-zoom-in"
         >
           {tooltip}
         </div>

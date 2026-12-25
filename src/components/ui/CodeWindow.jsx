@@ -27,20 +27,20 @@ export default function CodeWindow({
       ref={enableTilt ? tilt.ref : undefined}
       onMouseMove={enableTilt ? tilt.onMouseMove : undefined}
       onMouseLeave={enableTilt ? tilt.onMouseLeave : undefined}
-      className={`glass-panel group relative overflow-hidden rounded-2xl transition-all duration-300 ${accentRing} ${className}`}
+      className={`glass-panel group relative w-full min-w-0 max-w-full overflow-hidden rounded-2xl transition-all duration-300 ${accentRing} ${className}`}
       style={{ transformStyle: enableTilt ? "preserve-3d" : undefined }}
     >
       {/* Top editor bar with 3 colored dots */}
       <div
         dir="ltr"
-        className="flex items-center justify-between border-b border-slate-400/15 px-4 py-2.5"
+        className="flex min-w-0 items-center justify-between gap-2 border-b border-slate-400/15 px-3 py-2.5 sm:px-4"
         style={{ backgroundColor: "var(--bg-code-bar)" }}
       >
-        <div className="flex items-center gap-2">
-          <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F56] shadow-[0_0_8px_rgba(255,95,86,0.55)]" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[#FFBD2E] shadow-[0_0_8px_rgba(255,189,46,0.55)]" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[#27C93F] shadow-[0_0_8px_rgba(39,201,63,0.55)]" />
-          <span className="ml-2 truncate font-mono text-[11px] text-slate-500 dark:text-slate-400">
+        <div className="flex min-w-0 flex-1 items-center gap-1.5 sm:gap-2">
+          <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#FF5F56] shadow-[0_0_8px_rgba(255,95,86,0.55)]" />
+          <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#FFBD2E] shadow-[0_0_8px_rgba(255,189,46,0.55)]" />
+          <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#27C93F] shadow-[0_0_8px_rgba(39,201,63,0.55)]" />
+          <span className="ml-1.5 min-w-0 truncate font-mono text-[11px] text-slate-500 dark:text-slate-400 sm:ml-2">
             {title}
           </span>
         </div>
@@ -48,7 +48,7 @@ export default function CodeWindow({
       </div>
 
       {/* Card body */}
-      <div className={bodyClassName}>{children}</div>
+      <div className={`min-w-0 ${bodyClassName}`}>{children}</div>
     </div>
   );
 }

@@ -102,9 +102,9 @@ export default function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="relative border-y border-slate-400/10 bg-slate-100/50 py-20 dark:bg-navy-900/40 md:py-28"
+      className="relative w-full border-y border-slate-400/10 bg-slate-100/50 py-16 dark:bg-navy-900/40 sm:py-20 md:py-28"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader tag={s.tag} title={s.title} subtitle={s.subtitle} />
 
         {/* Filter bar */}
@@ -132,9 +132,9 @@ export default function ProjectsSection() {
         {filtered.length === 0 ? (
           <p className="py-12 text-center text-slate-500">{s.noProjects}</p>
         ) : (
-          <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 sm:gap-7 md:grid-cols-2 lg:grid-cols-3">
             {filtered.map((project, idx) => (
-              <Reveal key={project.id} delay={idx * 60}>
+              <Reveal key={project.id} delay={idx * 60} className="min-w-0">
                 <CodeWindow
                   title={`${project.id}.tsx`}
                   enableTilt
@@ -158,17 +158,17 @@ export default function ProjectsSection() {
                       src={project.image}
                       alt={project.title[lang]}
                       loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover/img:scale-105"
+                      className="h-full w-full max-w-full object-cover transition-transform duration-500 group-hover/img:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-navy-950/70 via-navy-950/10 to-transparent opacity-80 transition group-hover/img:opacity-60" />
                   </button>
 
                   {/* Body */}
-                  <div className="flex flex-1 flex-col p-5">
-                    <h3 className="font-display text-lg font-bold text-slate-900 dark:text-white">
+                  <div className="flex min-w-0 flex-1 flex-col p-4 sm:p-5">
+                    <h3 className="break-words font-display text-base font-bold text-slate-900 dark:text-white sm:text-lg">
                       {project.title[lang]}
                     </h3>
-                    <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                    <p className="mt-2 line-clamp-3 flex-1 break-words text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                       {project.shortDesc[lang]}
                     </p>
 
@@ -178,7 +178,7 @@ export default function ProjectsSection() {
                         <span
                           key={tech}
                           dir="ltr"
-                          className="rounded-md border border-slate-400/20 bg-slate-100 px-2 py-0.5 font-mono text-[11px] font-medium text-slate-700 dark:bg-navy-950/70 dark:text-electric-cyan"
+                          className="max-w-full break-words rounded-md border border-slate-400/20 bg-slate-100 px-2 py-0.5 font-mono text-[11px] font-medium text-slate-700 dark:bg-navy-950/70 dark:text-electric-cyan"
                         >
                           {tech}
                         </span>
@@ -186,21 +186,21 @@ export default function ProjectsSection() {
                     </div>
 
                     {/* Buttons */}
-                    <div className="mt-5 flex items-center gap-2.5 border-t border-slate-400/15 pt-4">
+                    <div className="mt-5 flex flex-col items-stretch gap-2.5 border-t border-slate-400/15 pt-4 sm:flex-row sm:items-center">
                       <button
                         type="button"
                         onClick={() => openProject(project)}
-                        className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-electric px-3 py-2 text-xs font-bold text-white transition hover:bg-electric-deep dark:bg-gold dark:text-navy-950 dark:hover:bg-gold-soft"
+                        className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-electric px-3 py-2.5 text-xs font-bold text-white transition hover:bg-electric-deep dark:bg-gold dark:text-navy-950 dark:hover:bg-gold-soft sm:flex-1 sm:py-2"
                       >
-                        <ExternalLink className="h-3.5 w-3.5" />
+                        <ExternalLink className="h-3.5 w-3.5 shrink-0" />
                         <span>{s.viewProject}</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => handleLink(project.githubUrl, s.viewCode)}
-                        className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-slate-400/25 bg-white/75 px-3 py-2 text-xs font-semibold text-slate-800 transition hover:border-gold hover:text-electric-deep dark:bg-navy-950/70 dark:text-slate-200 dark:hover:text-gold"
+                        className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-slate-400/25 bg-white/75 px-3 py-2.5 text-xs font-semibold text-slate-800 transition hover:border-gold hover:text-electric-deep dark:bg-navy-950/70 dark:text-slate-200 dark:hover:text-gold sm:flex-1 sm:py-2"
                       >
-                        <Github className="h-3.5 w-3.5" />
+                        <Github className="h-3.5 w-3.5 shrink-0" />
                         <span>{s.viewCode}</span>
                       </button>
                     </div>
@@ -282,11 +282,11 @@ export default function ProjectsSection() {
                 </div>
               ) : null}
 
-              <div className="pointer-events-none absolute bottom-4 start-5 end-5">
+              <div className="pointer-events-none absolute bottom-4 start-4 end-4 sm:start-5 sm:end-5">
                 <span className="inline-block rounded-full border border-gold/50 bg-navy-950/75 px-3 py-0.5 font-mono text-[11px] font-semibold uppercase text-gold">
                   {selected.category}
                 </span>
-                <h3 className="mt-2 font-display text-2xl font-extrabold text-white">
+                <h3 className="mt-2 break-words font-display text-lg font-extrabold text-white sm:text-2xl">
                   {selected.title[lang]}
                 </h3>
               </div>
@@ -294,8 +294,8 @@ export default function ProjectsSection() {
 
             {/* Thumbnail previews under main image */}
             {galleryImages.length > 1 ? (
-              <div className="border-b border-slate-400/15 bg-slate-100/70 px-4 py-3 dark:bg-navy-950/70 sm:px-6">
-                <div className="flex items-center justify-center gap-2.5 overflow-x-auto pb-0.5">
+              <div className="border-b border-slate-400/15 bg-slate-100/70 px-3 py-3 dark:bg-navy-950/70 sm:px-6">
+                <div className="flex max-w-full items-center justify-start gap-2.5 overflow-x-auto pb-0.5 sm:justify-center">
                   {galleryImages.map((imgSrc, i) => {
                     const isActive = i === activeImgIdx;
                     return (
@@ -324,8 +324,8 @@ export default function ProjectsSection() {
               </div>
             ) : null}
 
-            <div className="p-6 sm:p-8">
-              <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-200 sm:text-[15px]">
+            <div className="p-4 sm:p-6 md:p-8">
+              <p className="break-words text-sm leading-relaxed text-slate-700 dark:text-slate-200 sm:text-[15px]">
                 {selected.fullDesc[lang]}
               </p>
 
@@ -337,10 +337,10 @@ export default function ProjectsSection() {
                   {selected.highlights[lang].map((item, i) => (
                     <li
                       key={i}
-                      className="flex items-start gap-2 text-sm text-slate-700 dark:text-slate-300"
+                      className="flex min-w-0 items-start gap-2 text-sm text-slate-700 dark:text-slate-300"
                     >
                       <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
-                      <span>{item}</span>
+                      <span className="min-w-0 break-words">{item}</span>
                     </li>
                   ))}
                 </ul>
@@ -355,7 +355,7 @@ export default function ProjectsSection() {
                     <span
                       key={tech}
                       dir="ltr"
-                      className="rounded-lg border border-electric/30 bg-electric/10 px-3 py-1 font-mono text-xs font-semibold text-electric-deep dark:border-electric-cyan/30 dark:bg-electric-cyan/10 dark:text-electric-cyan"
+                      className="max-w-full break-words rounded-lg border border-electric/30 bg-electric/10 px-3 py-1 font-mono text-xs font-semibold text-electric-deep dark:border-electric-cyan/30 dark:bg-electric-cyan/10 dark:text-electric-cyan"
                     >
                       {tech}
                     </span>
@@ -363,21 +363,21 @@ export default function ProjectsSection() {
                 </div>
               </div>
 
-              <div className="mt-7 flex flex-wrap gap-3 border-t border-slate-400/15 pt-5">
+              <div className="mt-7 flex flex-col gap-3 border-t border-slate-400/15 pt-5 sm:flex-row sm:flex-wrap">
                 <button
                   type="button"
                   onClick={() => handleLink(selected.liveUrl, s.livePreviewBtn)}
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-gold-rich to-gold px-5 py-2.5 text-sm font-bold text-navy-950 shadow-glow-gold transition hover:brightness-105"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-gold-rich to-gold px-5 py-2.5 text-sm font-bold text-navy-950 shadow-glow-gold transition hover:brightness-105 sm:flex-1"
                 >
-                  <ExternalLink className="h-4 w-4" />
+                  <ExternalLink className="h-4 w-4 shrink-0" />
                   <span>{s.livePreviewBtn}</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => handleLink(selected.githubUrl, s.sourceCodeBtn)}
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-slate-400/25 px-5 py-2.5 text-sm font-semibold text-slate-800 transition hover:border-electric hover:text-electric-deep dark:text-slate-200 dark:hover:border-gold dark:hover:text-gold"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-400/25 px-5 py-2.5 text-sm font-semibold text-slate-800 transition hover:border-electric hover:text-electric-deep dark:text-slate-200 dark:hover:border-gold dark:hover:text-gold sm:flex-1"
                 >
-                  <Github className="h-4 w-4" />
+                  <Github className="h-4 w-4 shrink-0" />
                   <span>{s.sourceCodeBtn}</span>
                 </button>
               </div>

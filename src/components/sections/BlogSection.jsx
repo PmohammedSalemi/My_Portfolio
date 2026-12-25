@@ -29,41 +29,41 @@ export default function BlogSection() {
   const ReadArrow = isRtl ? ArrowLeft : ArrowRight;
 
   return (
-    <section id="blog" className="relative py-20 md:py-28">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section id="blog" className="relative w-full py-16 sm:py-20 md:py-28">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader tag={s.tag} title={s.title} subtitle={s.subtitle} />
 
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {blogPosts.map((post, idx) => (
-            <Reveal key={post.id} delay={idx * 80}>
+            <Reveal key={post.id} delay={idx * 80} className="min-w-0">
               <CodeWindow
                 title={`article_${idx + 1}.md`}
                 accent={idx === 0 ? "gold" : idx === 1 ? "blue" : "cyan"}
                 enableTilt
                 className="flex h-full flex-col"
-                bodyClassName="flex flex-1 flex-col p-6"
+                bodyClassName="flex flex-1 flex-col p-5 sm:p-6"
               >
                 <div className="flex flex-wrap items-center gap-2.5 text-[11px] font-medium text-slate-500 dark:text-slate-400">
                   <span className="rounded-full bg-electric/15 px-2.5 py-0.5 font-semibold text-electric-deep dark:bg-gold/15 dark:text-gold">
                     {post.category[lang]}
                   </span>
                   <span className="inline-flex items-center gap-1">
-                    <Clock className="h-3.5 w-3.5" />
+                    <Clock className="h-3.5 w-3.5 shrink-0" />
                     {post.readTime} {s.minRead}
                   </span>
                 </div>
 
-                <h3 className="mt-4 font-display text-lg font-bold leading-snug text-slate-900 dark:text-white">
+                <h3 className="mt-4 break-words font-display text-base font-bold leading-snug text-slate-900 dark:text-white sm:text-lg">
                   {post.title[lang]}
                 </h3>
 
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                <p className="mt-3 flex-1 break-words text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                   {post.excerpt[lang]}
                 </p>
 
-                <div className="mt-5 flex items-center justify-between border-t border-slate-400/15 pt-4">
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-400/15 pt-4">
                   <span className="inline-flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
-                    <Calendar className="h-3.5 w-3.5" />
+                    <Calendar className="h-3.5 w-3.5 shrink-0" />
                     {post.date[lang]}
                   </span>
                   <button
@@ -72,7 +72,7 @@ export default function BlogSection() {
                     className="inline-flex items-center gap-1.5 text-xs font-bold text-electric-deep transition hover:text-gold dark:text-gold"
                   >
                     <span>{s.readMore}</span>
-                    <ReadArrow className="h-3.5 w-3.5" />
+                    <ReadArrow className="h-3.5 w-3.5 shrink-0" />
                   </button>
                 </div>
               </CodeWindow>

@@ -40,37 +40,37 @@ export default function AmbitionsSection() {
   return (
     <section
       id="ambitions"
-      className="relative border-y border-slate-400/10 bg-slate-100/50 py-20 dark:bg-navy-900/40 md:py-28"
+      className="relative w-full border-y border-slate-400/10 bg-slate-100/50 py-16 dark:bg-navy-900/40 sm:py-20 md:py-28"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader tag={s.tag} title={s.title} subtitle={s.subtitle} />
 
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {ambitions.map((goal, idx) => {
             const Icon = ICON_MAP[goal.id] || Rocket;
             const style = COLOR_STYLES[goal.color] || COLOR_STYLES.blue;
             return (
-              <Reveal key={goal.id} delay={idx * 90}>
+              <Reveal key={goal.id} delay={idx * 90} className="min-w-0">
                 <div
-                  className={`glass-panel relative flex h-full flex-col overflow-hidden rounded-3xl p-7 transition-all duration-300 hover:-translate-y-1.5 ${style.ring}`}
+                  className={`glass-panel relative flex h-full min-w-0 flex-col overflow-hidden rounded-3xl p-5 transition-all duration-300 hover:-translate-y-1.5 sm:p-7 ${style.ring}`}
                 >
                   <div
                     className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${style.bar}`}
                   />
                   <span
-                    className={`flex h-14 w-14 items-center justify-center rounded-2xl ${style.iconWrap}`}
+                    className={`flex h-12 w-12 items-center justify-center rounded-2xl sm:h-14 sm:w-14 ${style.iconWrap}`}
                   >
-                    <Icon className="h-7 w-7" />
+                    <Icon className="h-6 w-6 sm:h-7 sm:w-7" />
                   </span>
                   <span
-                    className={`mt-5 inline-flex w-fit rounded-full px-3 py-1 font-mono text-[11px] font-semibold ${style.badge}`}
+                    className={`mt-5 inline-flex w-fit max-w-full break-words rounded-full px-3 py-1 font-mono text-[11px] font-semibold ${style.badge}`}
                   >
                     {goal.timeframe[lang]}
                   </span>
-                  <h3 className="mt-4 font-display text-xl font-extrabold text-slate-900 dark:text-white">
+                  <h3 className="mt-4 break-words font-display text-lg font-extrabold text-slate-900 dark:text-white sm:text-xl">
                     {goal.title[lang]}
                   </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                  <p className="mt-3 break-words text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                     {goal.description[lang]}
                   </p>
                 </div>

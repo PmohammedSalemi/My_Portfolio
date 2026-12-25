@@ -44,7 +44,7 @@ function triggerBlobDownload(blob, filename) {
  * Downloads TRUE text-based PDF or single-column DOCX from /api/export?type=ats.
  * Never uses html2canvas or image conversion. Only offers PDF and DOCX.
  */
-export default function AtsExportDropdown({ buttonLabel }) {
+export default function AtsExportDropdown({ buttonLabel, fullWidthMobile = false }) {
   const { data, lang: siteLang, showToast } = useApp();
   const isSiteAr = siteLang === "ar";
 
@@ -122,22 +122,22 @@ export default function AtsExportDropdown({ buttonLabel }) {
     buttonLabel || (isSiteAr ? "تحميل سيفي ATS" : "Download ATS CV");
 
   return (
-    <div ref={rootRef} className="relative inline-block">
+    <div ref={rootRef} className={`relative ${fullWidthMobile ? "block w-full sm:inline-block sm:w-auto" : "inline-block"}`}>
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-haspopup="menu"
-        className="inline-flex items-center gap-2 rounded-xl border border-emerald-500/45 bg-emerald-500/10 px-5 py-3 text-sm font-bold text-emerald-700 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-400 hover:bg-emerald-500/20 dark:text-emerald-300"
+        className={`inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-500/45 bg-emerald-500/10 px-5 py-3 text-sm font-bold text-emerald-700 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-400 hover:bg-emerald-500/20 dark:text-emerald-300 ${fullWidthMobile ? "w-full sm:w-auto" : ""}`}
       >
         {exportingFormat ? (
-          <Loader2 className="h-4 w-4 animate-spin" />
+          <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
         ) : (
-          <FileCheck2 className="h-4 w-4" />
+          <FileCheck2 className="h-4 w-4 shrink-0" />
         )}
-        <span>{label}</span>
+        <span className="truncate">{label}</span>
         <ChevronDown
-          className={`h-4 w-4 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+          className={`h-4 w-4 shrink-0 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
         />
       </button>
 
@@ -145,7 +145,7 @@ export default function AtsExportDropdown({ buttonLabel }) {
         <div
           dir={isSiteAr ? "rtl" : "ltr"}
           role="menu"
-          className="glass-panel-strong absolute start-0 top-full z-50 mt-2.5 w-72 max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-emerald-500/40 bg-white/95 p-3 shadow-2xl animate-zoom-in dark:bg-navy-950/95"
+          className="glass-panel-strong absolute start-0 top-full z-50 mt-2.5 w-full max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-emerald-500/40 bg-white/95 p-3 shadow-2xl animate-zoom-in dark:bg-navy-950/95 sm:w-72"
         >
           <p className="mb-2.5 text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">
             {isSiteAr

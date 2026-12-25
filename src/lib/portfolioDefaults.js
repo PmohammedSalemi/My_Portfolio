@@ -1,3 +1,5 @@
+import { normalizeCertificate, sortCertificates } from "./certificates";
+
 /**
  * Builds normalized CV and Portfolio export payloads so edits made in Admin
  * immediately flow into PDF, DOCX, and PNG exports in both Arabic and English.
@@ -152,12 +154,19 @@ export function normalizePortfolioData(raw) {
     })
   );
 
+  const certificates = sortCertificates(
+    (Array.isArray(raw.certificates) ? raw.certificates : []).map((cert, idx) =>
+      normalizeCertificate(cert, idx)
+    )
+  );
+
   return {
     ...raw,
     cv,
     masteredTools,
     testimonials,
     skillCategories,
+    certificates,
   };
 }
 

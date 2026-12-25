@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
+  Award,
   Briefcase,
   Camera,
   CheckCircle2,
@@ -38,6 +39,7 @@ import CvTab from "./CvTab";
 import SkillsTab from "./SkillsTab";
 import ToolsTab from "./ToolsTab";
 import TestimonialsTab from "./TestimonialsTab";
+import CertificatesTab from "./CertificatesTab";
 
 const MAX_PROJECT_IMAGES = 5;
 const SERVER_ALLOWED_IMAGE_TYPES = new Set(["image/jpeg", "image/jpg", "image/png", "image/webp"]);
@@ -738,6 +740,7 @@ export default function AdminClient({ initialAuthenticated }) {
     { id: "cv", label: t.tabs.cv, icon: FileText },
     { id: "photo", label: t.tabs.photo, icon: Camera },
     { id: "projects", label: t.tabs.projects, icon: FolderKanban },
+    { id: "certificates", label: t.tabs.certificates, icon: Award },
     { id: "skills", label: t.tabs.skills, icon: Sparkles },
     { id: "tools", label: t.tabs.tools, icon: Wrench },
     { id: "experience", label: t.tabs.experience, icon: Briefcase },
@@ -872,9 +875,10 @@ export default function AdminClient({ initialAuthenticated }) {
                 </h1>
                 <p className="mt-2 text-sm text-slate-300">{t.overview.subtitle}</p>
 
-                <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+                <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-7">
                   {[
                     { label: t.overview.projectsCount, val: draft.projects.length, tab: "projects" },
+                    { label: t.overview.certificatesCount, val: (draft.certificates || []).length, tab: "certificates" },
                     { label: t.overview.categoriesCount, val: draft.skillCategories.length, tab: "skills" },
                     { label: t.overview.skillsCount, val: totalSkills, tab: "skills" },
                     { label: t.overview.toolsCount, val: (draft.masteredTools || []).length, tab: "tools" },
@@ -1470,6 +1474,23 @@ export default function AdminClient({ initialAuthenticated }) {
                 ))}
               </div>
             </div>
+          ) : null}
+
+          {/* ---------------- CERTIFICATES TAB ---------------- */}
+          {draft && activeTab === "certificates" ? (
+            <CertificatesTab
+              draft={draft}
+              lang={lang}
+              flash={flash}
+              onUnauthorized={() => {
+                setAuthenticated(false);
+                setDraft(null);
+              }}
+              onCertificatesChange={(nextCertificates) => {
+                setDraft((prev) => (prev ? { ...prev, certificates: nextCertificates } : prev));
+                setGlobalData((prev) => (prev ? { ...prev, certificates: nextCertificates } : prev));
+              }}
+            />
           ) : null}
 
           {/* ---------------- SKILLS TAB ---------------- */}

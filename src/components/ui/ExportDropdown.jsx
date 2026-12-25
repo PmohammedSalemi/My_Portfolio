@@ -22,6 +22,7 @@ export default function ExportDropdown({
   type = "cv", // "cv" | "portfolio"
   buttonLabel,
   variant = "gold", // "gold" | "blue"
+  fullWidthMobile = false,
 }) {
   const { data, lang: siteLang, showToast } = useApp();
   const isSiteAr = siteLang === "ar";
@@ -178,11 +179,11 @@ export default function ExportDropdown({
 
   const buttonClasses =
     variant === "gold"
-      ? "inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-gold-rich via-gold to-gold-soft px-5 py-3 text-sm font-bold text-navy-950 shadow-glow-gold transition-all duration-300 hover:-translate-y-0.5 hover:brightness-105"
-      : "inline-flex items-center gap-2 rounded-xl border border-gold/55 bg-navy-900/90 px-5 py-3 text-sm font-bold text-gold shadow-glow-blue transition-all duration-300 hover:-translate-y-0.5 hover:bg-navy-800 hover:border-gold dark:bg-navy-900/95";
+      ? `inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-gold-rich via-gold to-gold-soft px-5 py-3 text-sm font-bold text-navy-950 shadow-glow-gold transition-all duration-300 hover:-translate-y-0.5 hover:brightness-105 ${fullWidthMobile ? "w-full sm:w-auto" : ""}`
+      : `inline-flex items-center justify-center gap-2 rounded-xl border border-gold/55 bg-navy-900/90 px-5 py-3 text-sm font-bold text-gold shadow-glow-blue transition-all duration-300 hover:-translate-y-0.5 hover:bg-navy-800 hover:border-gold dark:bg-navy-900/95 ${fullWidthMobile ? "w-full sm:w-auto" : ""}`;
 
   return (
-    <div ref={rootRef} className="relative inline-block">
+    <div ref={rootRef} className={`relative ${fullWidthMobile ? "block w-full sm:inline-block sm:w-auto" : "inline-block"}`}>
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
@@ -191,13 +192,13 @@ export default function ExportDropdown({
         className={buttonClasses}
       >
         {exportingFormat ? (
-          <Loader2 className="h-4 w-4 animate-spin" />
+          <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
         ) : (
-          <Download className="h-4 w-4" />
+          <Download className="h-4 w-4 shrink-0" />
         )}
-        <span>{buttonLabel}</span>
+        <span className="truncate">{buttonLabel}</span>
         <ChevronDown
-          className={`h-4 w-4 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+          className={`h-4 w-4 shrink-0 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
         />
       </button>
 
@@ -205,7 +206,7 @@ export default function ExportDropdown({
         <div
           dir={isSiteAr ? "rtl" : "ltr"}
           role="menu"
-          className="glass-panel-strong absolute start-0 top-full z-50 mt-2.5 w-72 max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-gold/40 bg-white/95 p-3 shadow-2xl animate-zoom-in dark:bg-navy-950/95"
+          className="glass-panel-strong absolute start-0 top-full z-50 mt-2.5 w-full max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-gold/40 bg-white/95 p-3 shadow-2xl animate-zoom-in dark:bg-navy-950/95 sm:w-72"
         >
           {/* Step 1: Choose Language */}
           <p className="mb-2 text-[11px] font-bold text-slate-600 dark:text-slate-300">

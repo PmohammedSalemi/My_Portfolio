@@ -15,12 +15,12 @@ export default function TestimonialsSection() {
   return (
     <section
       id="testimonials"
-      className="relative border-y border-slate-400/10 bg-slate-100/50 py-20 dark:bg-navy-900/40 md:py-28"
+      className="relative w-full border-y border-slate-400/10 bg-slate-100/50 py-16 dark:bg-navy-900/40 sm:py-20 md:py-28"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader tag={s.tag} title={s.title} subtitle={s.subtitle} />
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {testimonials.map((item, idx) => {
             const rating =
               typeof item.rating === "number"
@@ -40,8 +40,8 @@ export default function TestimonialsSection() {
                 : item.quote?.[lang] || item.quote?.ar || item.quote?.en || "";
 
             return (
-              <Reveal key={item.id || idx} delay={idx * 80}>
-                <div className="glass-panel flex h-full flex-col rounded-3xl p-7 transition-all duration-300 hover:-translate-y-1 hover:border-gold/45">
+              <Reveal key={item.id || idx} delay={idx * 80} className="min-w-0">
+                <div className="glass-panel flex h-full min-w-0 flex-col rounded-3xl p-5 transition-all duration-300 hover:-translate-y-1 hover:border-gold/45 sm:p-7">
                   <div className="flex items-center justify-between">
                     <div
                       className="flex items-center gap-0.5 text-gold"
@@ -58,14 +58,14 @@ export default function TestimonialsSection() {
                         />
                       ))}
                     </div>
-                    <Quote className="h-7 w-7 text-electric/25 dark:text-gold/25" />
+                    <Quote className="h-7 w-7 shrink-0 text-electric/25 dark:text-gold/25" />
                   </div>
 
-                  <p className="mt-5 flex-1 text-sm leading-[1.85] text-slate-700 dark:text-slate-200">
+                  <p className="mt-5 flex-1 break-words text-sm leading-[1.85] text-slate-700 dark:text-slate-200">
                     “{displayQuote}”
                   </p>
 
-                  <div className="mt-6 flex items-center gap-3.5 border-t border-slate-400/15 pt-5">
+                  <div className="mt-6 flex min-w-0 items-center gap-3.5 border-t border-slate-400/15 pt-5">
                     {item.photo ? (
                       <img
                         src={item.photo}
@@ -78,11 +78,11 @@ export default function TestimonialsSection() {
                         {displayName.trim().slice(0, 1) || "★"}
                       </span>
                     )}
-                    <div className="min-w-0">
-                      <p className="truncate font-display text-sm font-bold text-slate-900 dark:text-white">
+                    <div className="min-w-0 flex-1">
+                      <p className="break-words font-display text-sm font-bold text-slate-900 dark:text-white">
                         {displayName}
                       </p>
-                      <p className="truncate text-xs text-slate-500 dark:text-slate-400">
+                      <p className="break-words text-xs text-slate-500 dark:text-slate-400">
                         {displayRole}
                       </p>
                     </div>
