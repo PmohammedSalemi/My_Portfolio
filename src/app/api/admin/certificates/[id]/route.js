@@ -6,6 +6,7 @@ import {
   sortCertificates,
   validateCertificateInput,
 } from "@/lib/certificates";
+import { deleteOrphanedImageIfUnused } from "@/lib/imageStorage";
 
 export const dynamic = "force-dynamic";
 
@@ -47,6 +48,7 @@ export async function PUT(request, context) {
     }
 
     const existing = currentList[idx];
+    const previousImage = existing?.image || "";
     const updatedCert = normalizeCertificate(
       {
         ...existing,
@@ -60,6 +62,11 @@ export async function PUT(request, context) {
     nextList[idx] = updatedCert;
     data.certificates = sortCertificates(nextList);
     await writePortfolioData(data);
+
+    // Clean up replaced image if nothing else references it
+    if (previousImage && previousImage !== updatedCert.image) {
+      await deleteOrphanedImageIfUnused(previousImage, data);
+    }
 
     return NextResponse.json({
       ok: true,
@@ -89,8 +96,8 @@ export async function DELETE(_request, context) {
 
     const data = await readPortfolioData();
     const currentList = Array.isArray(data.certificates) ? data.certificates : [];
-    const exists = currentList.some((item) => item?.id === targetId);
-    if (!exists) {
+    const targetCert = currentList.find((item) => item?.id === targetId);
+    if (!targetCert) {
       return NextResponse.json(
         { ok: false, error: "لم يتم العثور على الشهادة المطلوبة." },
         { status: 404 }
@@ -99,6 +106,11 @@ export async function DELETE(_request, context) {
 
     data.certificates = sortCertificates(currentList.filter((item) => item?.id !== targetId));
     await writePortfolioData(data);
+
+    // Clean up deleted certificate's image if no other record uses it
+    if (targetCert.image) {
+      await deleteOrphanedImageIfUnused(targetCert.image, data);
+    }
 
     return NextResponse.json({
       ok: true,

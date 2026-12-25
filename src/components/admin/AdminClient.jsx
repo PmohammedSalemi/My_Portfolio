@@ -402,9 +402,9 @@ export default function AdminClient({ initialAuthenticated }) {
       fd.append("file", file);
       fd.append("target", "profile");
       const res = await fetch("/api/admin/upload", { method: "POST", body: fd });
-      const json = await res.json();
+      const json = await res.json().catch(() => ({}));
       if (!res.ok || !json.ok) {
-        flash(t.photo.uploadError, "err");
+        flash(json?.message || t.photo.uploadError, "err");
         return;
       }
       setDraft((prev) => ({
@@ -492,11 +492,16 @@ export default function AdminClient({ initialAuthenticated }) {
 
       if (!res.ok || !json.ok || !json.url) {
         const msg =
-          json?.error === "INVALID_TYPE"
+          json?.message ||
+          (json?.error === "INVALID_TYPE"
             ? t.projects.invalidImageType
             : json?.error === "FILE_TOO_LARGE"
               ? t.projects.imageTooLarge
-              : t.projects.uploadSlotError;
+              : json?.error === "STORAGE_NOT_CONFIGURED"
+                ? isRtl
+                  ? "خدمة التخزين السحابي (Vercel Blob) غير مُفعّلة. أضف BLOB_READ_WRITE_TOKEN في إعدادات Vercel."
+                  : "Vercel Blob storage is not configured (missing BLOB_READ_WRITE_TOKEN)."
+                : t.projects.uploadSlotError);
         setSlotError(slotIndex, msg);
         flash(msg, "err");
         return;

@@ -9,6 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@vercel/blob": "^3.0.1",
     "docx": "^9.20.0",
     "html2canvas": "^1.4.1",
     "jspdf": "^4.2.1",

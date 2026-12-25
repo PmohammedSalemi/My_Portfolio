@@ -272,9 +272,23 @@ export default function CertificatesTab({
       }
       const json = await res.json().catch(() => ({}));
       if (!res.ok || !json.ok || !json.url) {
-        const msg = isAr
-          ? "تعذر رفع صورة الشهادة. تأكد من صيغة الملف وحجمه."
-          : "Failed to upload certificate image.";
+        const msg =
+          json?.message ||
+          (json?.error === "INVALID_TYPE"
+            ? isAr
+              ? "صيغة الملف غير مدعومة (المدعوم: JPG, JPEG, PNG, WebP)."
+              : "Unsupported file type (allowed: JPG, JPEG, PNG, WebP)."
+            : json?.error === "FILE_TOO_LARGE"
+              ? isAr
+                ? "حجم الصورة أكبر من الحد المسموح به (5MB)."
+                : "Image exceeds the 5 MB limit."
+              : json?.error === "STORAGE_NOT_CONFIGURED"
+                ? isAr
+                  ? "خدمة التخزين السحابي (Vercel Blob) غير مُفعّلة. أضف BLOB_READ_WRITE_TOKEN في Vercel."
+                  : "Vercel Blob storage is not configured (missing BLOB_READ_WRITE_TOKEN)."
+                : isAr
+                  ? "فشل حفظ الصورة في خدمة التخزين. يرجى المحاولة لاحقاً."
+                  : "Failed to store image. Please try again later.");
         setUploadError(msg);
         flash(msg, "err");
         return;
