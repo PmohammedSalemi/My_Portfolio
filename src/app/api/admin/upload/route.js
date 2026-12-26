@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { isAuthenticatedRequest } from "@/lib/adminAuth";
-import { readPortfolioData, writePortfolioData } from "@/lib/dataStore";
+import { updatePortfolioData } from "@/lib/dataStore";
 import {
   MAX_IMAGE_BYTES,
   detectImageFormatFromBuffer,
@@ -107,14 +107,15 @@ export async function POST(request) {
 
     if (target === "profile") {
       try {
-        const current = await readPortfolioData();
-        current.siteConfig = {
-          ...current.siteConfig,
-          profileImage: stored.url,
-        };
-        await writePortfolioData(current);
+        await updatePortfolioData((current) => {
+          current.siteConfig = {
+            ...current.siteConfig,
+            profileImage: stored.url,
+          };
+          return current;
+        });
       } catch (persistErr) {
-        console.error("[upload] Profile uploaded but updating data.json failed:", {
+        console.error("[upload] Profile uploaded but updating portfolio data failed:", {
           provider: stored.provider,
           code: persistErr?.code,
           message: persistErr?.message,

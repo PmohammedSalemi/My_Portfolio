@@ -383,7 +383,7 @@ export default function CertificatesTab({
         return;
       }
 
-      onCertificatesChange(json.certificates);
+      onCertificatesChange(json.certificates, json.etag);
       setFormOpen(false);
       flash(
         isEditing
@@ -426,7 +426,7 @@ export default function CertificatesTab({
         flash(json.error || (isAr ? "تعذر تغيير حالة النشر." : "Failed to update status."), "err");
         return;
       }
-      onCertificatesChange(json.certificates);
+      onCertificatesChange(json.certificates, json.etag);
       flash(
         nextPublished
           ? isAr
@@ -460,7 +460,7 @@ export default function CertificatesTab({
         flash(json.error || (isAr ? "تعذر حذف الشهادة." : "Failed to delete certificate."), "err");
         return;
       }
-      onCertificatesChange(json.certificates);
+      onCertificatesChange(json.certificates, json.etag);
       const removedTitle = getCertificateTitle(deleteTarget, lang);
       setDeleteTarget(null);
       flash(

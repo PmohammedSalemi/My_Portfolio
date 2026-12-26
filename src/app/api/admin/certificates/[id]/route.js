@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { isAuthenticatedRequest } from "@/lib/adminAuth";
-import { readPortfolioData, writePortfolioData } from "@/lib/dataStore";
+import { formatDataStoreError, updatePortfolioData } from "@/lib/dataStore";
 import {
   normalizeCertificate,
   sortCertificates,
@@ -8,6 +8,7 @@ import {
 } from "@/lib/certificates";
 import { deleteOrphanedImageIfUnused } from "@/lib/imageStorage";
 
+export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function PUT(request, context) {
@@ -37,46 +38,55 @@ export async function PUT(request, context) {
       );
     }
 
-    const data = await readPortfolioData();
-    const currentList = Array.isArray(data.certificates) ? data.certificates : [];
-    const idx = currentList.findIndex((item) => item?.id === targetId);
-    if (idx === -1) {
-      return NextResponse.json(
-        { ok: false, error: "لم يتم العثور على الشهادة المطلوبة." },
-        { status: 404 }
+    // Concurrency-safe read-modify-write (ETag ifMatch on Blob / mutex locally)
+    const { data, meta, etag } = await updatePortfolioData((current) => {
+      const currentList = Array.isArray(current.certificates) ? current.certificates : [];
+      const idx = currentList.findIndex((item) => item?.id === targetId);
+      if (idx === -1) {
+        const notFoundErr = new Error("لم يتم العثور على الشهادة المطلوبة.");
+        notFoundErr.code = "NOT_FOUND";
+        notFoundErr.status = 404;
+        throw notFoundErr;
+      }
+
+      const existing = currentList[idx];
+      const previousImage = existing?.image || "";
+      const updatedCert = normalizeCertificate(
+        {
+          ...existing,
+          ...payload,
+          id: targetId,
+        },
+        idx
       );
-    }
 
-    const existing = currentList[idx];
-    const previousImage = existing?.image || "";
-    const updatedCert = normalizeCertificate(
-      {
-        ...existing,
-        ...payload,
-        id: targetId,
-      },
-      idx
-    );
+      const nextList = [...currentList];
+      nextList[idx] = updatedCert;
+      current.certificates = sortCertificates(nextList);
 
-    const nextList = [...currentList];
-    nextList[idx] = updatedCert;
-    data.certificates = sortCertificates(nextList);
-    await writePortfolioData(data);
+      return {
+        __withMeta: true,
+        nextData: current,
+        meta: { updatedCert, previousImage },
+      };
+    });
 
     // Clean up replaced image if nothing else references it
-    if (previousImage && previousImage !== updatedCert.image) {
-      await deleteOrphanedImageIfUnused(previousImage, data);
+    if (meta?.previousImage && meta.previousImage !== meta.updatedCert?.image) {
+      await deleteOrphanedImageIfUnused(meta.previousImage, data);
     }
 
     return NextResponse.json({
       ok: true,
-      certificate: updatedCert,
+      certificate: meta.updatedCert,
       certificates: data.certificates,
+      etag,
     });
   } catch (err) {
+    const mapped = formatDataStoreError(err, "تعذر تحديث بيانات الشهادة.");
     return NextResponse.json(
-      { ok: false, error: err?.message || "UPDATE_FAILED" },
-      { status: 500 }
+      { ok: false, error: mapped.message, code: mapped.code },
+      { status: mapped.status }
     );
   }
 }
@@ -94,32 +104,43 @@ export async function DELETE(_request, context) {
       return NextResponse.json({ ok: false, error: "معرّف الشهادة غير صالح." }, { status: 400 });
     }
 
-    const data = await readPortfolioData();
-    const currentList = Array.isArray(data.certificates) ? data.certificates : [];
-    const targetCert = currentList.find((item) => item?.id === targetId);
-    if (!targetCert) {
-      return NextResponse.json(
-        { ok: false, error: "لم يتم العثور على الشهادة المطلوبة." },
-        { status: 404 }
-      );
-    }
+    // Concurrency-safe read-modify-write (ETag ifMatch on Blob / mutex locally)
+    const { data, meta: deletedImage, etag } = await updatePortfolioData((current) => {
+      const currentList = Array.isArray(current.certificates) ? current.certificates : [];
+      const targetCert = currentList.find((item) => item?.id === targetId);
+      if (!targetCert) {
+        const notFoundErr = new Error("لم يتم العثور على الشهادة المطلوبة.");
+        notFoundErr.code = "NOT_FOUND";
+        notFoundErr.status = 404;
+        throw notFoundErr;
+      }
 
-    data.certificates = sortCertificates(currentList.filter((item) => item?.id !== targetId));
-    await writePortfolioData(data);
+      current.certificates = sortCertificates(
+        currentList.filter((item) => item?.id !== targetId)
+      );
+
+      return {
+        __withMeta: true,
+        nextData: current,
+        meta: targetCert.image || "",
+      };
+    });
 
     // Clean up deleted certificate's image if no other record uses it
-    if (targetCert.image) {
-      await deleteOrphanedImageIfUnused(targetCert.image, data);
+    if (deletedImage) {
+      await deleteOrphanedImageIfUnused(deletedImage, data);
     }
 
     return NextResponse.json({
       ok: true,
       certificates: data.certificates,
+      etag,
     });
   } catch (err) {
+    const mapped = formatDataStoreError(err, "تعذر حذف الشهادة.");
     return NextResponse.json(
-      { ok: false, error: err?.message || "DELETE_FAILED" },
-      { status: 500 }
+      { ok: false, error: mapped.message, code: mapped.code },
+      { status: mapped.status }
     );
   }
 }

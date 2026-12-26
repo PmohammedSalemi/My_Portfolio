@@ -262,6 +262,7 @@ export default function AdminClient({ initialAuthenticated }) {
   const [loginError, setLoginError] = useState("");
 
   const [draft, setDraft] = useState(null);
+  const dataEtagRef = useRef("");
   const [loadingData, setLoadingData] = useState(false);
   const [dirty, setDirty] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -307,6 +308,7 @@ export default function AdminClient({ initialAuthenticated }) {
       const json = await res.json();
       if (json?.data) {
         setDraft(json.data);
+        dataEtagRef.current = typeof json.etag === "string" ? json.etag : "";
         setDirty(false);
       }
     } catch {
@@ -371,19 +373,23 @@ export default function AdminClient({ initialAuthenticated }) {
       const res = await fetch("/api/admin/content", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ data: draft }),
+        body: JSON.stringify({
+          data: draft,
+          etag: dataEtagRef.current || undefined,
+        }),
       });
       if (res.status === 401) {
         setAuthenticated(false);
         return;
       }
-      const json = await res.json();
+      const json = await res.json().catch(() => ({}));
       if (!res.ok || !json.ok) {
-        flash(t.saveError, "err");
+        flash(json?.error || t.saveError, "err");
         return;
       }
       setDraft(json.data);
       setGlobalData(json.data);
+      dataEtagRef.current = typeof json.etag === "string" ? json.etag : "";
       setDirty(false);
       flash(t.savedOk, "ok");
     } catch {
@@ -1491,9 +1497,12 @@ export default function AdminClient({ initialAuthenticated }) {
                 setAuthenticated(false);
                 setDraft(null);
               }}
-              onCertificatesChange={(nextCertificates) => {
+              onCertificatesChange={(nextCertificates, nextEtag) => {
                 setDraft((prev) => (prev ? { ...prev, certificates: nextCertificates } : prev));
                 setGlobalData((prev) => (prev ? { ...prev, certificates: nextCertificates } : prev));
+                if (typeof nextEtag === "string") {
+                  dataEtagRef.current = nextEtag;
+                }
               }}
             />
           ) : null}

@@ -1,12 +1,17 @@
 import { NextResponse } from "next/server";
 import { isAuthenticatedRequest } from "@/lib/adminAuth";
-import { readPortfolioData, writePortfolioData } from "@/lib/dataStore";
+import {
+  formatDataStoreError,
+  readPortfolioDataWithMeta,
+  updatePortfolioData,
+} from "@/lib/dataStore";
 import {
   normalizeCertificate,
   sortCertificates,
   validateCertificateInput,
 } from "@/lib/certificates";
 
+export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function GET() {
@@ -15,12 +20,20 @@ export async function GET() {
     return NextResponse.json({ ok: false, error: "UNAUTHORIZED" }, { status: 401 });
   }
 
-  const data = await readPortfolioData();
-  const certificates = sortCertificates(data.certificates || []);
-  return NextResponse.json(
-    { ok: true, certificates },
-    { headers: { "Cache-Control": "no-store" } }
-  );
+  try {
+    const { data, provider } = await readPortfolioDataWithMeta();
+    const certificates = sortCertificates(data.certificates || []);
+    return NextResponse.json(
+      { ok: true, certificates, provider },
+      { headers: { "Cache-Control": "no-store" } }
+    );
+  } catch (err) {
+    const mapped = formatDataStoreError(err, "تعذر قراءة قائمة الشهادات.");
+    return NextResponse.json(
+      { ok: false, error: mapped.message, code: mapped.code },
+      { status: mapped.status }
+    );
+  }
 }
 
 export async function POST(request) {
@@ -44,39 +57,43 @@ export async function POST(request) {
       );
     }
 
-    const data = await readPortfolioData();
-    const currentList = Array.isArray(data.certificates) ? data.certificates : [];
-
     const id = `cert-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
-    const nextOrder =
-      payload?.displayOrder !== undefined && payload?.displayOrder !== ""
-        ? Number(payload.displayOrder)
-        : currentList.length + 1;
 
-    const newCert = normalizeCertificate(
-      {
-        ...payload,
-        id,
-        displayOrder: nextOrder,
-      },
-      currentList.length
-    );
+    // Concurrency-safe read-modify-write (ETag ifMatch on Blob / mutex locally)
+    const { data, meta: createdCert, etag } = await updatePortfolioData((current) => {
+      const currentList = Array.isArray(current.certificates) ? current.certificates : [];
+      const nextOrder =
+        payload?.displayOrder !== undefined && payload?.displayOrder !== ""
+          ? Number(payload.displayOrder)
+          : currentList.length + 1;
 
-    data.certificates = sortCertificates([...currentList, newCert]);
-    await writePortfolioData(data);
+      const newCert = normalizeCertificate(
+        {
+          ...payload,
+          id,
+          displayOrder: nextOrder,
+        },
+        currentList.length
+      );
+
+      current.certificates = sortCertificates([...currentList, newCert]);
+      return { __withMeta: true, nextData: current, meta: newCert };
+    });
 
     return NextResponse.json(
       {
         ok: true,
-        certificate: newCert,
+        certificate: createdCert,
         certificates: data.certificates,
+        etag,
       },
       { status: 201 }
     );
   } catch (err) {
+    const mapped = formatDataStoreError(err, "تعذر إضافة الشهادة. يرجى المحاولة مرة أخرى.");
     return NextResponse.json(
-      { ok: false, error: err?.message || "CREATE_FAILED" },
-      { status: 500 }
+      { ok: false, error: mapped.message, code: mapped.code },
+      { status: mapped.status }
     );
   }
 }

@@ -3,6 +3,14 @@ import path from "path";
 import crypto from "crypto";
 import { put, del } from "@vercel/blob";
 import { PUBLIC_DIR, UPLOADS_DIR } from "./dataStore";
+import {
+  buildBlobAuthOptions,
+  getBlobToken,
+  isBlobConfigured,
+  isVercelEnvironment,
+} from "./blobConfig";
+
+export { getBlobToken, isBlobConfigured, isVercelEnvironment };
 
 export const MAX_IMAGE_BYTES = 5 * 1024 * 1024; // 5 MB
 
@@ -63,21 +71,6 @@ export function isAllowedExtensionAndMime(fileName = "", fileType = "") {
   return true;
 }
 
-export function getBlobToken() {
-  const token = process.env.BLOB_READ_WRITE_TOKEN?.trim();
-  return token || "";
-}
-
-export function isBlobConfigured() {
-  const hasToken = Boolean(getBlobToken());
-  const hasStoreId = Boolean(process.env.BLOB_STORE_ID?.trim());
-  return hasToken || hasStoreId;
-}
-
-export function isVercelEnvironment() {
-  return process.env.VERCEL === "1" || Boolean(process.env.VERCEL_ENV);
-}
-
 /**
  * Stores an image buffer in Vercel Blob (via BLOB_READ_WRITE_TOKEN or OIDC via BLOB_STORE_ID)
  * or falls back to local public/uploads/ strictly during local development.
@@ -98,13 +91,8 @@ export async function storeImageBuffer({ buffer, target = "upload", detected }) 
       access: "public",
       contentType: detected.mime,
       addRandomSuffix: false,
+      ...buildBlobAuthOptions(),
     };
-
-    // Pass explicit token when provided (local dev / token auth); omit to let @vercel/blob use OIDC automatically
-    const token = getBlobToken();
-    if (token) {
-      putOptions.token = token;
-    }
 
     const blob = await put(pathname, buffer, putOptions);
 
