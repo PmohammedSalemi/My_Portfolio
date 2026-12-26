@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { Quote, Star } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 import Reveal from "@/components/ui/Reveal";
@@ -67,9 +68,13 @@ export default function TestimonialsSection() {
 
                   <div className="mt-6 flex min-w-0 items-center gap-3.5 border-t border-slate-400/15 pt-5">
                     {item.photo ? (
-                      <img
+                      <Image
                         src={item.photo}
                         alt={displayName}
+                        width={48}
+                        height={48}
+                        quality={75}
+                        sizes="48px"
                         loading="lazy"
                         className="h-12 w-12 shrink-0 rounded-full border-2 border-gold/60 object-cover"
                       />

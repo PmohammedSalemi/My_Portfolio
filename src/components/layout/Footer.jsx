@@ -12,7 +12,7 @@ export default function Footer() {
   const { personalInfo } = data;
 
   return (
-    <footer className="no-print relative w-full border-t border-slate-400/15 bg-white/60 pt-12 pb-24 backdrop-blur-xl dark:bg-navy-950/90 sm:pt-14 md:pb-20">
+    <footer className="no-print relative w-full border-t border-slate-400/15 bg-white/90 pt-12 pb-24 dark:bg-navy-950/95 sm:pt-14 md:bg-white/60 md:backdrop-blur-xl md:dark:bg-navy-950/90 md:pb-20">
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 sm:gap-10 md:grid-cols-12">
           {/* Brand summary */}

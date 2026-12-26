@@ -16,6 +16,8 @@ import FloatingWhatsApp from "@/components/ui/FloatingWhatsApp";
 import BackToTop from "@/components/ui/BackToTop";
 import Toast from "@/components/ui/Toast";
 
+export const revalidate = 300;
+
 export default function HomePage() {
   return (
     <>

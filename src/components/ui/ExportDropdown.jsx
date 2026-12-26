@@ -2,10 +2,18 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import dynamic from "next/dynamic";
 import { ChevronDown, Download, FileImage, FileText, FileType2, Info, Loader2 } from "lucide-react";
 import { useApp } from "@/context/AppContext";
-import { CvExportView, PortfolioExportView } from "@/components/export/ExportTemplates";
-import { downloadDocxFile, exportRenderedContainer } from "@/lib/clientExport";
+
+const CvExportView = dynamic(
+  () => import("@/components/export/ExportTemplates").then((m) => m.CvExportView),
+  { ssr: false }
+);
+const PortfolioExportView = dynamic(
+  () => import("@/components/export/ExportTemplates").then((m) => m.PortfolioExportView),
+  { ssr: false }
+);
 
 const FORMATS = [
   { id: "pdf", label: "PDF", descAr: "مستند جاهز للطباعة", descEn: "Print-ready document", Icon: FileText },
@@ -73,6 +81,7 @@ export default function ExportDropdown({
 
     const run = async () => {
       try {
+        const { exportRenderedContainer } = await import("@/lib/clientExport");
         const result = await exportRenderedContainer({
           container: exportHostRef.current,
           type,
@@ -136,6 +145,7 @@ export default function ExportDropdown({
 
     if (format === "docx") {
       try {
+        const { downloadDocxFile } = await import("@/lib/clientExport");
         await downloadDocxFile({ type, lang: selectedLang, data });
         const docName =
           type === "portfolio"

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import Image from "next/image";
 import { ChevronDown, X } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 import CodeWindow from "@/components/ui/CodeWindow";
@@ -57,11 +58,15 @@ function ToolBadge({ tool, size = "md" }) {
   if (tool.iconType === "image" && tool.imageUrl) {
     return (
       <span
-        className={`flex ${boxCls} shrink-0 items-center justify-center overflow-hidden border border-white/15 bg-navy-900 shadow-inner transition-transform duration-300 group-hover:scale-110`}
+        className={`relative flex ${boxCls} shrink-0 items-center justify-center overflow-hidden border border-white/15 bg-navy-900 shadow-inner transition-transform duration-300 group-hover:scale-110`}
       >
-        <img
+        <Image
           src={tool.imageUrl}
           alt={getToolName(tool, "en")}
+          width={size === "sm" ? 36 : 44}
+          height={size === "sm" ? 36 : 44}
+          quality={75}
+          sizes={size === "sm" ? "36px" : "44px"}
           loading="lazy"
           className="h-full w-full object-contain"
         />

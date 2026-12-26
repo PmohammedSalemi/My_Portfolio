@@ -1,6 +1,6 @@
 import fs from "fs/promises";
 import path from "path";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag, unstable_cache } from "next/cache";
 import {
   BlobNotFoundError,
   BlobPreconditionFailedError,
@@ -19,6 +19,7 @@ export const DATA_JSON_PATH = path.join(process.cwd(), "src", "data", "data.json
 export const PUBLIC_DIR = path.join(process.cwd(), "public");
 export const UPLOADS_DIR = path.join(process.cwd(), "public", "uploads");
 export const DATA_BLOB_PATHNAME = "portfolio/portfolio-data.json";
+export const PORTFOLIO_CACHE_TAG = "portfolio-data";
 
 const MAX_CONFLICT_RETRIES = 5;
 
@@ -47,6 +48,20 @@ function createStoreError(code, message, status = 500, cause = null) {
   return err;
 }
 
+function containsBase64Image(value) {
+  if (!value) return false;
+  if (typeof value === "string") {
+    return value.trimStart().startsWith("data:image/");
+  }
+  if (Array.isArray(value)) {
+    return value.some(containsBase64Image);
+  }
+  if (typeof value === "object") {
+    return Object.values(value).some(containsBase64Image);
+  }
+  return false;
+}
+
 function validatePortfolioPayload(nextData) {
   if (!nextData || typeof nextData !== "object" || Array.isArray(nextData)) {
     throw createStoreError(
@@ -63,6 +78,13 @@ function validatePortfolioPayload(nextData) {
         400
       );
     }
+  }
+  if (containsBase64Image(nextData)) {
+    throw createStoreError(
+      "BASE64_NOT_ALLOWED",
+      "يُمنع حفظ الصور بصيغة Base64 داخل بيانات الموقع. يرجى رفع الصورة عبر نظام الرفع.",
+      400
+    );
   }
 }
 
@@ -90,6 +112,7 @@ function isNotFoundError(err) {
 
 function safeRevalidatePortfolioPaths() {
   try {
+    revalidateTag(PORTFOLIO_CACHE_TAG);
     revalidatePath("/");
     revalidatePath("/admin");
   } catch {
@@ -271,11 +294,25 @@ export async function readPortfolioDataWithMeta() {
 
 /**
  * Always reads the latest portfolio data without stale caching.
+ * Use readPortfolioDataCached() for public ISR pages.
  */
 export async function readPortfolioData() {
   const { data } = await readPortfolioDataWithMeta();
   return data;
 }
+
+/**
+ * Cached reader for public pages (ISR every 5 min + instant invalidation
+ * via revalidateTag("portfolio-data") / revalidatePath("/") on every admin write).
+ */
+export const readPortfolioDataCached = unstable_cache(
+  async () => readPortfolioData(),
+  ["portfolio-data-v1"],
+  {
+    revalidate: 300,
+    tags: [PORTFOLIO_CACHE_TAG],
+  }
+);
 
 async function writeLocalAtomic(serialized) {
   const uniqueSuffix = `${process.pid}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;

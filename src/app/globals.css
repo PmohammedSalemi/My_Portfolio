@@ -91,16 +91,35 @@ html[lang="en"] .font-display {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   box-shadow: var(--shadow-card);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .glass-panel-strong {
   background: var(--bg-surface-strong);
   border: 1px solid var(--border-subtle);
   box-shadow: var(--shadow-card);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* On mobile/touch devices, skip heavy per-card backdrop-blur & shadows for silky 60fps scrolling */
+@media (max-width: 767px) {
+  .glass-panel {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: 0 8px 20px -12px rgba(0, 0, 0, 0.35);
+    background: rgba(9, 19, 43, 0.88);
+  }
+  html:not(.dark) .glass-panel {
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 8px 20px -12px rgba(15, 23, 42, 0.12);
+  }
+  .glass-panel-strong {
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    box-shadow: 0 12px 26px -14px rgba(0, 0, 0, 0.45);
+  }
 }
 
 .text-gradient-gold {
@@ -117,18 +136,19 @@ html:not(.dark) .text-gradient-gold {
   color: transparent;
 }
 
-/* Scroll reveal animation (subtle, fast, 300-500ms) */
+/* Scroll reveal animation (GPU transform & opacity only; release layer after reveal) */
 .reveal {
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(18px);
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
 }
 
 .reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
+  will-change: auto;
 }
 
 /* Social icon interactive ripple */

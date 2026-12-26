@@ -12,6 +12,9 @@ export function useTilt(maxTilt = 6) {
     (e) => {
       const el = ref.current;
       if (!el) return;
+      if (typeof window !== "undefined" && !window.matchMedia("(pointer: fine)").matches) {
+        return;
+      }
       const rect = el.getBoundingClientRect();
       const x = (e.clientX - rect.left) / rect.width;
       const y = (e.clientY - rect.top) / rect.height;

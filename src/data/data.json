@@ -486,7 +486,7 @@
       "color": "#13B9FD",
       "iconType": "image",
       "iconName": "code2",
-      "imageUrl": "/api/media/uploads/1798114401523-2bbdba210b3f.jpg",
+      "imageUrl": "/api/media/uploads/1798114401523-2bbdba210b3f.webp",
       "skillGroupIds": [
         "flutter"
       ]
@@ -501,7 +501,7 @@
       "color": "#5C2D91",
       "iconType": "image",
       "iconName": "code2",
-      "imageUrl": "/api/media/uploads/1798114930683-b87f6c6b0253.png",
+      "imageUrl": "/api/media/uploads/1798114930683-b87f6c6b0253.webp",
       "skillGroupIds": [
         "languages",
         "flutter"
@@ -532,7 +532,7 @@
       "color": "#F2C811",
       "iconType": "image",
       "iconName": "code2",
-      "imageUrl": "/api/media/uploads/1798114594982-2a9952ab55d9.jpg",
+      "imageUrl": "/api/media/uploads/1798114594982-2a9952ab55d9.webp",
       "skillGroupIds": [
         "data_bi"
       ]
@@ -594,7 +594,7 @@
       "color": "#31A8FF",
       "iconType": "image",
       "iconName": "code2",
-      "imageUrl": "/api/media/uploads/1798115412919-92ce4b79add2.jpg",
+      "imageUrl": "/api/media/uploads/1798115412919-92ce4b79add2.webp",
       "skillGroupIds": [
         "graphic",
         "marketing"
@@ -640,7 +640,7 @@
       "color": "#FF9A00",
       "iconType": "image",
       "iconName": "code2",
-      "imageUrl": "/api/media/uploads/1798115382032-14132eda9371.jpg",
+      "imageUrl": "/api/media/uploads/1798115382032-14132eda9371.webp",
       "skillGroupIds": [
         "graphic",
         "marketing"
@@ -719,7 +719,7 @@
       "color": "#00758F",
       "iconType": "image",
       "iconName": "code2",
-      "imageUrl": "/api/media/uploads/1798114790123-1290b48b7476.jpg",
+      "imageUrl": "/api/media/uploads/1798114790123-1290b48b7476.webp",
       "skillGroupIds": [
         "databases",
         "data_bi"
@@ -925,13 +925,13 @@
     {
       "id": "proj-1",
       "category": "apps",
-      "image": "/api/media/uploads/1798148308459-06903401b7bc.png",
+      "image": "/api/media/uploads/1798148308459-06903401b7bc.webp",
       "images": [
-        "/api/media/uploads/1798148308459-06903401b7bc.png",
-        "/api/media/uploads/1798148312425-a60b03fa52ee.png",
-        "/api/media/uploads/1798148317035-a36208bee6de.png",
-        "/api/media/uploads/1798148321948-02593e54a4b9.png",
-        "/api/media/uploads/1798148326860-1652de810823.png"
+        "/api/media/uploads/1798148308459-06903401b7bc.webp",
+        "/api/media/uploads/1798148312425-a60b03fa52ee.webp",
+        "/api/media/uploads/1798148317035-a36208bee6de.webp",
+        "/api/media/uploads/1798148321948-02593e54a4b9.webp",
+        "/api/media/uploads/1798148326860-1652de810823.webp"
       ],
       "title": {
         "ar": "آلة حاسبة علمية ذكية",
@@ -976,13 +976,13 @@
     {
       "id": "proj-2",
       "category": "business",
-      "image": "/api/media/uploads/1798148373712-158d66b153e9.png",
+      "image": "/api/media/uploads/1798148373712-158d66b153e9.webp",
       "images": [
-        "/api/media/uploads/1798148373712-158d66b153e9.png",
-        "/api/media/uploads/1798148377695-0adb699bfea8.png",
-        "/api/media/uploads/1798148381395-82980798c7e1.png",
-        "/api/media/uploads/1798148385120-f99bbe214939.png",
-        "/api/media/uploads/1798148389394-ca053a99c5ea.png"
+        "/api/media/uploads/1798148373712-158d66b153e9.webp",
+        "/api/media/uploads/1798148377695-0adb699bfea8.webp",
+        "/api/media/uploads/1798148381395-82980798c7e1.webp",
+        "/api/media/uploads/1798148385120-f99bbe214939.webp",
+        "/api/media/uploads/1798148389394-ca053a99c5ea.webp"
       ],
       "title": {
         "ar": "بقالتي - نظام محاسبي متكامل لإدارة البقالات والمحلات التجارية",
@@ -1031,13 +1031,13 @@
     {
       "id": "proj-3",
       "category": "web",
-      "image": "/api/media/uploads/1798148429236-1e0cbf916969.png",
+      "image": "/api/media/uploads/1798148429236-1e0cbf916969.webp",
       "images": [
-        "/api/media/uploads/1798148429236-1e0cbf916969.png",
-        "/api/media/uploads/1798148435515-dbaa6cfa2d7c.png",
-        "/api/media/uploads/1798148440038-92e36435475e.png",
-        "/api/media/uploads/1798148445112-6ab9fe3ed720.png",
-        "/api/media/uploads/1798148454727-18d232ba10ba.png"
+        "/api/media/uploads/1798148429236-1e0cbf916969.webp",
+        "/api/media/uploads/1798148435515-dbaa6cfa2d7c.webp",
+        "/api/media/uploads/1798148440038-92e36435475e.webp",
+        "/api/media/uploads/1798148445112-6ab9fe3ed720.webp",
+        "/api/media/uploads/1798148454727-18d232ba10ba.webp"
       ],
       "title": {
         "ar": "موقع إيوان استشاريون معماريون ",
@@ -1073,13 +1073,13 @@
     {
       "id": "proj-4",
       "category": "web",
-      "image": "/api/media/uploads/1798148492019-29623ea6e214.png",
+      "image": "/api/media/uploads/1798148492019-29623ea6e214.webp",
       "images": [
-        "/api/media/uploads/1798148492019-29623ea6e214.png",
-        "/api/media/uploads/1798148500772-f8d249a6e07a.png",
-        "/api/media/uploads/1798148517580-1a8f5893e722.png",
-        "/api/media/uploads/1798148524944-f85729a8da47.png",
-        "/api/media/uploads/1798148534332-7f74be2ce2d0.png"
+        "/api/media/uploads/1798148492019-29623ea6e214.webp",
+        "/api/media/uploads/1798148500772-f8d249a6e07a.webp",
+        "/api/media/uploads/1798148517580-1a8f5893e722.webp",
+        "/api/media/uploads/1798148524944-f85729a8da47.webp",
+        "/api/media/uploads/1798148534332-7f74be2ce2d0.webp"
       ],
       "title": {
         "ar": " لمسة فن - متعهد حفلات للدعاية والإعلان",
@@ -1124,13 +1124,13 @@
     {
       "id": "proj-5",
       "category": "apps",
-      "image": "/api/media/uploads/1798148561182-972a3123f93b.png",
+      "image": "/api/media/uploads/1798148561182-972a3123f93b.webp",
       "images": [
-        "/api/media/uploads/1798148561182-972a3123f93b.png",
-        "/api/media/uploads/1798148565907-a6ef50b81f30.png",
-        "/api/media/uploads/1798148569422-f6ff2374ffa8.png",
-        "/api/media/uploads/1798148574531-c13bb931f950.png",
-        "/api/media/uploads/1798148581248-baa56dd5eacf.png"
+        "/api/media/uploads/1798148561182-972a3123f93b.webp",
+        "/api/media/uploads/1798148565907-a6ef50b81f30.webp",
+        "/api/media/uploads/1798148569422-f6ff2374ffa8.webp",
+        "/api/media/uploads/1798148574531-c13bb931f950.webp",
+        "/api/media/uploads/1798148581248-baa56dd5eacf.webp"
       ],
       "title": {
         "ar": "سفرة - تطبيق توصيل طعام",
@@ -1176,10 +1176,10 @@
       "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80",
       "images": [
         "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80",
-        "/api/media/uploads/1798148612077-86dc0be81b92.png",
-        "/api/media/uploads/1798148616635-a310be348d90.png",
-        "/api/media/uploads/1798148620667-88e593f354b4.png",
-        "/api/media/uploads/1798148625074-64c11ea06bc0.png"
+        "/api/media/uploads/1798148612077-86dc0be81b92.webp",
+        "/api/media/uploads/1798148616635-a310be348d90.webp",
+        "/api/media/uploads/1798148620667-88e593f354b4.webp",
+        "/api/media/uploads/1798148625074-64c11ea06bc0.webp"
       ],
       "title": {
         "ar": "لوحة التصورات للمؤشر العام 2025 - الاتحاد السعودي للرياضة الجامعية SUSF",

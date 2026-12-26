@@ -91,6 +91,7 @@ export async function storeImageBuffer({ buffer, target = "upload", detected }) 
       access: "public",
       contentType: detected.mime,
       addRandomSuffix: false,
+      cacheControlMaxAge: 31536000, // 1 year immutable CDN caching
       ...buildBlobAuthOptions(),
     };
 

@@ -1,7 +1,5 @@
 "use client";
 
-import html2canvas from "html2canvas";
-import { jsPDF } from "jspdf";
 import { getExportFilename, getExportPngFilename } from "./portfolioDefaults";
 
 const A4_CSS_WIDTH = 794; // exact A4 width at 96 DPI
@@ -271,6 +269,11 @@ export async function exportRenderedContainer({ container, type, lang, format, d
   try {
     await waitForImages(wrapper);
     await new Promise((r) => window.requestAnimationFrame(() => window.requestAnimationFrame(r)));
+
+    const [{ default: html2canvas }, { jsPDF }] = await Promise.all([
+      import("html2canvas"),
+      import("jspdf"),
+    ]);
 
     const captureScale = A4_PNG_WIDTH / A4_CSS_WIDTH; // ~3.1234 -> 2480 x 3508
     const a4Canvases = [];

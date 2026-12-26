@@ -1,37 +1,30 @@
 import {
   IBM_Plex_Sans_Arabic,
-  Tajawal,
   Cairo,
   Inter,
-  Poppins,
   Space_Grotesk,
   JetBrains_Mono,
 } from "next/font/google";
 import "./globals.css";
 import { AppProvider } from "@/context/AppContext";
-import { readPortfolioData } from "@/lib/dataStore";
+import { readPortfolioDataCached } from "@/lib/dataStore";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 const ibmArabic = IBM_Plex_Sans_Arabic({
   subsets: ["arabic"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-ibm-arabic",
   display: "swap",
-});
-
-const tajawal = Tajawal({
-  subsets: ["arabic"],
-  weight: ["400", "500", "700"],
-  variable: "--font-tajawal",
-  display: "swap",
+  preload: true,
 });
 
 const cairo = Cairo({
-  subsets: ["arabic", "latin"],
-  weight: ["600", "700", "800"],
+  subsets: ["arabic"],
+  weight: ["700", "800"],
   variable: "--font-cairo",
   display: "swap",
+  preload: false,
 });
 
 const inter = Inter({
@@ -39,27 +32,23 @@ const inter = Inter({
   weight: ["400", "500", "600", "700"],
   variable: "--font-inter",
   display: "swap",
-});
-
-const poppins = Poppins({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-poppins",
-  display: "swap",
+  preload: false,
 });
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["600", "700"],
   variable: "--font-space-grotesk",
   display: "swap",
+  preload: false,
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "600"],
   variable: "--font-jetbrains-mono",
   display: "swap",
+  preload: false,
 });
 
 export const metadata = {
@@ -94,13 +83,11 @@ export const metadata = {
 };
 
 export default async function RootLayout({ children }) {
-  const initialData = await readPortfolioData();
+  const initialData = await readPortfolioDataCached();
   const fontVars = [
     ibmArabic.variable,
-    tajawal.variable,
     cairo.variable,
     inter.variable,
-    poppins.variable,
     spaceGrotesk.variable,
     jetbrainsMono.variable,
   ].join(" ");

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import {
   ArrowDown,
   Github,
@@ -13,6 +14,7 @@ import MagneticButton from "@/components/ui/MagneticButton";
 import SocialIconButton from "@/components/ui/SocialIconButton";
 import ExportDropdown from "@/components/ui/ExportDropdown";
 import AtsExportDropdown from "@/components/ui/AtsExportDropdown";
+import { BLUR_PLACEHOLDER_DATA_URL } from "@/lib/blurPlaceholder";
 
 const HERO_SOCIALS = ["github", "linkedin", "instagram", "x", "snapchat", "whatsapp", "email"];
 
@@ -26,6 +28,11 @@ function CodeRainCanvas({ isDark }) {
     const canvas = canvasRef.current;
     if (!canvas) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Skip heavy continuous canvas loop on mobile/low-core devices to keep scroll silky-smooth
+    if (window.innerWidth < 768) return;
+    if (typeof navigator !== "undefined" && navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) {
+      return;
+    }
 
     const ctx = canvas.getContext("2d");
     let animId;
@@ -165,14 +172,14 @@ export default function HeroSection() {
     >
       <CodeRainCanvas isDark={isDark} />
 
-      {/* Decorative ambient glows */}
+      {/* Decorative ambient glows (desktop only to prevent mobile GPU scroll jank) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 start-1/4 h-72 w-72 rounded-full bg-electric/20 blur-[120px]"
+        className="pointer-events-none absolute -top-24 start-1/4 hidden h-72 w-72 rounded-full bg-electric/20 blur-[120px] md:block"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-10 end-1/5 h-80 w-80 rounded-full bg-gold/15 blur-[130px]"
+        className="pointer-events-none absolute bottom-10 end-1/5 hidden h-80 w-80 rounded-full bg-gold/15 blur-[130px] md:block"
       />
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -300,14 +307,21 @@ export default function HeroSection() {
                 aria-hidden="true"
                 className="absolute inset-4 rounded-full bg-gradient-to-tr from-electric/35 via-gold/25 to-electric-cyan/30 blur-2xl"
               />
-              {/* Glowing gold ring border + photo */}
-              <div className="relative h-[86%] w-[86%] overflow-hidden rounded-full border-[3.5px] border-gold p-1.5 shadow-[0_0_55px_rgba(245,196,81,0.42)] bg-gradient-to-br from-gold/40 via-navy-900 to-electric/40 animate-float">
-                <img
-                  src={siteConfig.profileImage}
-                  alt={t.hero.photoAlt}
-                  className="h-full w-full max-w-full rounded-full object-cover object-top"
-                  loading="eager"
-                />
+              {/* Glowing gold ring border + photo (ONLY priority image on the page) */}
+              <div className="relative h-[86%] w-[86%] overflow-hidden rounded-full border-[3.5px] border-gold p-1.5 shadow-[0_0_55px_rgba(245,196,81,0.42)] bg-gradient-to-br from-gold/40 via-navy-900 to-electric/40 md:animate-float">
+                <div className="relative h-full w-full overflow-hidden rounded-full">
+                  <Image
+                    src={siteConfig.profileImage}
+                    alt={t.hero.photoAlt}
+                    fill
+                    priority
+                    quality={75}
+                    placeholder="blur"
+                    blurDataURL={BLUR_PLACEHOLDER_DATA_URL}
+                    sizes="(max-width: 390px) 192px, (max-width: 640px) 220px, (max-width: 1024px) 275px, 316px"
+                    className="object-cover object-top"
+                  />
+                </div>
               </div>
 
               {/* Floating code badge */}

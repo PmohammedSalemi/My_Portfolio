@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Image from "next/image";
 import { Award, ExternalLink, Star, X, ZoomIn } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 import CodeWindow from "@/components/ui/CodeWindow";
 import Reveal from "@/components/ui/Reveal";
 import SectionHeader from "@/components/ui/SectionHeader";
+import { BLUR_PLACEHOLDER_DATA_URL, prefetchImageUrl } from "@/lib/blurPlaceholder";
 import {
   formatCertificateDate,
   formatCertificateType,
@@ -91,15 +93,24 @@ export default function CertificatesSection() {
                     }
                   >
                     {/* Image */}
-                    <div className="group/cert relative h-44 w-full overflow-hidden bg-slate-200 dark:bg-navy-900">
+                    <div
+                      className="group/cert relative h-44 w-full overflow-hidden bg-slate-200 dark:bg-navy-900"
+                      onMouseEnter={() => cert.image && prefetchImageUrl(cert.image, 1200)}
+                      onTouchStart={() => cert.image && prefetchImageUrl(cert.image, 1200)}
+                    >
                       {cert.image ? (
                         <>
-                          <img
+                          <Image
                             src={cert.image}
                             alt={title}
+                            fill
+                            quality={75}
                             loading="lazy"
+                            placeholder="blur"
+                            blurDataURL={BLUR_PLACEHOLDER_DATA_URL}
+                            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                             onClick={() => setPreviewImg(cert)}
-                            className="h-full w-full max-w-full cursor-pointer object-cover transition duration-500 group-hover/cert:scale-105"
+                            className="cursor-pointer object-cover transition duration-500 group-hover/cert:scale-105"
                           />
                           <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-navy-950/45 opacity-0 transition group-hover/cert:opacity-100">
                             <button
@@ -213,11 +224,17 @@ export default function CertificatesSection() {
             >
               <X className="h-4 w-4" />
             </button>
-            <img
-              src={previewImg.image}
-              alt={getCertificateTitle(previewImg, lang)}
-              className="max-h-[75vh] w-full rounded-xl object-contain"
-            />
+            <div className="relative h-[75vh] w-full">
+              <Image
+                src={previewImg.image}
+                alt={getCertificateTitle(previewImg, lang)}
+                fill
+                quality={75}
+                sizes="94vw"
+                priority
+                className="rounded-xl object-contain"
+              />
+            </div>
             <p className="break-words p-3 text-center text-sm font-bold text-white">
               {getCertificateTitle(previewImg, lang)}
             </p>
