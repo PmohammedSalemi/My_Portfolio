@@ -37,6 +37,7 @@ function getLabels(lang) {
       yearsExp: "سنوات خبرة",
       projectsStat: "مشروعاً",
       skillsStat: "مهارة",
+      toolsStat: "أداة",
       certsStat: "شهادات",
     };
   }
@@ -68,6 +69,7 @@ function getLabels(lang) {
     yearsExp: "Years Exp.",
     projectsStat: "Projects",
     skillsStat: "Skills",
+    toolsStat: "Tools",
     certsStat: "Certificates",
   };
 }
@@ -1117,6 +1119,192 @@ export function CvExportView({ data, lang }) {
   );
 }
 
+function ToolMasterCard({ tool, categoryById, lang, isAr }) {
+  const label = getToolName(tool, lang);
+  const iconSrc =
+    tool.iconType === "image" && tool.imageUrl
+      ? normalizeExportImageSrc(tool.imageUrl)
+      : "";
+  const accentColor = tool.color || "#1d4ed8";
+  const linkedGroups = (Array.isArray(tool.skillGroupIds) ? tool.skillGroupIds : [])
+    .map((id) => categoryById.get(id))
+    .filter(Boolean);
+
+  return (
+    <div
+      dir={isAr ? "rtl" : "ltr"}
+      style={{
+        backgroundColor: "#f8fafc",
+        border: "1px solid #cbd5e1",
+        borderTop: `3px solid ${accentColor}`,
+        borderRadius: "10px",
+        padding: "11px 13px",
+        boxSizing: "border-box",
+        width: "100%",
+      }}
+    >
+      {/* Tool header: icon/monogram + name */}
+      <div
+        style={{
+          display: "table",
+          width: "100%",
+          tableLayout: "fixed",
+          borderCollapse: "collapse",
+          marginBottom: linkedGroups.length > 0 ? "8px" : "0px",
+        }}
+      >
+        <div style={{ display: "table-row" }}>
+          <div
+            style={{
+              display: "table-cell",
+              width: "40px",
+              verticalAlign: "middle",
+            }}
+          >
+            <div
+              style={{
+                width: "32px",
+                height: "32px",
+                borderRadius: "8px",
+                backgroundColor: "#060d1f",
+                border: `1.5px solid ${accentColor}`,
+                overflow: "hidden",
+                textAlign: "center",
+                lineHeight: "29px",
+              }}
+            >
+              {iconSrc ? (
+                <img
+                  src={iconSrc}
+                  alt={label}
+                  crossOrigin="anonymous"
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "contain",
+                    padding: "3px",
+                    display: "block",
+                    boxSizing: "border-box",
+                  }}
+                />
+              ) : (
+                <span
+                  dir="ltr"
+                  style={{
+                    fontSize: "10.5px",
+                    fontWeight: 800,
+                    color: accentColor,
+                    fontFamily: "monospace",
+                  }}
+                >
+                  {tool.code || String(label).slice(0, 2).toUpperCase()}
+                </span>
+              )}
+            </div>
+          </div>
+          <div
+            style={{
+              display: "table-cell",
+              verticalAlign: "middle",
+              textAlign: isAr ? "right" : "left",
+              fontSize: "12.5px",
+              fontWeight: 800,
+              color: "#0f172a",
+              lineHeight: 1.35,
+              wordBreak: "break-word",
+            }}
+          >
+            <span dir={isPureLatinText(label) ? "ltr" : isAr ? "rtl" : "ltr"}>
+              {label}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* Linked skill groups loaded dynamically from page structure */}
+      {linkedGroups.length > 0 ? (
+        <div style={{ borderTop: "1px solid #e2e8f0", paddingTop: "7px" }}>
+          {linkedGroups.map((cat, gIdx) => {
+            const groupTitle = getLocalizedText(cat.title, lang);
+            const skills = Array.isArray(cat.skills) ? cat.skills : [];
+            return (
+              <div
+                key={`${tool.id || label}-${cat.id}`}
+                style={{
+                  marginBottom: gIdx === linkedGroups.length - 1 ? "0px" : "7px",
+                }}
+              >
+                <div
+                  style={{
+                    fontSize: "10.5px",
+                    fontWeight: 800,
+                    color: "#1d4ed8",
+                    marginBottom: "3px",
+                    lineHeight: 1.35,
+                    textAlign: isAr ? "right" : "left",
+                  }}
+                >
+                  {groupTitle}
+                </div>
+                <div>
+                  {skills.map((sk, sIdx) => {
+                    const skName = getLocalizedText(sk.name, lang);
+                    const safeLevel = Math.max(0, Math.min(100, Number(sk.level) || 0));
+                    return (
+                      <div
+                        key={`${cat.id}-${sIdx}`}
+                        style={{
+                          display: "table",
+                          width: "100%",
+                          tableLayout: "fixed",
+                          marginBottom: sIdx === skills.length - 1 ? "0px" : "2.5px",
+                        }}
+                      >
+                        <div style={{ display: "table-row" }}>
+                          <div
+                            style={{
+                              display: "table-cell",
+                              fontSize: "9.8px",
+                              color: "#334155",
+                              lineHeight: 1.4,
+                              textAlign: isAr ? "right" : "left",
+                              wordBreak: "break-word",
+                              paddingLeft: isAr ? "6px" : "0px",
+                              paddingRight: isAr ? "0px" : "6px",
+                            }}
+                          >
+                            <span dir={isPureLatinText(skName) ? "ltr" : isAr ? "rtl" : "ltr"}>
+                              • {skName}
+                            </span>
+                          </div>
+                          <div
+                            style={{
+                              display: "table-cell",
+                              width: "34px",
+                              fontSize: "9.5px",
+                              fontWeight: 700,
+                              color: "#b45309",
+                              textAlign: isAr ? "left" : "right",
+                              whiteSpace: "nowrap",
+                              verticalAlign: "top",
+                            }}
+                          >
+                            <span dir="ltr">{safeLevel}%</span>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
 export function PortfolioExportView({ data, lang }) {
   const isAr = lang === "ar";
   const labels = getLabels(lang);
@@ -1130,14 +1318,14 @@ export function PortfolioExportView({ data, lang }) {
   const photoSrc = normalizeExportImageSrc(data.siteConfig?.profileImage);
 
   const categories = data.skillCategories || [];
-  const skillRows = chunkPairs(categories);
+  const categoryById = new Map(categories.map((c) => [c.id, c]));
   const tools = data.masteredTools || [];
+  const toolRows = chunkPairs(tools);
   const experiences = data.experiences || [];
   const projects = data.projects || [];
   const certificates = data.certificates || [];
   const certRows = chunkPairs(certificates);
   const testimonials = data.testimonials || [];
-  const totalSkills = categories.reduce((acc, c) => acc + (c.skills?.length || 0), 0);
 
   const socials = info.socials || {};
   const activeSocials = Object.entries(socials).filter(
@@ -1199,7 +1387,7 @@ export function PortfolioExportView({ data, lang }) {
             {[
               { val: `${experiences.length}+`, label: labels.yearsExp },
               { val: `${projects.length}`, label: labels.projectsStat },
-              { val: `${totalSkills}`, label: labels.skillsStat },
+              { val: `${tools.length}`, label: labels.toolsStat },
               { val: `${certificates.length}`, label: labels.certsStat },
             ].map((st, idx, arr) => (
               <React.Fragment key={st.label}>
@@ -1239,61 +1427,34 @@ export function PortfolioExportView({ data, lang }) {
         </div>
       ) : null}
 
-      {/* Skills */}
-      {skillRows.length > 0 ? (
+      {/* Tools I Master (synced automatically from the live page structure; separate Technical & Business Skills section removed) */}
+      {toolRows.length > 0 ? (
         <>
           <div data-export-block="true" data-export-keep-with-next="true" data-export-gap-after="8">
-            <SectionTitle title={labels.skills} isAr={isAr} />
+            <SectionTitle title={labels.tools} isAr={isAr} />
           </div>
-          {skillRows.map((row, rowIdx) => (
+          {toolRows.map((row, rowIdx) => (
             <div
-              key={`pf-skill-row-${rowIdx}`}
+              key={`pf-tool-row-${rowIdx}`}
               data-export-block="true"
-              data-export-gap-after={rowIdx === skillRows.length - 1 ? "12" : "12"}
+              data-export-gap-after={rowIdx === toolRows.length - 1 ? "12" : "10"}
             >
               <TwoColRow
                 items={row}
                 isAr={isAr}
-                gap={12}
-                renderItem={(cat) => <SkillCategoryCard cat={cat} lang={lang} />}
+                gap={10}
+                renderItem={(tool) => (
+                  <ToolMasterCard
+                    tool={tool}
+                    categoryById={categoryById}
+                    lang={lang}
+                    isAr={isAr}
+                  />
+                )}
               />
             </div>
           ))}
         </>
-      ) : null}
-
-      {/* Tools */}
-      {tools.length > 0 ? (
-        <div data-export-block="true" data-export-gap-after="12">
-          <SectionTitle title={labels.tools} isAr={isAr} compact />
-          <div style={{ textAlign: isAr ? "right" : "left" }}>
-            {tools.map((tool, i) => {
-              const label = getToolName(tool, lang);
-              return (
-                <span
-                  key={tool.id || i}
-                  dir={isPureLatinText(label) ? "ltr" : isAr ? "rtl" : "ltr"}
-                  style={{
-                    display: "inline-block",
-                    backgroundColor: "#eff6ff",
-                    border: "1px solid #93c5fd",
-                    color: "#1e3a8a",
-                    fontSize: "11px",
-                    fontWeight: 700,
-                    padding: "5px 11px",
-                    borderRadius: "8px",
-                    lineHeight: 1.35,
-                    marginLeft: isAr ? "7px" : "0px",
-                    marginRight: isAr ? "0px" : "7px",
-                    marginBottom: "7px",
-                  }}
-                >
-                  {label}
-                </span>
-              );
-            })}
-          </div>
-        </div>
       ) : null}
 
       {/* Experiences */}

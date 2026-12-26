@@ -39,7 +39,7 @@ export default function ExportDropdown({
   const [selectedLang, setSelectedLang] = useState(siteLang === "en" ? "en" : "ar");
   const [pngConfirmOpen, setPngConfirmOpen] = useState(false);
   const [exportingFormat, setExportingFormat] = useState(null); // null | "pdf" | "docx" | "png"
-  const [renderTarget, setRenderTarget] = useState(null); // { lang, format }
+  const [renderTarget, setRenderTarget] = useState(null); // { lang, format, exportData }
   const [mounted, setMounted] = useState(false);
 
   const rootRef = useRef(null);
@@ -87,7 +87,7 @@ export default function ExportDropdown({
           type,
           lang: renderTarget.lang,
           format: renderTarget.format,
-          data,
+          data: renderTarget.exportData || data,
         });
         if (!cancelled) {
           const docName =
@@ -143,10 +143,25 @@ export default function ExportDropdown({
     if (exportingFormat) return;
     setExportingFormat(format);
 
+    // Pull the latest live portfolio data from /api/content so Tools I Master
+    // and all page edits are always synced automatically on download.
+    let latestData = data;
+    try {
+      const liveRes = await fetch("/api/content", { cache: "no-store" });
+      if (liveRes.ok) {
+        const liveJson = await liveRes.json();
+        if (liveJson && typeof liveJson === "object" && liveJson.personalInfo) {
+          latestData = liveJson;
+        }
+      }
+    } catch {
+      // Offline / transient fallback: keep current page data
+    }
+
     if (format === "docx") {
       try {
         const { downloadDocxFile } = await import("@/lib/clientExport");
-        await downloadDocxFile({ type, lang: selectedLang, data });
+        await downloadDocxFile({ type, lang: selectedLang, data: latestData });
         const docName =
           type === "portfolio"
             ? isSiteAr ? "البورتفوليو" : "Portfolio"
@@ -172,7 +187,7 @@ export default function ExportDropdown({
     }
 
     // PDF / PNG: mount hidden off-screen template then paginate & capture
-    setRenderTarget({ lang: selectedLang, format });
+    setRenderTarget({ lang: selectedLang, format, exportData: latestData });
   };
 
   const handleSelectFormat = (format) => {
@@ -357,9 +372,15 @@ export default function ExportDropdown({
             >
               <div ref={exportHostRef}>
                 {type === "portfolio" ? (
-                  <PortfolioExportView data={data} lang={renderTarget.lang} />
+                  <PortfolioExportView
+                    data={renderTarget.exportData || data}
+                    lang={renderTarget.lang}
+                  />
                 ) : (
-                  <CvExportView data={data} lang={renderTarget.lang} />
+                  <CvExportView
+                    data={renderTarget.exportData || data}
+                    lang={renderTarget.lang}
+                  />
                 )}
               </div>
             </div>,

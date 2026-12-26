@@ -475,25 +475,107 @@ export async function generateDocxBuffer(data, type = "cv", lang = "ar") {
     }
   }
 
-  // Skills
-  if (Array.isArray(data.skillCategories) && data.skillCategories.length > 0) {
+function buildToolsMasterGrid(masteredTools, skillCategories, lang, isAr) {
+  const categoryById = new Map((skillCategories || []).map((c) => [c.id, c]));
+  const rows = [];
+
+  for (let i = 0; i < masteredTools.length; i += 2) {
+    const pair = masteredTools.slice(i, i + 2);
+    const cells = pair.map((tool) => {
+      const toolName = getToolName(tool, lang);
+      const linkedGroups = (Array.isArray(tool.skillGroupIds) ? tool.skillGroupIds : [])
+        .map((id) => categoryById.get(id))
+        .filter(Boolean);
+
+      const cellChildren = [
+        makeParagraph(
+          [
+            makeTextRun(toolName, { bold: true, size: 20, color: NAVY }, isAr),
+          ],
+          { spacing: { after: linkedGroups.length > 0 ? 55 : 0 } },
+          isAr
+        ),
+      ];
+
+      for (const cat of linkedGroups) {
+        const groupTitle = getLocalizedText(cat.title, lang);
+        cellChildren.push(
+          makeParagraph(
+            [makeTextRun(groupTitle, { bold: true, size: 17, color: BLUE }, isAr)],
+            { spacing: { before: 40, after: 25 } },
+            isAr
+          )
+        );
+        for (const sk of cat.skills || []) {
+          const skLabel = getLocalizedText(sk.name, lang);
+          cellChildren.push(
+            makeParagraph(
+              [
+                makeTextRun("• ", { bold: true, color: GOLD, size: 16 }, isAr),
+                makeTextRun(`${skLabel} `, { size: 16, color: TEXT_DARK }, isAr),
+                makeTextRun(
+                  `(${sk.level}%)`,
+                  { bold: true, size: 15, color: BLUE, forceLtr: true },
+                  isAr
+                ),
+              ],
+              { spacing: { after: 22 } },
+              isAr
+            )
+          );
+        }
+      }
+
+      return new TableCell({
+        width: { size: 50, type: WidthType.PERCENTAGE },
+        shading: { fill: SLATE_BG, type: ShadingType.CLEAR, color: "auto" },
+        borders: {
+          top: { style: BorderStyle.SINGLE, size: 12, color: "F5C451" },
+          bottom: { style: BorderStyle.SINGLE, size: 4, color: "FFFFFF" },
+          left: { style: BorderStyle.SINGLE, size: 6, color: "FFFFFF" },
+          right: { style: BorderStyle.SINGLE, size: 6, color: "FFFFFF" },
+        },
+        margins: { top: 110, bottom: 110, left: 150, right: 150 },
+        children: cellChildren,
+      });
+    });
+
+    if (cells.length === 1) {
+      cells.push(
+        new TableCell({
+          width: { size: 50, type: WidthType.PERCENTAGE },
+          borders: {
+            top: { style: BorderStyle.NONE },
+            bottom: { style: BorderStyle.NONE },
+            left: { style: BorderStyle.NONE },
+            right: { style: BorderStyle.NONE },
+          },
+          children: [new Paragraph("")],
+        })
+      );
+    }
+
+    rows.push(new TableRow({ children: cells }));
+  }
+
+  return new Table({
+    width: { size: 100, type: WidthType.PERCENTAGE },
+    visuallyRightToLeft: isAr,
+    rows,
+  });
+}
+
+  // Skills (CV only — removed completely from Portfolio export per user request)
+  if (!isPortfolio && Array.isArray(data.skillCategories) && data.skillCategories.length > 0) {
     children.push(sectionHeading(labels.skills, isAr));
     children.push(buildTwoColSkillGrid(data.skillCategories, lang, isAr));
   }
 
-  // Tools I Master (Portfolio)
+  // Tools I Master (Portfolio — synced automatically from live page structure)
   if (isPortfolio && Array.isArray(data.masteredTools) && data.masteredTools.length > 0) {
     children.push(sectionHeading(labels.tools, isAr));
-    const toolNames = data.masteredTools.map((t) => getToolName(t, lang)).filter(Boolean);
     children.push(
-      makeParagraph(
-        toolNames.flatMap((name, i) => [
-          makeTextRun(name, { bold: true, size: 18, color: BLUE }, isAr),
-          ...(i < toolNames.length - 1 ? [makeTextRun("   •   ", { color: GOLD, size: 18 }, isAr)] : []),
-        ]),
-        { spacing: { after: 90, line: 280 } },
-        isAr
-      )
+      buildToolsMasterGrid(data.masteredTools, data.skillCategories || [], lang, isAr)
     );
   }
 
