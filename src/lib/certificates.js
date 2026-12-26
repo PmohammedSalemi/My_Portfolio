@@ -118,14 +118,29 @@ export function formatCertificateDate(rawDate, lang = "ar") {
   return str;
 }
 
+export function isCourseLikeType(rawType) {
+  const val = String(rawType || "").trim().toLowerCase();
+  return val === "course" || val.includes("دورة") || val.includes("course");
+}
+
+export function formatCertificateType(rawType, lang = "ar") {
+  const trimmed = String(rawType || "").trim();
+  if (!trimmed) return lang === "ar" ? "شهادة" : "Certificate";
+  const lower = trimmed.toLowerCase();
+  if (lower === "certificate") return lang === "ar" ? "شهادة" : "Certificate";
+  if (lower === "course") return lang === "ar" ? "دورة" : "Course";
+  return trimmed;
+}
+
 export function normalizeCertificate(cert, index = 0) {
-  const rawType = String(cert?.type || "certificate").toLowerCase();
-  const type = rawType === "course" ? "course" : "certificate";
+  const rawType = typeof cert?.type === "string" ? cert.type.trim() : "";
+  const type = rawType || "certificate";
+  const courseLike = isCourseLikeType(type);
 
   const rawColor = String(cert?.color || "").toLowerCase();
   const color = ["blue", "cyan", "gold"].includes(rawColor)
     ? rawColor
-    : type === "course"
+    : courseLike
       ? "cyan"
       : "blue";
 
@@ -145,7 +160,7 @@ export function normalizeCertificate(cert, index = 0) {
   const featured = Boolean(cert?.featured);
 
   const rawBadge = typeof cert?.badge === "string" ? cert.badge.trim() : "";
-  const badge = rawBadge || (type === "course" ? "COURSE" : "CERT");
+  const badge = rawBadge || (courseLike ? "COURSE" : "CERT");
 
   return {
     id: String(cert?.id || `cert-${Date.now()}-${index}`).trim(),
@@ -209,11 +224,11 @@ export function validateCertificateInput(input, lang = "ar") {
       : "Certificate/course title is required.";
   }
 
-  const type = String(input?.type || "certificate").toLowerCase();
-  if (type !== "certificate" && type !== "course") {
+  const rawType = typeof input?.type === "string" ? input.type.trim() : "";
+  if (rawType.length > 60) {
     errors.type = isAr
-      ? "النوع يجب أن يكون شهادة أو دورة."
-      : "Type must be certificate or course.";
+      ? "نوع الشهادة طويل جداً (الحد الأقصى 60 حرفاً)."
+      : "Type text is too long (max 60 characters).";
   }
 
   const verificationUrl =

@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   AlertCircle,
   Award,
@@ -19,9 +20,11 @@ import {
 } from "lucide-react";
 import {
   formatCertificateDate,
+  formatCertificateType,
   getCertificateDescription,
   getCertificateIssuer,
   getCertificateTitle,
+  isCourseLikeType,
   isValidImageSrc,
   sortCertificates,
   validateCertificateInput,
@@ -104,7 +107,7 @@ function makeEmptyForm(nextOrder = 1) {
     id: "",
     titleAr: "",
     titleEn: "",
-    type: "certificate",
+    type: "",
     issuerAr: "",
     issuerEn: "",
     date: "",
@@ -121,7 +124,7 @@ function makeEmptyForm(nextOrder = 1) {
   };
 }
 
-function certToForm(cert) {
+function certToForm(cert, lang = "ar") {
   const titleAr = typeof cert?.title === "string" ? cert.title : cert?.title?.ar || "";
   const titleEn = typeof cert?.title === "string" ? cert.title : cert?.title?.en || "";
   const issuerAr = typeof cert?.issuer === "string" ? cert.issuer : cert?.issuer?.ar || "";
@@ -135,7 +138,7 @@ function certToForm(cert) {
     id: cert?.id || "",
     titleAr,
     titleEn,
-    type: cert?.type === "course" ? "course" : "certificate",
+    type: formatCertificateType(cert?.type, lang),
     issuerAr,
     issuerEn,
     date: /^\d{4}-\d{2}$/.test(String(cert?.date || "")) ? cert.date : "",
@@ -169,7 +172,7 @@ export default function CertificatesTab({
   );
 
   const [searchQuery, setSearchQuery] = useState("");
-  const [typeFilter, setTypeFilter] = useState("all"); // all | certificate | course
+  const [typeFilter, setTypeFilter] = useState("all");
 
   const [formOpen, setFormOpen] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
@@ -182,11 +185,44 @@ export default function CertificatesTab({
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [deleting, setDeleting] = useState(false);
   const [togglingId, setTogglingId] = useState("");
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (!deleteTarget) return;
+    const onKey = (e) => {
+      if (e.key === "Escape" && !deleting) setDeleteTarget(null);
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [deleteTarget, deleting]);
+
+  const typeFilterOptions = useMemo(() => {
+    const seen = new Set();
+    const list = [];
+    for (const cert of certificates) {
+      const label = formatCertificateType(cert.type, lang);
+      const key = label.toLowerCase();
+      if (label && !seen.has(key)) {
+        seen.add(key);
+        list.push({ id: key, label });
+      }
+    }
+    return list;
+  }, [certificates, lang]);
 
   const filtered = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return certificates.filter((cert) => {
-      if (typeFilter !== "all" && (cert.type || "certificate") !== typeFilter) {
+      const typeLabel = formatCertificateType(cert.type, lang).toLowerCase();
+      if (typeFilter !== "all" && typeLabel !== typeFilter) {
         return false;
       }
       if (!q) return true;
@@ -194,9 +230,15 @@ export default function CertificatesTab({
       const tEn = (typeof cert.title === "string" ? cert.title : cert.title?.en || "").toLowerCase();
       const iAr = (typeof cert.issuer === "string" ? cert.issuer : cert.issuer?.ar || "").toLowerCase();
       const iEn = (typeof cert.issuer === "string" ? cert.issuer : cert.issuer?.en || "").toLowerCase();
-      return tAr.includes(q) || tEn.includes(q) || iAr.includes(q) || iEn.includes(q);
+      return (
+        tAr.includes(q) ||
+        tEn.includes(q) ||
+        iAr.includes(q) ||
+        iEn.includes(q) ||
+        typeLabel.includes(q)
+      );
     });
-  }, [certificates, searchQuery, typeFilter]);
+  }, [certificates, searchQuery, typeFilter, lang]);
 
   const parsedSkills = useMemo(
     () =>
@@ -220,7 +262,7 @@ export default function CertificatesTab({
   };
 
   const openEditForm = (cert) => {
-    setForm(certToForm(cert));
+    setForm(certToForm(cert, lang));
     setFieldErrors({});
     setUploadError("");
     setIsEditing(true);
@@ -319,12 +361,13 @@ export default function CertificatesTab({
     }
 
     const effectiveDate = form.date || form.legacyYear || "";
+    const typedType = form.type.trim();
     const payload = {
       title: {
         ar: form.titleAr.trim() || form.titleEn.trim(),
         en: form.titleEn.trim() || form.titleAr.trim(),
       },
-      type: form.type,
+      type: typedType || (isAr ? "شهادة" : "Certificate"),
       issuer: {
         ar: form.issuerAr.trim() || form.issuerEn.trim(),
         en: form.issuerEn.trim() || form.issuerAr.trim(),
@@ -342,7 +385,7 @@ export default function CertificatesTab({
       featured: Boolean(form.featured),
       published: Boolean(form.published),
       color: form.color,
-      badge: form.type === "course" ? "COURSE" : "CERT",
+      badge: isCourseLikeType(typedType) ? "COURSE" : "CERT",
     };
 
     const validation = validateCertificateInput(payload, isAr ? "ar" : "en");
@@ -445,23 +488,32 @@ export default function CertificatesTab({
   };
 
   const confirmDelete = async () => {
-    if (!deleteTarget || deleting) return;
+    if (!deleteTarget?.id || deleting) return;
     setDeleting(true);
     try {
-      const res = await fetch(`/api/admin/certificates/${encodeURIComponent(deleteTarget.id)}`, {
+      const targetId = deleteTarget.id;
+      const res = await fetch(`/api/admin/certificates/${encodeURIComponent(targetId)}`, {
         method: "DELETE",
+        credentials: "same-origin",
+        cache: "no-store",
       });
       if (res.status === 401) {
+        setDeleteTarget(null);
         onUnauthorized?.();
         return;
       }
       const json = await res.json().catch(() => ({}));
       if (!res.ok || !json.ok) {
+        console.error("[CertificatesTab] Delete failed:", res.status, json);
         flash(json.error || (isAr ? "تعذر حذف الشهادة." : "Failed to delete certificate."), "err");
         return;
       }
       onCertificatesChange(json.certificates, json.etag);
       const removedTitle = getCertificateTitle(deleteTarget, lang);
+      if (isEditing && form.id === targetId) {
+        setFormOpen(false);
+        setIsEditing(false);
+      }
       setDeleteTarget(null);
       flash(
         isAr
@@ -469,7 +521,8 @@ export default function CertificatesTab({
           : `Deleted "${removedTitle}" ✓`,
         "ok"
       );
-    } catch {
+    } catch (err) {
+      console.error("[CertificatesTab] Delete network error:", err);
       flash(isAr ? "تعذر الاتصال بالخادم." : "Network error.", "err");
     } finally {
       setDeleting(false);
@@ -568,17 +621,33 @@ export default function CertificatesTab({
               />
             </div>
 
-            {/* Type */}
+            {/* Type (Free-text input typed by user) */}
             <div>
-              <label className={labelCls}>{isAr ? "النوع" : "Type"}</label>
-              <select
-                className={inputCls}
+              <label className={labelCls}>
+                {isAr ? "النوع (اكتبه بحرية)" : "Type (write freely)"}
+              </label>
+              <input
+                type="text"
+                dir="auto"
+                maxLength={60}
+                className={`${inputCls} ${fieldErrors.type ? "border-red-500/70" : ""}`}
+                placeholder={
+                  isAr
+                    ? "مثال: شهادة، دورة، ورشة عمل، دبلوم..."
+                    : "e.g. Certificate, Course, Workshop, Diploma..."
+                }
                 value={form.type}
-                onChange={(e) => setForm((p) => ({ ...p, type: e.target.value }))}
-              >
-                <option value="certificate">{isAr ? "شهادة" : "Certificate"}</option>
-                <option value="course">{isAr ? "دورة" : "Course"}</option>
-              </select>
+                onChange={(e) => {
+                  setForm((p) => ({ ...p, type: e.target.value }));
+                  if (fieldErrors.type) setFieldErrors((er) => ({ ...er, type: "" }));
+                }}
+              />
+              {fieldErrors.type ? (
+                <p role="alert" className="mt-1 flex items-center gap-1 text-[11px] font-semibold text-red-300">
+                  <AlertCircle className="h-3.5 w-3.5 shrink-0" />
+                  <span>{fieldErrors.type}</span>
+                </p>
+              ) : null}
             </div>
 
             {/* Date (Month & Year) */}
@@ -937,6 +1006,25 @@ export default function CertificatesTab({
             >
               {isAr ? "إلغاء" : "Cancel"}
             </button>
+            {isEditing && form.id ? (
+              <button
+                type="button"
+                disabled={submitting || deleting}
+                onClick={() => {
+                  const found = certificates.find((c) => c.id === form.id);
+                  setDeleteTarget(
+                    found || {
+                      id: form.id,
+                      title: { ar: form.titleAr, en: form.titleEn },
+                    }
+                  );
+                }}
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-red-500/40 bg-red-500/15 px-5 py-2.5 text-xs font-bold text-red-300 transition hover:bg-red-500 hover:text-white disabled:opacity-60 sm:ms-auto sm:w-auto"
+              >
+                <Trash2 className="h-3.5 w-3.5" />
+                <span>{isAr ? "حذف الشهادة" : "Delete Certificate"}</span>
+              </button>
+            ) : null}
           </div>
         </form>
       ) : null}
@@ -956,8 +1044,7 @@ export default function CertificatesTab({
         <div className="flex flex-wrap gap-1.5 sm:shrink-0">
           {[
             { id: "all", label: isAr ? "الكل" : "All" },
-            { id: "certificate", label: isAr ? "شهادات" : "Certificates" },
-            { id: "course", label: isAr ? "دورات" : "Courses" },
+            ...typeFilterOptions,
           ].map((opt) => (
             <button
               key={opt.id}
@@ -993,7 +1080,8 @@ export default function CertificatesTab({
             const desc = getCertificateDescription(cert, lang);
             const formattedDate = formatCertificateDate(cert.date, lang);
             const isPublished = cert.published !== false;
-            const isCourse = cert.type === "course";
+            const isCourse = isCourseLikeType(cert.type);
+            const typeLabel = formatCertificateType(cert.type, lang);
 
             return (
               <div
@@ -1028,7 +1116,7 @@ export default function CertificatesTab({
                             : "bg-electric/20 text-electric-bright"
                         }`}
                       >
-                        {isCourse ? (isAr ? "دورة" : "Course") : isAr ? "شهادة" : "Certificate"}
+                        {typeLabel}
                       </span>
 
                       <span
@@ -1144,7 +1232,7 @@ export default function CertificatesTab({
                   <button
                     type="button"
                     onClick={() => setDeleteTarget(cert)}
-                    className="inline-flex items-center gap-1 rounded-lg bg-red-500/15 px-2.5 py-1.5 text-[11px] font-bold text-red-300 transition hover:bg-red-500 hover:text-white"
+                    className="inline-flex min-h-[34px] touch-manipulation items-center gap-1 rounded-lg bg-red-500/15 px-3 py-1.5 text-[11px] font-bold text-red-300 transition hover:bg-red-500 hover:text-white"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                     <span>{isAr ? "حذف" : "Delete"}</span>
@@ -1156,78 +1244,81 @@ export default function CertificatesTab({
         </div>
       )}
 
-      {/* Delete Confirmation Modal */}
-      {deleteTarget ? (
-        <div
-          className="fixed inset-0 z-[80] flex items-center justify-center bg-navy-950/85 p-4 backdrop-blur-md"
-          role="dialog"
-          aria-modal="true"
-          onClick={() => !deleting && setDeleteTarget(null)}
-        >
-          <div
-            className="glass-panel-strong w-full max-w-md rounded-2xl border border-red-500/40 p-6 shadow-2xl animate-zoom-in"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-start gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-red-500/15 text-red-400">
-                <Trash2 className="h-5 w-5" />
-              </span>
-              <div className="min-w-0 flex-1">
-                <h3 className="font-display text-base font-bold text-white">
-                  {isAr ? "تأكيد حذف الشهادة" : "Confirm Delete"}
-                </h3>
-                <p className="mt-1.5 break-words text-sm leading-relaxed text-slate-300">
-                  {isAr ? (
-                    <>
-                      هل أنت متأكد من حذف{" "}
-                      <span className="font-bold text-gold">
-                        «{getCertificateTitle(deleteTarget, lang)}»
-                      </span>{" "}
-                      نهائياً من الموقع ولوحة التحكم؟
-                    </>
-                  ) : (
-                    <>
-                      Are you sure you want to permanently delete{" "}
-                      <span className="font-bold text-gold">
-                        &ldquo;{getCertificateTitle(deleteTarget, lang)}&rdquo;
-                      </span>
-                      ?
-                    </>
-                  )}
-                </p>
-              </div>
-            </div>
+      {/* Delete Confirmation Modal (portaled above everything) */}
+      {mounted && deleteTarget
+        ? createPortal(
+            <div
+              className="fixed inset-0 z-[100] flex items-center justify-center bg-navy-950/85 p-4 backdrop-blur-md"
+              role="dialog"
+              aria-modal="true"
+              onClick={() => !deleting && setDeleteTarget(null)}
+            >
+              <div
+                className="glass-panel-strong w-full max-w-md rounded-2xl border border-red-500/40 p-6 shadow-2xl animate-zoom-in"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="flex items-start gap-3">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-red-500/15 text-red-400">
+                    <Trash2 className="h-5 w-5" />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <h3 className="font-display text-base font-bold text-white">
+                      {isAr ? "تأكيد حذف الشهادة" : "Confirm Delete"}
+                    </h3>
+                    <p className="mt-1.5 break-words text-sm leading-relaxed text-slate-300">
+                      {isAr ? (
+                        <>
+                          هل أنت متأكد من حذف{" "}
+                          <span className="font-bold text-gold">
+                            «{getCertificateTitle(deleteTarget, lang)}»
+                          </span>{" "}
+                          نهائياً من الموقع ولوحة التحكم؟
+                        </>
+                      ) : (
+                        <>
+                          Are you sure you want to permanently delete{" "}
+                          <span className="font-bold text-gold">
+                            &ldquo;{getCertificateTitle(deleteTarget, lang)}&rdquo;
+                          </span>
+                          ?
+                        </>
+                      )}
+                    </p>
+                  </div>
+                </div>
 
-            <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:justify-end">
-              <button
-                type="button"
-                disabled={deleting}
-                onClick={() => setDeleteTarget(null)}
-                className="w-full rounded-xl border border-slate-500/35 px-4 py-2 text-xs font-semibold text-slate-300 transition hover:bg-white/5 sm:w-auto"
-              >
-                {isAr ? "إلغاء" : "Cancel"}
-              </button>
-              <button
-                type="button"
-                disabled={deleting}
-                onClick={confirmDelete}
-                className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-red-600 px-5 py-2 text-xs font-bold text-white transition hover:bg-red-500 disabled:opacity-60 sm:w-auto"
-              >
-                {deleting ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}
-                <span>
-                  {deleting
-                    ? isAr
-                      ? "جاري الحذف..."
-                      : "Deleting..."
-                    : isAr
-                      ? "نعم، احذف نهائياً"
-                      : "Yes, Delete"}
-                </span>
-              </button>
-            </div>
-          </div>
-        </div>
-      ) : null}
+                <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:justify-end">
+                  <button
+                    type="button"
+                    disabled={deleting}
+                    onClick={() => setDeleteTarget(null)}
+                    className="w-full rounded-xl border border-slate-500/35 px-4 py-2.5 text-xs font-semibold text-slate-300 transition hover:bg-white/5 sm:w-auto sm:py-2"
+                  >
+                    {isAr ? "إلغاء" : "Cancel"}
+                  </button>
+                  <button
+                    type="button"
+                    disabled={deleting}
+                    onClick={confirmDelete}
+                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-red-600 px-5 py-2.5 text-xs font-bold text-white transition hover:bg-red-500 disabled:opacity-60 sm:w-auto sm:py-2"
+                  >
+                    {deleting ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}
+                    <span>
+                      {deleting
+                        ? isAr
+                          ? "جاري الحذف..."
+                          : "Deleting..."
+                        : isAr
+                          ? "نعم، احذف نهائياً"
+                          : "Yes, Delete"}
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>,
+            document.body
+          )
+        : null}
     </div>
   );
 }

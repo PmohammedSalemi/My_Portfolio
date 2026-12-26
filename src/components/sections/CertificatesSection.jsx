@@ -8,10 +8,12 @@ import Reveal from "@/components/ui/Reveal";
 import SectionHeader from "@/components/ui/SectionHeader";
 import {
   formatCertificateDate,
+  formatCertificateType,
   getCertificateDescription,
   getCertificateIssuer,
   getCertificateTitle,
   getPublishedCertificates,
+  isCourseLikeType,
 } from "@/lib/certificates";
 
 export default function CertificatesSection() {
@@ -62,7 +64,8 @@ export default function CertificatesSection() {
               const issuer = getCertificateIssuer(cert, lang);
               const description = getCertificateDescription(cert, lang);
               const displayDate = formatCertificateDate(cert.date, lang);
-              const isCourse = cert.type === "course";
+              const isCourse = isCourseLikeType(cert.type);
+              const typeLabel = formatCertificateType(cert.type, lang);
               const accent = cert.featured ? "gold" : cert.color || (isCourse ? "cyan" : "blue");
 
               return (
@@ -82,7 +85,7 @@ export default function CertificatesSection() {
                           </span>
                         ) : null}
                         <span className="rounded-md bg-electric/15 px-2 py-0.5 font-mono text-[10px] font-bold text-electric-deep dark:bg-gold/15 dark:text-gold">
-                          {isCourse ? s.typeCourse : s.typeCertificate}
+                          {typeLabel}
                         </span>
                       </div>
                     }
