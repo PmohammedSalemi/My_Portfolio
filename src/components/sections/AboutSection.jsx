@@ -48,7 +48,7 @@ export default function AboutSection() {
               {/* Code-like quick facts summary */}
               <div
                 dir="ltr"
-                className="mt-6 max-w-full overflow-x-auto rounded-xl border border-soft/20 bg-soft p-3.5 text-left font-mono text-[11px] text-soft sm:mt-7 sm:p-4 sm:text-[13px]"
+                className="mt-6 max-w-full overflow-x-auto rounded-xl border border-soft/20 bg-page/70 p-3.5 text-left font-mono text-[11px] text-soft sm:mt-7 sm:p-4 sm:text-[13px]"
               >
                 <p className="text-soft">
                   <span className="text-accent">const</span>{" "}
