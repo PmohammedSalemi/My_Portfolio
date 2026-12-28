@@ -151,6 +151,15 @@ export default function HeroSection() {
   }, [charIdx, deleting, lineIdx, lines]);
 
   const typedText = (lines[lineIdx % lines.length] || "").slice(0, charIdx);
+  const jobTitleParts = personalInfo.jobTitle[lang].split(" | ");
+
+  const renderTypingText = () =>
+    typedText.split("•").map((part, index, parts) => (
+      <span key={`${part}-${index}`}>
+        <span className="text-muted">{part}</span>
+        {index < parts.length - 1 ? <span className="text-accent">•</span> : null}
+      </span>
+    ));
 
   const handleExternalSocial = (platform) => {
     const social = personalInfo.socials[platform];
@@ -198,14 +207,14 @@ export default function HeroSection() {
             {/* Terminal typing effect line */}
             <div className="mb-4 flex min-h-[34px] max-w-full items-center justify-center lg:justify-start">
               <div className="inline-flex max-w-full items-center gap-2 rounded-xl border border-accent/25 bg-white/75 px-3 py-1.5 font-mono text-[11px] font-medium text-accent shadow-sm backdrop-blur-md dark:border-accent/25 dark:bg-page/80 dark:text-accent sm:px-3.5 sm:text-sm">
-                <span className="min-w-0 break-words">{typedText}</span>
+                <span className="min-w-0 break-words">{renderTypingText()}</span>
                 <span className="inline-block h-4 w-2 shrink-0 rounded-[1px] bg-accent animate-blink" />
               </div>
             </div>
 
             {/* Full Name */}
             <h1 className="break-words font-display text-2xl font-extrabold leading-[1.2] tracking-tight text-soft dark:text-ink min-[360px]:text-[1.9rem] sm:text-5xl lg:text-[3.35rem]">
-              <span className="text-gradient-gold">
+              <span className="text-accent">
                 {lang === "en"
                   ? personalInfo.name[lang].replace("Al-Salmi", "Al\u2011Salmi")
                   : personalInfo.name[lang]}
@@ -213,12 +222,17 @@ export default function HeroSection() {
             </h1>
 
             {/* Job Title */}
-            <p className="mt-4 break-words text-sm font-semibold tracking-wide text-accent dark:text-accent sm:text-base lg:text-lg">
-              {personalInfo.jobTitle[lang]}
+            <p className="mt-4 break-words text-sm font-semibold tracking-wide text-body dark:text-body sm:text-base lg:text-lg">
+              {jobTitleParts.map((part, index) => (
+                <span key={`${part}-${index}`}>
+                  {index > 0 ? <span className="text-accent"> | </span> : null}
+                  {part}
+                </span>
+              ))}
             </p>
 
             {/* Powerful Tagline */}
-            <p className="mx-auto mt-4 max-w-2xl break-words text-sm leading-relaxed text-soft dark:text-soft sm:mt-5 sm:text-lg lg:mx-0">
+            <p className="mx-auto mt-4 max-w-2xl break-words text-sm leading-relaxed text-muted dark:text-muted sm:mt-5 sm:text-lg lg:mx-0">
               {t.hero.tagline}
             </p>
 
