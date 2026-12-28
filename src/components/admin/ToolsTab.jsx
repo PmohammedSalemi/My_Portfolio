@@ -5,14 +5,14 @@ import { ArrowDown, ArrowUp, Edit3, Plus, Trash2, Upload, Wrench } from "lucide-
 import { TOOL_ICON_KEYS, TOOL_ICON_MAP, getToolIconComponent, getToolName } from "@/lib/toolIcons";
 
 const inputCls =
-  "w-full rounded-xl border border-slate-500/30 bg-navy-950/80 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 transition focus:border-gold focus:outline-none";
-const labelCls = "mb-1.5 block text-xs font-semibold text-slate-300";
+  "w-full rounded-xl border border-soft/30 bg-page/80 px-3.5 py-2.5 text-sm text-ink placeholder:text-soft transition focus:border-accent focus:outline-none";
+const labelCls = "mb-1.5 block text-xs font-semibold text-soft";
 
 const EMPTY_TOOL = {
   id: "",
   name: { ar: "", en: "" },
   code: "TL",
-  color: "#60A5FA",
+  color: "#D9A94A",
   iconType: "library",
   iconName: "code2",
   imageUrl: "",
@@ -26,10 +26,10 @@ function moveItem(arr, index, delta) {
 }
 
 function ToolPreview({ tool }) {
-  const color = tool.color || "#60A5FA";
+  const color = tool.color || "#D9A94A";
   if (tool.iconType === "image" && tool.imageUrl) {
     return (
-      <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/15 bg-navy-900 p-1.5">
+      <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-soft/15 bg-page p-1.5">
         <img src={tool.imageUrl} alt="" className="h-full w-full object-contain" />
       </span>
     );
@@ -38,7 +38,7 @@ function ToolPreview({ tool }) {
     const Icon = getToolIconComponent(tool.iconName);
     return (
       <span
-        className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-navy-900"
+        className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-soft/15 bg-page"
         style={{ color }}
       >
         <Icon className="h-6 w-6" />
@@ -48,7 +48,7 @@ function ToolPreview({ tool }) {
   return (
     <span
       dir="ltr"
-      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-navy-900 font-mono text-sm font-bold"
+      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-soft/15 bg-page font-mono text-sm font-bold"
       style={{ color }}
     >
       {tool.code || "TL"}
@@ -80,7 +80,7 @@ export default function ToolsTab({ draft, mutateDraft, lang, flash }) {
           ? { ar: tool.name, en: tool.name }
           : { ar: tool.name?.ar || "", en: tool.name?.en || "" },
       code: tool.code || "TL",
-      color: tool.color || "#60A5FA",
+      color: tool.color || "#D9A94A",
       iconType: tool.iconType || (tool.imageUrl ? "image" : tool.iconName ? "library" : "code"),
       iconName: tool.iconName || "code2",
       imageUrl: tool.imageUrl || "",
@@ -151,11 +151,11 @@ export default function ToolsTab({ draft, mutateDraft, lang, flash }) {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="flex items-center gap-2 font-display text-xl font-bold text-white">
-            <Wrench className="h-5 w-5 text-gold" />
+          <h2 className="flex items-center gap-2 font-display text-xl font-bold text-ink">
+            <Wrench className="h-5 w-5 text-accent" />
             <span>{isAr ? "إدارة الأدوات التي أتقنها" : "Manage Tools I Master"}</span>
           </h2>
-          <p className="mt-1 text-xs text-slate-400">
+          <p className="mt-1 text-xs text-soft">
             {isAr
               ? "أضف أداة، احذفها، عدّل اسمها بالعربي والإنجليزي، وغيّر أيقونتها من مكتبة الأيقونات الجاهزة أو برفع صورة من جهازك."
               : "Add, edit, delete, reorder tools, and pick a ready-made icon or upload a custom image icon."}
@@ -164,7 +164,7 @@ export default function ToolsTab({ draft, mutateDraft, lang, flash }) {
         <button
           type="button"
           onClick={openNew}
-          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-gold-rich to-gold px-4 py-2.5 text-xs font-bold text-navy-950 shadow-glow-gold"
+          className="inline-flex items-center gap-2 rounded-xl accent px-4 py-2.5 text-xs font-bold text-onaccent shadow-glow-accent"
         >
           <Plus className="h-4 w-4" />
           <span>{isAr ? "إضافة أداة جديدة" : "Add New Tool"}</span>
@@ -175,17 +175,17 @@ export default function ToolsTab({ draft, mutateDraft, lang, flash }) {
       {editing ? (
         <form
           onSubmit={applyEdit}
-          className="glass-panel-strong space-y-5 rounded-2xl border-gold/40 p-6"
+          className="glass-panel-strong space-y-5 rounded-2xl border-accent/40 p-6"
         >
           <div className="flex items-center justify-between gap-4">
-            <h3 className="font-display text-lg font-bold text-gold">
+            <h3 className="font-display text-lg font-bold text-accent">
               {tools.some((t) => t.id === editing.id)
                 ? isAr ? "تعديل الأداة" : "Edit Tool"
                 : isAr ? "أداة جديدة" : "New Tool"}
             </h3>
-            <div className="flex items-center gap-3 rounded-xl border border-slate-500/20 bg-navy-950/70 px-3 py-2">
+            <div className="flex items-center gap-3 rounded-xl border border-soft/20 bg-page/70 px-3 py-2">
               <ToolPreview tool={editing} />
-              <span className="text-xs font-semibold text-white">
+              <span className="text-xs font-semibold text-ink">
                 {editing.name[lang] || editing.name.en || editing.name.ar || (isAr ? "معاينة" : "Preview")}
               </span>
             </div>
@@ -230,7 +230,7 @@ export default function ToolsTab({ draft, mutateDraft, lang, flash }) {
                   type="color"
                   value={editing.color}
                   onChange={(e) => setEditing((p) => ({ ...p, color: e.target.value }))}
-                  className="h-10 w-12 cursor-pointer rounded-lg border border-slate-500/30 bg-navy-950 p-0.5"
+                  className="h-10 w-12 cursor-pointer rounded-lg border border-soft/30 bg-page p-0.5"
                 />
                 <input
                   dir="ltr"
@@ -277,7 +277,7 @@ export default function ToolsTab({ draft, mutateDraft, lang, flash }) {
                   type="button"
                   disabled={uploading}
                   onClick={() => fileRef.current?.click()}
-                  className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl border border-gold/45 bg-gold/15 px-4 py-2 text-xs font-bold text-gold hover:bg-gold hover:text-navy-950"
+                  className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl border border-accent/45 bg-accent/15 px-4 py-2 text-xs font-bold text-accent hover:bg-accent hover:text-onaccent"
                 >
                   <Upload className="h-3.5 w-3.5" />
                   <span>{uploading ? "..." : isAr ? "رفع صورة من الجهاز" : "Upload Icon"}</span>
@@ -289,7 +289,7 @@ export default function ToolsTab({ draft, mutateDraft, lang, flash }) {
           {editing.iconType === "library" ? (
             <div>
               <label className={labelCls}>{isAr ? "اختر أيقونة من المكتبة" : "Pick an Icon"}</label>
-              <div className="grid grid-cols-6 gap-2 rounded-2xl border border-slate-500/25 bg-navy-950/70 p-3 sm:grid-cols-9 md:grid-cols-12">
+              <div className="grid grid-cols-6 gap-2 rounded-2xl border border-soft/25 bg-page/70 p-3 sm:grid-cols-9 md:grid-cols-12">
                 {TOOL_ICON_KEYS.map((key) => {
                   const { Icon, label } = TOOL_ICON_MAP[key];
                   const active = editing.iconName === key;
@@ -301,8 +301,8 @@ export default function ToolsTab({ draft, mutateDraft, lang, flash }) {
                       onClick={() => setEditing((p) => ({ ...p, iconName: key }))}
                       className={`flex h-10 w-10 items-center justify-center rounded-xl border transition ${
                         active
-                          ? "border-gold bg-gold/20 text-gold shadow-glow-gold"
-                          : "border-slate-500/20 bg-navy-900 text-slate-300 hover:border-electric hover:text-white"
+                          ? "border-accent bg-accent/20 text-accent shadow-glow-accent"
+                          : "border-soft/20 bg-page text-soft hover:border-accent hover:text-ink"
                       }`}
                     >
                       <Icon className="h-5 w-5" />
@@ -314,13 +314,13 @@ export default function ToolsTab({ draft, mutateDraft, lang, flash }) {
           ) : null}
 
           <div className="flex gap-2.5">
-            <button type="submit" className="rounded-xl bg-gold px-5 py-2.5 text-xs font-bold text-navy-950">
+            <button type="submit" className="rounded-xl bg-accent px-5 py-2.5 text-xs font-bold text-onaccent">
               {isAr ? "اعتماد الأداة" : "Apply Tool"}
             </button>
             <button
               type="button"
               onClick={() => setEditing(null)}
-              className="rounded-xl border border-slate-500/35 px-5 py-2.5 text-xs text-slate-300"
+              className="rounded-xl border border-soft/35 px-5 py-2.5 text-xs text-soft"
             >
               {isAr ? "إلغاء" : "Cancel"}
             </button>
@@ -338,10 +338,10 @@ export default function ToolsTab({ draft, mutateDraft, lang, flash }) {
             <div className="flex min-w-0 items-center gap-3">
               <ToolPreview tool={tool} />
               <div className="min-w-0">
-                <p className="truncate text-sm font-bold text-white">
+                <p className="truncate text-sm font-bold text-ink">
                   {getToolName(tool, lang)}
                 </p>
-                <p className="truncate font-mono text-[10px] text-slate-400">
+                <p className="truncate font-mono text-[10px] text-soft">
                   {tool.iconType === "image"
                     ? isAr ? "صورة مخصصة" : "Custom Image"
                     : tool.iconType === "library"
@@ -355,7 +355,7 @@ export default function ToolsTab({ draft, mutateDraft, lang, flash }) {
                 type="button"
                 disabled={idx === 0}
                 onClick={() => mutateDraft((d) => moveItem(d.masteredTools, idx, -1))}
-                className="rounded-lg p-1.5 text-slate-300 hover:bg-white/10 disabled:opacity-30"
+                className="rounded-lg p-1.5 text-soft hover:bg-white/10 disabled:opacity-30"
               >
                 <ArrowUp className="h-3.5 w-3.5" />
               </button>
@@ -363,21 +363,21 @@ export default function ToolsTab({ draft, mutateDraft, lang, flash }) {
                 type="button"
                 disabled={idx === tools.length - 1}
                 onClick={() => mutateDraft((d) => moveItem(d.masteredTools, idx, 1))}
-                className="rounded-lg p-1.5 text-slate-300 hover:bg-white/10 disabled:opacity-30"
+                className="rounded-lg p-1.5 text-soft hover:bg-white/10 disabled:opacity-30"
               >
                 <ArrowDown className="h-3.5 w-3.5" />
               </button>
               <button
                 type="button"
                 onClick={() => openEdit(tool)}
-                className="rounded-lg p-1.5 text-electric-bright hover:bg-electric/20"
+                className="rounded-lg p-1.5 text-accent hover:bg-accent/20"
               >
                 <Edit3 className="h-3.5 w-3.5" />
               </button>
               <button
                 type="button"
                 onClick={() => handleDelete(idx)}
-                className="rounded-lg p-1.5 text-red-400 hover:bg-red-500/20"
+                className="rounded-lg p-1.5 text-accent hover:bg-accent/20"
               >
                 <Trash2 className="h-3.5 w-3.5" />
               </button>

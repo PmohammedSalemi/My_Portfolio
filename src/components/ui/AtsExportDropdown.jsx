@@ -128,7 +128,7 @@ export default function AtsExportDropdown({ buttonLabel, fullWidthMobile = false
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-haspopup="menu"
-        className={`inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-500/45 bg-emerald-500/10 px-5 py-3 text-sm font-bold text-emerald-700 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-400 hover:bg-emerald-500/20 dark:text-emerald-300 ${fullWidthMobile ? "w-full sm:w-auto" : ""}`}
+        className={`inline-flex items-center justify-center gap-2 rounded-xl border border-accent/45 bg-accent/10 px-5 py-3 text-sm font-bold text-accent backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-accent hover:bg-accent/20 dark:text-accent ${fullWidthMobile ? "w-full sm:w-auto" : ""}`}
       >
         {exportingFormat ? (
           <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
@@ -145,27 +145,27 @@ export default function AtsExportDropdown({ buttonLabel, fullWidthMobile = false
         <div
           dir={isSiteAr ? "rtl" : "ltr"}
           role="menu"
-          className="glass-panel-strong absolute start-0 top-full z-50 mt-2.5 w-full max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-emerald-500/40 bg-white/95 p-3 shadow-2xl animate-zoom-in dark:bg-navy-950/95 sm:w-72"
+          className="glass-panel-strong absolute start-0 top-full z-50 mt-2.5 w-full max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-accent/40 bg-white/95 p-3 shadow-2xl animate-zoom-in dark:bg-page/95 sm:w-72"
         >
-          <p className="mb-2.5 text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">
+          <p className="mb-2.5 text-[11px] leading-relaxed text-soft dark:text-soft">
             {isSiteAr
               ? "نسخة ATS متوافقة مع أنظمة التوظيف: عمود واحد، نص قابل للنسخ والبحث، بدون صور أو جداول أو نسب."
               : "ATS-ready resume: single column, selectable/searchable text, no photos, tables, or percentages."}
           </p>
 
           {/* Step 1: Language */}
-          <p className="mb-2 text-[11px] font-bold text-slate-600 dark:text-slate-300">
+          <p className="mb-2 text-[11px] font-bold text-soft dark:text-soft">
             {isSiteAr ? "1. اختر اللغة:" : "1. Choose language:"}
           </p>
-          <div className="grid grid-cols-2 gap-1.5 rounded-xl border border-slate-400/20 bg-slate-100 p-1 dark:bg-navy-900">
+          <div className="grid grid-cols-2 gap-1.5 rounded-xl border border-soft/20 bg-soft p-1 dark:bg-page">
             <button
               type="button"
               disabled={Boolean(exportingFormat)}
               onClick={() => setSelectedLang("ar")}
               className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
                 selectedLang === "ar"
-                  ? "bg-emerald-500 text-white shadow-sm"
-                  : "text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
+                  ? "bg-accent text-ink shadow-sm"
+                  : "text-soft hover:text-soft dark:text-soft dark:hover:text-ink"
               }`}
             >
               عربي (RTL)
@@ -176,8 +176,8 @@ export default function AtsExportDropdown({ buttonLabel, fullWidthMobile = false
               onClick={() => setSelectedLang("en")}
               className={`rounded-lg px-3 py-1.5 font-mono text-xs font-bold transition ${
                 selectedLang === "en"
-                  ? "bg-emerald-500 text-white shadow-sm"
-                  : "text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
+                  ? "bg-accent text-ink shadow-sm"
+                  : "text-soft hover:text-soft dark:text-soft dark:hover:text-ink"
               }`}
             >
               English
@@ -185,7 +185,7 @@ export default function AtsExportDropdown({ buttonLabel, fullWidthMobile = false
           </div>
 
           {/* Step 2: Format (PDF and DOCX only) */}
-          <p className="mb-2 mt-3.5 text-[11px] font-bold text-slate-600 dark:text-slate-300">
+          <p className="mb-2 mt-3.5 text-[11px] font-bold text-soft dark:text-soft">
             {isSiteAr ? "2. اختر صيغة التحميل:" : "2. Choose format:"}
           </p>
           <div className="space-y-1.5">
@@ -197,9 +197,9 @@ export default function AtsExportDropdown({ buttonLabel, fullWidthMobile = false
                   type="button"
                   disabled={Boolean(exportingFormat)}
                   onClick={() => startAtsExport(id)}
-                  className="flex w-full items-center gap-3 rounded-xl border border-slate-400/15 bg-white/80 px-3 py-2 text-start transition hover:border-emerald-500/60 hover:bg-emerald-500/10 disabled:opacity-60 dark:bg-navy-900/90 dark:hover:border-emerald-400/60 dark:hover:bg-emerald-500/10"
+                  className="flex w-full items-center gap-3 rounded-xl border border-soft/15 bg-white/80 px-3 py-2 text-start transition hover:border-accent/60 hover:bg-accent/10 disabled:opacity-60 dark:bg-page/90 dark:hover:border-accent/60 dark:hover:bg-accent/10"
                 >
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent/15 text-accent dark:text-accent">
                     {busy ? (
                       <Loader2 className="h-4 w-4 animate-spin" />
                     ) : (
@@ -210,17 +210,17 @@ export default function AtsExportDropdown({ buttonLabel, fullWidthMobile = false
                     <div className="flex items-center justify-between gap-2">
                       <span
                         dir="ltr"
-                        className="font-mono text-xs font-extrabold text-slate-900 dark:text-white"
+                        className="font-mono text-xs font-extrabold text-soft dark:text-ink"
                       >
                         {fmtLabel}
                       </span>
                       {busy ? (
-                        <span className="text-[10px] font-semibold text-emerald-600 dark:text-emerald-300">
+                        <span className="text-[10px] font-semibold text-accent dark:text-accent">
                           {isSiteAr ? "جاري التجهيز..." : "Generating..."}
                         </span>
                       ) : null}
                     </div>
-                    <span className="block text-[10px] text-slate-500 dark:text-slate-400">
+                    <span className="block text-[10px] text-soft dark:text-soft">
                       {isSiteAr ? descAr : descEn}
                     </span>
                   </div>

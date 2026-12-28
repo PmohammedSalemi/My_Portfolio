@@ -94,7 +94,7 @@ export default async function RootLayout({ children }) {
 
   return (
     <html lang="ar" dir="rtl" className={`dark ${fontVars}`} suppressHydrationWarning>
-      <body className="min-h-screen antialiased selection:bg-gold/30 selection:text-white">
+      <body className="min-h-screen antialiased selection:bg-accent/30 selection:text-ink">
         <AppProvider initialData={initialData}>{children}</AppProvider>
       </body>
     </html>

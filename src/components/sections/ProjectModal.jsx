@@ -294,28 +294,28 @@ export default function ProjectModal({ project, lang, s, onClose, onLink }) {
   return (
     <>
       <div
-        className="fixed inset-0 z-[70] flex items-center justify-center bg-navy-950/85 p-3 sm:p-4"
+        className="fixed inset-0 z-[70] flex items-center justify-center bg-page/85 p-3 sm:p-4"
         role="dialog"
         aria-modal="true"
         aria-label={project.title[lang]}
         onClick={onClose}
       >
         <div
-          className="glass-panel-strong relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-gold/35 shadow-2xl animate-zoom-in"
+          className="glass-panel-strong relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-accent/35 shadow-2xl animate-zoom-in"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Top controls bar (LTR flex so counter and X NEVER overlap) */}
           <div
             dir="ltr"
-            className="sticky top-0 z-20 flex items-center justify-between gap-2 border-b border-white/10 bg-navy-950/95 px-3.5 py-2.5 sm:px-4"
+            className="sticky top-0 z-20 flex items-center justify-between gap-2 border-b border-soft/10 bg-page/95 px-3.5 py-2.5 sm:px-4"
           >
             <div className="flex items-center gap-2">
               {galleryImages.length > 0 ? (
-                <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1 font-mono text-xs font-bold text-white">
+                <span className="rounded-full border border-soft/20 bg-white/10 px-3 py-1 font-mono text-xs font-bold text-ink">
                   {activeImgIdx + 1} / {galleryImages.length}
                 </span>
               ) : null}
-              <span className="hidden rounded-full border border-gold/40 bg-gold/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-gold sm:inline-block">
+              <span className="hidden rounded-full border border-accent/40 bg-accent/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-accent sm:inline-block">
                 {project.category}
               </span>
             </div>
@@ -324,7 +324,7 @@ export default function ProjectModal({ project, lang, s, onClose, onLink }) {
               type="button"
               onClick={onClose}
               aria-label={s.modalClose}
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/25 bg-navy-900 text-white transition hover:border-gold hover:text-gold"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-soft/25 bg-page text-ink transition hover:border-accent hover:text-accent"
             >
               <X className="h-4 w-4" />
             </button>
@@ -332,12 +332,12 @@ export default function ProjectModal({ project, lang, s, onClose, onLink }) {
 
           {/* Multi-image gallery viewport */}
           <div
-            className="group/main relative h-60 w-full select-none overflow-hidden bg-navy-950 sm:h-72 md:h-80"
+            className="group/main relative h-60 w-full select-none overflow-hidden bg-page sm:h-72 md:h-80"
             onTouchStart={handleModalTouchStart}
             onTouchEnd={handleModalTouchEnd}
           >
             {!mainLoaded ? (
-              <div className="absolute inset-0 animate-pulse bg-slate-800/60" aria-hidden="true" />
+              <div className="absolute inset-0 animate-pulse bg-soft/60" aria-hidden="true" />
             ) : null}
 
             <Image
@@ -362,7 +362,7 @@ export default function ProjectModal({ project, lang, s, onClose, onLink }) {
               type="button"
               onClick={() => openLightboxAt(activeImgIdx)}
               aria-label={lang === "ar" ? "تكبير الصورة" : "Enlarge image"}
-              className="absolute bottom-3 end-3 z-10 inline-flex cursor-zoom-in items-center gap-1.5 rounded-full border border-white/25 bg-navy-950/85 px-3 py-1.5 text-[11px] font-semibold text-white transition hover:border-gold hover:text-gold"
+              className="absolute bottom-3 end-3 z-10 inline-flex cursor-zoom-in items-center gap-1.5 rounded-full border border-soft/25 bg-page/85 px-3 py-1.5 text-[11px] font-semibold text-ink transition hover:border-accent hover:text-accent"
             >
               <ZoomIn className="h-3.5 w-3.5" />
               <span>{lang === "ar" ? "تكبير" : "Zoom"}</span>
@@ -380,7 +380,7 @@ export default function ProjectModal({ project, lang, s, onClose, onLink }) {
                     goPrev();
                   }}
                   aria-label={lang === "ar" ? "الصورة السابقة" : "Previous image"}
-                  className="pointer-events-auto flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-navy-950/85 text-white transition hover:border-gold hover:bg-navy-900 hover:text-gold sm:h-10 sm:w-10"
+                  className="pointer-events-auto flex h-9 w-9 items-center justify-center rounded-full border border-soft/25 bg-page/85 text-ink transition hover:border-accent hover:bg-page hover:text-accent sm:h-10 sm:w-10"
                 >
                   <ChevronLeft className="h-5 w-5" />
                 </button>
@@ -391,7 +391,7 @@ export default function ProjectModal({ project, lang, s, onClose, onLink }) {
                     goNext();
                   }}
                   aria-label={lang === "ar" ? "الصورة التالية" : "Next image"}
-                  className="pointer-events-auto flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-navy-950/85 text-white transition hover:border-gold hover:bg-navy-900 hover:text-gold sm:h-10 sm:w-10"
+                  className="pointer-events-auto flex h-9 w-9 items-center justify-center rounded-full border border-soft/25 bg-page/85 text-ink transition hover:border-accent hover:bg-page hover:text-accent sm:h-10 sm:w-10"
                 >
                   <ChevronRight className="h-5 w-5" />
                 </button>
@@ -401,7 +401,7 @@ export default function ProjectModal({ project, lang, s, onClose, onLink }) {
 
           {/* Thumbnail previews under main image (clicking opens enlarged popup) */}
           {galleryImages.length > 1 ? (
-            <div className="border-y border-slate-400/15 bg-slate-100/70 px-3 py-3 dark:bg-navy-950/75 sm:px-6">
+            <div className="border-y border-soft/15 bg-soft/70 px-3 py-3 dark:bg-page/75 sm:px-6">
               <div className="flex max-w-full items-center justify-start gap-2.5 overflow-x-auto pb-0.5 sm:justify-center">
                 {galleryImages.map((imgSrc, i) => {
                   const isActive = i === activeImgIdx;
@@ -416,8 +416,8 @@ export default function ProjectModal({ project, lang, s, onClose, onLink }) {
                       title={lang === "ar" ? "اضغط لعرض الصورة مكبّرة" : "Click to view enlarged"}
                       className={`relative h-14 w-20 shrink-0 cursor-zoom-in overflow-hidden rounded-xl border-2 transition-all duration-200 sm:h-16 sm:w-24 ${
                         isActive
-                          ? "scale-105 border-gold opacity-100 ring-2 ring-gold/30"
-                          : "border-transparent opacity-65 hover:border-gold/50 hover:opacity-100"
+                          ? "scale-105 border-accent opacity-100 ring-2 ring-accent/30"
+                          : "border-transparent opacity-65 hover:border-accent/50 hover:opacity-100"
                       }`}
                     >
                       <Image
@@ -438,28 +438,28 @@ export default function ProjectModal({ project, lang, s, onClose, onLink }) {
 
           {/* Project title & details cleanly below the images */}
           <div className="p-4 sm:p-6 md:p-8">
-            <span className="mb-2 inline-block rounded-full border border-gold/50 bg-gold/10 px-3 py-0.5 font-mono text-[11px] font-semibold uppercase text-amber-700 dark:text-gold sm:hidden">
+            <span className="mb-2 inline-block rounded-full border border-accent/50 bg-accent/10 px-3 py-0.5 font-mono text-[11px] font-semibold uppercase text-accent dark:text-accent sm:hidden">
               {project.category}
             </span>
-            <h3 className="break-words font-display text-xl font-extrabold text-slate-900 dark:text-white sm:text-2xl">
+            <h3 className="break-words font-display text-xl font-extrabold text-soft dark:text-ink sm:text-2xl">
               {project.title[lang]}
             </h3>
 
-            <p className="mt-3 break-words text-sm leading-relaxed text-slate-700 dark:text-slate-200 sm:text-[15px]">
+            <p className="mt-3 break-words text-sm leading-relaxed text-soft dark:text-soft sm:text-[15px]">
               {project.fullDesc[lang]}
             </p>
 
             <div className="mt-6">
-              <h4 className="mb-2.5 text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-gold">
+              <h4 className="mb-2.5 text-xs font-bold uppercase tracking-wide text-soft dark:text-accent">
                 {s.modalHighlightsTitle}
               </h4>
               <ul className="space-y-2">
                 {project.highlights[lang].map((item, i) => (
                   <li
                     key={i}
-                    className="flex min-w-0 items-start gap-2 text-sm text-slate-700 dark:text-slate-300"
+                    className="flex min-w-0 items-start gap-2 text-sm text-soft dark:text-soft"
                   >
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
                     <span className="min-w-0 break-words">{item}</span>
                   </li>
                 ))}
@@ -467,7 +467,7 @@ export default function ProjectModal({ project, lang, s, onClose, onLink }) {
             </div>
 
             <div className="mt-6">
-              <h4 className="mb-2.5 text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-gold">
+              <h4 className="mb-2.5 text-xs font-bold uppercase tracking-wide text-soft dark:text-accent">
                 {s.modalTechTitle}
               </h4>
               <div className="flex flex-wrap gap-2">
@@ -475,7 +475,7 @@ export default function ProjectModal({ project, lang, s, onClose, onLink }) {
                   <span
                     key={tech}
                     dir="ltr"
-                    className="max-w-full break-words rounded-lg border border-electric/30 bg-electric/10 px-3 py-1 font-mono text-xs font-semibold text-electric-deep dark:border-electric-cyan/30 dark:bg-electric-cyan/10 dark:text-electric-cyan"
+                    className="max-w-full break-words rounded-lg border border-accent/30 bg-accent/10 px-3 py-1 font-mono text-xs font-semibold text-accent dark:border-accent/30 dark:bg-accent/10 dark:text-accent"
                   >
                     {tech}
                   </span>
@@ -483,11 +483,11 @@ export default function ProjectModal({ project, lang, s, onClose, onLink }) {
               </div>
             </div>
 
-            <div className="mt-7 flex flex-col gap-3 border-t border-slate-400/15 pt-5 sm:flex-row sm:flex-wrap">
+            <div className="mt-7 flex flex-col gap-3 border-t border-soft/15 pt-5 sm:flex-row sm:flex-wrap">
               <button
                 type="button"
                 onClick={() => onLink(project.liveUrl, s.livePreviewBtn)}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-gold-rich to-gold px-5 py-2.5 text-sm font-bold text-navy-950 transition hover:brightness-105 sm:flex-1"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl accent px-5 py-2.5 text-sm font-bold text-onaccent transition hover:brightness-105 sm:flex-1"
               >
                 <ExternalLink className="h-4 w-4 shrink-0" />
                 <span>{s.livePreviewBtn}</span>
@@ -495,7 +495,7 @@ export default function ProjectModal({ project, lang, s, onClose, onLink }) {
               <button
                 type="button"
                 onClick={() => onLink(project.githubUrl, s.sourceCodeBtn)}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-400/25 px-5 py-2.5 text-sm font-semibold text-slate-800 transition hover:border-electric hover:text-electric-deep dark:text-slate-200 dark:hover:border-gold dark:hover:text-gold sm:flex-1"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-soft/25 px-5 py-2.5 text-sm font-semibold text-soft transition hover:border-accent hover:text-accent dark:text-soft dark:hover:border-accent dark:hover:text-accent sm:flex-1"
               >
                 <Github className="h-4 w-4 shrink-0" />
                 <span>{s.sourceCodeBtn}</span>
@@ -509,7 +509,7 @@ export default function ProjectModal({ project, lang, s, onClose, onLink }) {
       {mounted && lightboxOpen
         ? createPortal(
             <div
-              className="fixed inset-0 z-[100] flex flex-col bg-navy-950/97 animate-zoom-in"
+              className="fixed inset-0 z-[100] flex flex-col bg-page/97 animate-zoom-in"
               role="dialog"
               aria-modal="true"
               aria-label={`${project.title[lang]} — ${activeImgIdx + 1}`}
@@ -520,10 +520,10 @@ export default function ProjectModal({ project, lang, s, onClose, onLink }) {
             >
               <div
                 dir="ltr"
-                className="relative z-20 flex shrink-0 items-center justify-between gap-2 border-b border-white/10 bg-navy-950/90 px-3 py-2.5 sm:px-5 sm:py-3"
+                className="relative z-20 flex shrink-0 items-center justify-between gap-2 border-b border-soft/10 bg-page/90 px-3 py-2.5 sm:px-5 sm:py-3"
                 onClick={(e) => e.stopPropagation()}
               >
-                <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1 font-mono text-xs font-bold text-white">
+                <span className="rounded-full border border-soft/20 bg-white/10 px-3 py-1 font-mono text-xs font-bold text-ink">
                   {activeImgIdx + 1} / {galleryImages.length}
                 </span>
 
@@ -533,11 +533,11 @@ export default function ProjectModal({ project, lang, s, onClose, onLink }) {
                     onClick={() => adjustZoom(-0.5)}
                     disabled={zoom <= MIN_ZOOM}
                     aria-label={lang === "ar" ? "تصغير" : "Zoom out"}
-                    className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-navy-900/90 text-white transition hover:border-gold hover:text-gold disabled:opacity-40"
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-soft/20 bg-page/90 text-ink transition hover:border-accent hover:text-accent disabled:opacity-40"
                   >
                     <ZoomOut className="h-4 w-4" />
                   </button>
-                  <span className="min-w-[46px] text-center font-mono text-xs font-semibold text-slate-200">
+                  <span className="min-w-[46px] text-center font-mono text-xs font-semibold text-soft">
                     {Math.round(zoom * 100)}%
                   </span>
                   <button
@@ -545,7 +545,7 @@ export default function ProjectModal({ project, lang, s, onClose, onLink }) {
                     onClick={() => adjustZoom(0.5)}
                     disabled={zoom >= MAX_ZOOM}
                     aria-label={lang === "ar" ? "تكبير" : "Zoom in"}
-                    className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-navy-900/90 text-white transition hover:border-gold hover:text-gold disabled:opacity-40"
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-soft/20 bg-page/90 text-ink transition hover:border-accent hover:text-accent disabled:opacity-40"
                   >
                     <ZoomIn className="h-4 w-4" />
                   </button>
@@ -554,7 +554,7 @@ export default function ProjectModal({ project, lang, s, onClose, onLink }) {
                       type="button"
                       onClick={resetZoom}
                       aria-label={lang === "ar" ? "إعادة ضبط الحجم" : "Reset zoom"}
-                      className="flex h-9 w-9 items-center justify-center rounded-full border border-gold/45 bg-gold/15 text-gold transition hover:bg-gold hover:text-navy-950"
+                      className="flex h-9 w-9 items-center justify-center rounded-full border border-accent/45 bg-accent/15 text-accent transition hover:bg-accent hover:text-onaccent"
                     >
                       <RotateCcw className="h-4 w-4" />
                     </button>
@@ -563,7 +563,7 @@ export default function ProjectModal({ project, lang, s, onClose, onLink }) {
                     type="button"
                     onClick={closeLightbox}
                     aria-label={s.modalClose}
-                    className="ms-1 flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-navy-900 text-white transition hover:border-gold hover:bg-gold hover:text-navy-950"
+                    className="ms-1 flex h-9 w-9 items-center justify-center rounded-full border border-soft/25 bg-page text-ink transition hover:border-accent hover:bg-accent hover:text-onaccent"
                   >
                     <X className="h-5 w-5" />
                   </button>
@@ -579,7 +579,7 @@ export default function ProjectModal({ project, lang, s, onClose, onLink }) {
                 onTouchEnd={handleLightboxTouchEnd}
               >
                 {!lbLoaded ? (
-                  <div className="absolute inset-8 animate-pulse rounded-2xl bg-slate-800/50" aria-hidden="true" />
+                  <div className="absolute inset-8 animate-pulse rounded-2xl bg-soft/50" aria-hidden="true" />
                 ) : null}
 
                 <div
@@ -633,7 +633,7 @@ export default function ProjectModal({ project, lang, s, onClose, onLink }) {
                         goPrev();
                       }}
                       aria-label={lang === "ar" ? "الصورة السابقة" : "Previous image"}
-                      className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-navy-950/85 text-white shadow-xl transition hover:border-gold hover:bg-navy-900 hover:text-gold sm:h-12 sm:w-12"
+                      className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full border border-soft/25 bg-page/85 text-ink shadow-xl transition hover:border-accent hover:bg-page hover:text-accent sm:h-12 sm:w-12"
                     >
                       <ChevronLeft className="h-6 w-6" />
                     </button>
@@ -644,7 +644,7 @@ export default function ProjectModal({ project, lang, s, onClose, onLink }) {
                         goNext();
                       }}
                       aria-label={lang === "ar" ? "الصورة التالية" : "Next image"}
-                      className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-navy-950/85 text-white shadow-xl transition hover:border-gold hover:bg-navy-900 hover:text-gold sm:h-12 sm:w-12"
+                      className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full border border-soft/25 bg-page/85 text-ink shadow-xl transition hover:border-accent hover:bg-page hover:text-accent sm:h-12 sm:w-12"
                     >
                       <ChevronRight className="h-6 w-6" />
                     </button>
@@ -654,7 +654,7 @@ export default function ProjectModal({ project, lang, s, onClose, onLink }) {
 
               {galleryImages.length > 1 ? (
                 <div
-                  className="relative z-20 shrink-0 border-t border-white/10 bg-navy-950/90 px-3 py-2.5 sm:px-6"
+                  className="relative z-20 shrink-0 border-t border-soft/10 bg-page/90 px-3 py-2.5 sm:px-6"
                   onClick={(e) => e.stopPropagation()}
                 >
                   <div className="flex max-w-full items-center justify-start gap-2 overflow-x-auto pb-0.5 sm:justify-center">
@@ -668,8 +668,8 @@ export default function ProjectModal({ project, lang, s, onClose, onLink }) {
                           aria-label={`${project.title[lang]} ${i + 1}`}
                           className={`relative h-12 w-16 shrink-0 overflow-hidden rounded-lg border-2 transition sm:h-14 sm:w-20 ${
                             isActive
-                              ? "scale-105 border-gold opacity-100 ring-2 ring-gold/30"
-                              : "border-transparent opacity-55 hover:border-white/40 hover:opacity-100"
+                              ? "scale-105 border-accent opacity-100 ring-2 ring-accent/30"
+                              : "border-transparent opacity-55 hover:border-soft/40 hover:opacity-100"
                           }`}
                         >
                           <Image

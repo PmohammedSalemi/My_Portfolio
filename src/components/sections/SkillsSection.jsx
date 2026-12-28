@@ -13,29 +13,29 @@ function SkillBar({ name, level, accent, isRtl, active }) {
 
   const barGradient =
     accent === "gold"
-      ? "from-gold-rich via-gold to-gold-soft"
+      ? "from-accent via-accent to-accent"
       : accent === "cyan"
-        ? "from-electric-deep via-electric to-electric-cyan"
-        : "from-electric via-electric-bright to-gold";
+        ? "from-accent via-accent to-accent"
+        : "from-accent via-accent to-accent";
 
   return (
     <div className="flex min-w-0 flex-col gap-2">
       <div className="flex items-start justify-between gap-3 text-xs font-semibold leading-snug sm:text-[13px]">
         <span
           style={{ textAlign: isRtl ? "right" : "left" }}
-          className="min-w-0 flex-1 break-words text-slate-800 dark:text-slate-100"
+          className="min-w-0 flex-1 break-words text-soft dark:text-soft"
         >
           <bdi dir={isPureLatinText(name) ? "ltr" : isRtl ? "rtl" : "ltr"}>{name}</bdi>
         </span>
         <span
           dir="ltr"
-          className="shrink-0 whitespace-nowrap font-mono tabular-nums text-electric-deep dark:text-gold"
+          className="shrink-0 whitespace-nowrap font-mono tabular-nums text-accent dark:text-accent"
         >
           {safeLevel}%
         </span>
       </div>
       <div
-        className="flex h-2 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-navy-950/80"
+        className="flex h-2 w-full overflow-hidden rounded-full bg-soft dark:bg-page/80"
         style={{ justifyContent: "flex-start" }}
       >
         <div
@@ -48,7 +48,7 @@ function SkillBar({ name, level, accent, isRtl, active }) {
 }
 
 function ToolBadge({ tool, size = "md" }) {
-  const color = tool.color || "#60A5FA";
+  const color = tool.color || "#D9A94A";
   const boxCls =
     size === "sm"
       ? "h-9 w-9 rounded-lg p-1"
@@ -58,7 +58,7 @@ function ToolBadge({ tool, size = "md" }) {
   if (tool.iconType === "image" && tool.imageUrl) {
     return (
       <span
-        className={`relative flex ${boxCls} shrink-0 items-center justify-center overflow-hidden border border-white/15 bg-navy-900 shadow-inner transition-transform duration-300 group-hover:scale-110`}
+        className={`relative flex ${boxCls} shrink-0 items-center justify-center overflow-hidden border border-soft/15 bg-page shadow-inner transition-transform duration-300 group-hover:scale-110`}
       >
         <Image
           src={tool.imageUrl}
@@ -77,7 +77,7 @@ function ToolBadge({ tool, size = "md" }) {
     const Icon = getToolIconComponent(tool.iconName);
     return (
       <span
-        className={`flex ${boxCls} shrink-0 items-center justify-center border border-white/15 bg-navy-900 shadow-inner transition-transform duration-300 group-hover:scale-110`}
+        className={`flex ${boxCls} shrink-0 items-center justify-center border border-soft/15 bg-page shadow-inner transition-transform duration-300 group-hover:scale-110`}
         style={{ color }}
       >
         <Icon className={iconCls} />
@@ -87,7 +87,7 @@ function ToolBadge({ tool, size = "md" }) {
   return (
     <span
       dir="ltr"
-      className={`flex ${boxCls} shrink-0 items-center justify-center border border-white/15 bg-navy-900 font-mono text-sm font-bold shadow-inner transition-transform duration-300 group-hover:scale-110`}
+      className={`flex ${boxCls} shrink-0 items-center justify-center border border-soft/15 bg-page font-mono text-sm font-bold shadow-inner transition-transform duration-300 group-hover:scale-110`}
       style={{ color }}
     >
       {tool.code || getToolName(tool, "en").slice(0, 2).toUpperCase()}
@@ -162,17 +162,17 @@ export default function SkillsSection() {
   return (
     <section
       id="skills"
-      className="relative w-full border-y border-slate-400/10 bg-slate-100/50 py-16 dark:bg-navy-900/40 sm:py-20 md:py-28"
+      className="relative w-full border-y border-soft/10 bg-soft/50 py-16 dark:bg-page/40 sm:py-20 md:py-28"
     >
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Tools I Master */}
         <Reveal delay={60}>
           <div className="glass-panel min-w-0 rounded-3xl p-4 sm:p-8">
             <div className="mb-6 text-center sm:mb-8">
-              <h2 className="break-words font-display text-2xl font-extrabold text-slate-900 dark:text-white sm:text-3xl">
+              <h2 className="break-words font-display text-2xl font-extrabold text-soft dark:text-ink sm:text-3xl">
                 {s.toolsTitle}
               </h2>
-              <p className="mt-2 break-words text-sm text-slate-600 dark:text-slate-400">
+              <p className="mt-2 break-words text-sm text-soft dark:text-soft">
                 {s.toolsSubtitle}
               </p>
             </div>
@@ -192,14 +192,14 @@ export default function SkillsSection() {
                     aria-controls="tool-skills-panel"
                     className={`group relative flex w-full min-w-0 touch-manipulation flex-col items-center justify-center gap-2 rounded-2xl border p-3 text-center transition-all duration-300 sm:p-4 ${
                       isOpen
-                        ? "-translate-y-0.5 border-gold bg-gold/10 shadow-glow-gold dark:bg-gold/10"
-                        : "border-slate-400/15 bg-white/75 hover:-translate-y-1 hover:border-gold/50 hover:shadow-lg dark:bg-navy-850/75"
+                        ? "-translate-y-0.5 border-accent bg-accent/10 shadow-glow-accent dark:bg-accent/10"
+                        : "border-soft/15 bg-white/75 hover:-translate-y-1 hover:border-accent/50 hover:shadow-lg dark:bg-page/75"
                     }`}
                   >
                     <ToolBadge tool={tool} />
                     <span
                       dir={isPureLatinText(label) ? "ltr" : "auto"}
-                      className="max-w-full break-words text-center font-mono text-[11px] font-medium text-slate-700 dark:text-slate-200 sm:text-xs"
+                      className="max-w-full break-words text-center font-mono text-[11px] font-medium text-soft dark:text-soft sm:text-xs"
                     >
                       <bdi>{label}</bdi>
                     </span>
@@ -207,8 +207,8 @@ export default function SkillsSection() {
                       aria-hidden="true"
                       className={`h-3.5 w-3.5 transition-transform duration-300 ${
                         isOpen
-                          ? "rotate-180 text-gold"
-                          : "text-slate-400 group-hover:text-electric-deep dark:group-hover:text-gold"
+                          ? "rotate-180 text-accent"
+                          : "text-soft group-hover:text-accent dark:group-hover:text-accent"
                       }`}
                     />
                   </button>
@@ -229,13 +229,13 @@ export default function SkillsSection() {
             >
               <div className="min-w-0 overflow-hidden">
                 {activeTool ? (
-                  <div className="rounded-2xl border border-gold/40 bg-white/80 p-4 shadow-lg backdrop-blur-md dark:bg-navy-900/85 sm:p-6">
-                    <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-slate-400/15 pb-3.5 sm:mb-5 sm:flex-nowrap sm:pb-4">
+                  <div className="rounded-2xl border border-accent/40 bg-white/80 p-4 shadow-lg backdrop-blur-md dark:bg-page/85 sm:p-6">
+                    <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-soft/15 pb-3.5 sm:mb-5 sm:flex-nowrap sm:pb-4">
                       <div className="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3">
                         <ToolBadge tool={activeTool} size="sm" />
                         <h3
                           dir={isPureLatinText(getToolName(activeTool, lang)) ? "ltr" : "auto"}
-                          className="min-w-0 break-words font-display text-base font-bold text-slate-900 dark:text-white sm:text-lg"
+                          className="min-w-0 break-words font-display text-base font-bold text-soft dark:text-ink sm:text-lg"
                         >
                           <bdi>{getToolName(activeTool, lang)}</bdi>
                         </h3>
@@ -244,7 +244,7 @@ export default function SkillsSection() {
                         type="button"
                         onClick={() => handleToggleTool(activeTool.id)}
                         aria-label={lang === "ar" ? "إغلاق" : "Close"}
-                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-400/25 text-slate-500 transition hover:border-gold hover:text-gold dark:text-slate-300"
+                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-soft/25 text-soft transition hover:border-accent hover:text-accent dark:text-soft"
                       >
                         <X className="h-4 w-4" />
                       </button>
@@ -268,7 +268,7 @@ export default function SkillsSection() {
                             className="h-full"
                             bodyClassName="p-4 sm:p-5"
                           >
-                            <h4 className="mb-4 break-words font-display text-base font-bold text-slate-900 dark:text-white sm:text-lg">
+                            <h4 className="mb-4 break-words font-display text-base font-bold text-soft dark:text-ink sm:text-lg">
                               {typeof cat.title === "string"
                                 ? cat.title
                                 : cat.title?.[lang] || cat.title?.ar || cat.title?.en}
@@ -298,7 +298,7 @@ export default function SkillsSection() {
                         ))}
                       </div>
                     ) : (
-                      <p className="py-2 text-center text-sm text-slate-500 dark:text-slate-400">
+                      <p className="py-2 text-center text-sm text-soft dark:text-soft">
                         {lang === "ar"
                           ? "لا توجد مهارات مرتبطة بهذه الأداة حالياً."
                           : "No skills linked to this tool yet."}

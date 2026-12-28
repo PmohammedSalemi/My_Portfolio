@@ -2,38 +2,47 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ==== Single source of truth: the 4-color palette ====
+   Dark mode (default): navy bg, off-white text, slate secondary, gold accent
+   Light mode: same 4 colors inverted */
 :root {
-  --bg-page: #f5f7fc;
-  --bg-surface: rgba(255, 255, 255, 0.82);
-  --bg-surface-strong: rgba(255, 255, 255, 0.94);
-  --bg-code-bar: rgba(241, 245, 252, 0.92);
-  --border-subtle: rgba(15, 23, 42, 0.09);
-  --border-accent: rgba(37, 99, 235, 0.25);
-  --text-primary: #0b1224;
-  --text-secondary: #3b4761;
-  --text-muted: #5c6a88;
-  --accent-blue: #2563eb;
-  --accent-cyan: #0891b2;
-  --accent-gold: #c98a12;
-  --accent-gold-bright: #eab308;
-  --shadow-card: 0 14px 36px -14px rgba(15, 23, 42, 0.14);
+  --bg: #e9edf6;
+  --accent: #d9a94a;
+  --text: #0b1226;
+  --muted: #8b95b0;
+  --c-bg-rgb: 233 237 246;
+  --c-accent-rgb: 217 169 74;
+  --c-text-rgb: 11 18 38;
+  --c-muted-rgb: 139 149 176;
+  --c-onaccent-rgb: 11 18 38;
+  --bg-page: #e9edf6;
+  --c-panel: rgba(11, 18, 38, 0.05);
+  --c-panel-strong: rgba(11, 18, 38, 0.09);
+  --border-subtle: rgba(139, 149, 176, 0.15);
+  --border-hover: rgba(217, 169, 74, 0.6);
+  --shadow-card: 0 14px 36px -14px rgba(0, 0, 0, 0.18);
+  --bg-code-bar: rgba(11, 18, 38, 0.06);
+  --on-accent: #0b1226;
 }
 
 .dark {
-  --bg-page: #030712;
-  --bg-surface: rgba(9, 19, 43, 0.68);
-  --bg-surface-strong: rgba(11, 23, 52, 0.92);
-  --bg-code-bar: rgba(6, 13, 31, 0.92);
-  --border-subtle: rgba(148, 163, 184, 0.14);
-  --border-accent: rgba(59, 130, 246, 0.35);
-  --text-primary: #f8fafc;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
-  --accent-blue: #3b82f6;
-  --accent-cyan: #22d3ee;
-  --accent-gold: #f5c451;
-  --accent-gold-bright: #fde68a;
+  --bg: #0b1226;
+  --accent: #d9a94a;
+  --text: #e9edf6;
+  --muted: #8b95b0;
+  --c-bg-rgb: 11 18 38;
+  --c-accent-rgb: 217 169 74;
+  --c-text-rgb: 233 237 246;
+  --c-muted-rgb: 139 149 176;
+  --c-onaccent-rgb: 11 18 38;
+  --bg-page: #0b1226;
+  --c-panel: rgba(233, 237, 246, 0.05);
+  --c-panel-strong: rgba(233, 237, 246, 0.09);
+  --border-subtle: rgba(139, 149, 176, 0.15);
+  --border-hover: rgba(217, 169, 74, 0.6);
   --shadow-card: 0 18px 46px -16px rgba(0, 0, 0, 0.65);
+  --bg-code-bar: rgba(0, 0, 0, 0.35);
+  --on-accent: #0b1226;
 }
 
 html {
@@ -43,7 +52,7 @@ html {
 
 body {
   background-color: var(--bg-page);
-  color: var(--text-primary);
+  color: var(--text);
   transition: background-color 0.3s ease, color 0.3s ease;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -72,23 +81,22 @@ html[lang="en"] .font-display {
   font-family: var(--font-space-grotesk), var(--font-poppins), sans-serif;
 }
 
-/* Subtle luxury ambient grid & lighting backdrop */
+/* Ambient lighting backdrop, navy/gold only */
 .bg-artboard-dark {
   background-image:
-    radial-gradient(circle at 12% 18%, rgba(59, 130, 246, 0.14), transparent 36%),
-    radial-gradient(circle at 86% 24%, rgba(245, 196, 81, 0.11), transparent 34%),
-    radial-gradient(circle at 50% 82%, rgba(34, 211, 238, 0.08), transparent 40%);
+    radial-gradient(circle at 12% 18%, rgba(217, 169, 74, 0.1), transparent 36%),
+    radial-gradient(circle at 86% 24%, rgba(217, 169, 74, 0.07), transparent 34%);
 }
 
 .bg-grid-pattern {
   background-size: 48px 48px;
   background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+    linear-gradient(to right, rgba(139, 149, 176, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(139, 149, 176, 0.08) 1px, transparent 1px);
 }
 
 .glass-panel {
-  background: var(--bg-surface);
+  background: var(--c-panel);
   border: 1px solid var(--border-subtle);
   box-shadow: var(--shadow-card);
   backdrop-filter: blur(12px);
@@ -96,7 +104,7 @@ html[lang="en"] .font-display {
 }
 
 .glass-panel-strong {
-  background: var(--bg-surface-strong);
+  background: var(--c-panel-strong);
   border: 1px solid var(--border-subtle);
   box-shadow: var(--shadow-card);
   backdrop-filter: blur(16px);
@@ -109,11 +117,7 @@ html[lang="en"] .font-display {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     box-shadow: 0 8px 20px -12px rgba(0, 0, 0, 0.35);
-    background: rgba(9, 19, 43, 0.88);
-  }
-  html:not(.dark) .glass-panel {
-    background: rgba(255, 255, 255, 0.94);
-    box-shadow: 0 8px 20px -12px rgba(15, 23, 42, 0.12);
+    background: var(--c-panel-strong);
   }
   .glass-panel-strong {
     backdrop-filter: blur(6px);
@@ -122,18 +126,13 @@ html[lang="en"] .font-display {
   }
 }
 
+/* Solid gold heading accent — no gradients */
 .text-gradient-gold {
-  background: linear-gradient(120deg, #fde68a 0%, #f5c451 45%, #3b82f6 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--accent);
 }
 
 html:not(.dark) .text-gradient-gold {
-  background: linear-gradient(120deg, #b45309 0%, #d97706 45%, #1d4ed8 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--accent);
 }
 
 /* Scroll reveal animation (GPU transform & opacity only; release layer after reveal) */
@@ -182,20 +181,20 @@ html:not(.dark) .text-gradient-gold {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(59, 130, 246, 0.35);
+  background: rgba(139, 149, 176, 0.35);
   border-radius: 999px;
   border: 2px solid transparent;
   background-clip: padding-box;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(245, 196, 81, 0.65);
+  background: rgba(217, 169, 74, 0.65);
   background-clip: padding-box;
 }
 
 /* Keyboard focus accessibility */
 :focus-visible {
-  outline: 2px solid var(--accent-gold);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
@@ -224,7 +223,7 @@ html:not(.dark) .text-gradient-gold {
   }
   body {
     background: #ffffff !important;
-    color: #0f172a !important;
+    color: #0b1226 !important;
   }
   body * {
     visibility: hidden !important;
@@ -239,7 +238,7 @@ html:not(.dark) .text-gradient-gold {
     width: 100% !important;
     height: auto !important;
     background: #ffffff !important;
-    color: #0f172a !important;
+    color: #0b1226 !important;
     padding: 0 !important;
     margin: 0 !important;
     box-shadow: none !important;

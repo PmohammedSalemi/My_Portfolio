@@ -29,29 +29,29 @@ export default function CvModal() {
 
   return (
     <div
-      className="fixed inset-0 z-[70] flex items-center justify-center bg-navy-950/80 p-3 backdrop-blur-md sm:p-6"
+      className="fixed inset-0 z-[70] flex items-center justify-center bg-page/80 p-3 backdrop-blur-md sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-label={t.cvModal.title}
       onClick={() => setCvModalOpen(false)}
     >
       <div
-        className="relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-gold/30 bg-white shadow-2xl animate-zoom-in dark:bg-navy-900"
+        className="relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-accent/30 bg-white shadow-2xl animate-zoom-in dark:bg-page"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Action bar (hidden when printing to PDF) */}
-        <div className="no-print flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-slate-50 px-5 py-4 dark:border-white/10 dark:bg-navy-950">
+        <div className="no-print flex flex-wrap items-center justify-between gap-3 border-b border-soft bg-soft px-5 py-4 dark:border-soft/10 dark:bg-page">
           <div>
-            <h3 className="font-display text-base font-bold text-slate-900 dark:text-white">
+            <h3 className="font-display text-base font-bold text-soft dark:text-ink">
               {t.cvModal.title}
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400">{t.cvModal.tip}</p>
+            <p className="text-xs text-soft dark:text-soft">{t.cvModal.tip}</p>
           </div>
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center gap-2 rounded-xl bg-electric px-4 py-2 text-xs font-bold text-white shadow-glow-blue transition hover:bg-electric-deep dark:bg-gold dark:text-navy-950 dark:shadow-glow-gold"
+              className="inline-flex items-center gap-2 rounded-xl bg-accent px-4 py-2 text-xs font-bold text-ink shadow-glow-accent transition hover:bg-accent dark:bg-accent dark:text-onaccent dark:shadow-glow-accent"
             >
               <Printer className="h-4 w-4" />
               <span>{t.cvModal.printButton}</span>
@@ -60,7 +60,7 @@ export default function CvModal() {
               type="button"
               onClick={() => setCvModalOpen(false)}
               aria-label={t.cvModal.closeButton}
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-300 text-slate-600 transition hover:bg-slate-200 dark:border-white/15 dark:text-slate-300 dark:hover:bg-white/10"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-soft text-soft transition hover:bg-soft dark:border-soft/15 dark:text-soft dark:hover:bg-white/10"
             >
               <X className="h-4 w-4" />
             </button>
@@ -71,43 +71,43 @@ export default function CvModal() {
         <div
           id="cv-printable-area"
           dir={isRtl ? "rtl" : "ltr"}
-          className="overflow-y-auto bg-white p-6 text-slate-900 sm:p-10"
+          className="overflow-y-auto bg-white p-6 text-soft sm:p-10"
         >
           {/* CV Header */}
-          <div className="flex flex-col items-start justify-between gap-5 border-b-2 border-navy-900 pb-6 sm:flex-row sm:items-center">
+          <div className="flex flex-col items-start justify-between gap-5 border-b-2 border-page pb-6 sm:flex-row sm:items-center">
             <div className="flex items-center gap-4">
               <img
                 src={siteConfig.profileImage}
                 alt={personalInfo.name[lang]}
-                className="h-20 w-20 rounded-2xl border-2 border-amber-500 object-cover"
+                className="h-20 w-20 rounded-2xl border-2 border-accent object-cover"
               />
               <div>
-                <h1 className="font-display text-2xl font-extrabold text-[#060D1F]">
+                <h1 className="font-display text-2xl font-extrabold text-[#0B1226]">
                   {personalInfo.name[lang]}
                 </h1>
-                <p className="mt-1 text-sm font-semibold text-[#1D4ED8]">
+                <p className="mt-1 text-sm font-semibold text-[#D9A94A]">
                   {personalInfo.jobTitle[lang]}
                 </p>
-                <p className="mt-1 text-xs text-slate-600">
+                <p className="mt-1 text-xs text-soft">
                   {t.cvModal.educationValue}
                 </p>
               </div>
             </div>
-            <div className="space-y-1.5 text-xs text-slate-700">
+            <div className="space-y-1.5 text-xs text-soft">
               <div className="flex items-center gap-2">
-                <MapPin className="h-3.5 w-3.5 text-[#1D4ED8]" />
+                <MapPin className="h-3.5 w-3.5 text-[#D9A94A]" />
                 <span>{personalInfo.location[lang]}</span>
               </div>
               <div className="flex items-center gap-2">
-                <Mail className="h-3.5 w-3.5 text-[#1D4ED8]" />
+                <Mail className="h-3.5 w-3.5 text-[#D9A94A]" />
                 <span dir="ltr">{personalInfo.email}</span>
               </div>
               <div className="flex items-center gap-2">
-                <Phone className="h-3.5 w-3.5 text-[#1D4ED8]" />
+                <Phone className="h-3.5 w-3.5 text-[#D9A94A]" />
                 <span dir="ltr">{personalInfo.whatsappDisplay}</span>
               </div>
               <div className="flex items-center gap-2">
-                <Globe className="h-3.5 w-3.5 text-[#1D4ED8]" />
+                <Globe className="h-3.5 w-3.5 text-[#D9A94A]" />
                 <span dir="ltr">{personalInfo.socials.instagram.handle}</span>
               </div>
             </div>
@@ -115,31 +115,31 @@ export default function CvModal() {
 
           {/* Summary */}
           <section className="mt-6">
-            <h2 className="mb-2 text-sm font-extrabold uppercase tracking-wide text-[#060D1F]">
+            <h2 className="mb-2 text-sm font-extrabold uppercase tracking-wide text-[#0B1226]">
               {t.cvModal.summaryTitle}
             </h2>
-            <p className="text-xs leading-relaxed text-slate-700">
+            <p className="text-xs leading-relaxed text-soft">
               {t.sections.about.paragraphs[0]} {t.sections.about.paragraphs[2]}
             </p>
           </section>
 
           {/* Skills */}
           <section className="mt-6">
-            <h2 className="mb-3 text-sm font-extrabold uppercase tracking-wide text-[#060D1F]">
+            <h2 className="mb-3 text-sm font-extrabold uppercase tracking-wide text-[#0B1226]">
               {t.cvModal.skillsTitle}
             </h2>
             <div className="grid gap-3 sm:grid-cols-2">
               {skillCategories.map((cat, idx) => (
                 <div
                   key={cat.id}
-                  className={`rounded-lg border border-slate-200 bg-slate-50 p-3 ${
+                  className={`rounded-lg border border-soft bg-soft p-3 ${
                     idx === skillCategories.length - 1 && skillCategories.length % 2 === 1
                       ? "sm:col-span-2"
                       : ""
                   }`}
                 >
-                  <p className="mb-1.5 text-xs font-bold text-[#1D4ED8]">{cat.title[lang]}</p>
-                  <div className="flex flex-wrap gap-x-2 gap-y-1 text-xs leading-relaxed text-slate-700">
+                  <p className="mb-1.5 text-xs font-bold text-[#D9A94A]">{cat.title[lang]}</p>
+                  <div className="flex flex-wrap gap-x-2 gap-y-1 text-xs leading-relaxed text-soft">
                     {cat.skills.map((s, sIdx) => {
                       const label = typeof s.name === "string" ? s.name : s.name[lang];
                       const isLatin = /^[\x00-\x7F\s&()+.,/-]+$/.test(label);
@@ -147,7 +147,7 @@ export default function CvModal() {
                         <span key={label} className="inline-flex items-center gap-2">
                           <bdi dir={isLatin ? "ltr" : "auto"}>{label}</bdi>
                           {sIdx < cat.skills.length - 1 ? (
-                            <span className="text-slate-300">•</span>
+                            <span className="text-soft">•</span>
                           ) : null}
                         </span>
                       );
@@ -160,20 +160,20 @@ export default function CvModal() {
 
           {/* Experience */}
           <section className="mt-6">
-            <h2 className="mb-3 text-sm font-extrabold uppercase tracking-wide text-[#060D1F]">
+            <h2 className="mb-3 text-sm font-extrabold uppercase tracking-wide text-[#0B1226]">
               {t.cvModal.experienceTitle}
             </h2>
             <div className="space-y-4">
               {experiences.map((exp) => (
-                <div key={exp.id} className="border-s-2 border-amber-500 ps-3">
+                <div key={exp.id} className="border-s-2 border-accent ps-3">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h3 className="text-xs font-bold text-slate-900">{exp.role[lang]}</h3>
-                    <span className="font-mono text-[11px] font-semibold text-[#1D4ED8]">
+                    <h3 className="text-xs font-bold text-soft">{exp.role[lang]}</h3>
+                    <span className="font-mono text-[11px] font-semibold text-[#D9A94A]">
                       {exp.date[lang]}
                     </span>
                   </div>
-                  <p className="text-[11px] font-medium text-slate-600">{exp.company[lang]}</p>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-700">
+                  <p className="text-[11px] font-medium text-soft">{exp.company[lang]}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-soft">
                     {exp.description[lang]}
                   </p>
                 </div>
@@ -184,14 +184,14 @@ export default function CvModal() {
           {/* Selected Projects + Certs */}
           <div className="mt-6 grid gap-5 sm:grid-cols-2">
             <section>
-              <h2 className="mb-2 text-sm font-extrabold uppercase tracking-wide text-[#060D1F]">
+              <h2 className="mb-2 text-sm font-extrabold uppercase tracking-wide text-[#0B1226]">
                 {t.cvModal.projectsTitle}
               </h2>
-              <ul className="space-y-2 text-xs text-slate-700">
+              <ul className="space-y-2 text-xs text-soft">
                 {projects.slice(0, 4).map((p) => (
                   <li key={p.id}>
-                    <span className="font-bold text-slate-900">{p.title[lang]}</span> —{" "}
-                    <span className="text-[11px] text-slate-500">
+                    <span className="font-bold text-soft">{p.title[lang]}</span> —{" "}
+                    <span className="text-[11px] text-soft">
                       {p.technologies.join(", ")}
                     </span>
                   </li>
@@ -199,13 +199,13 @@ export default function CvModal() {
               </ul>
             </section>
             <section>
-              <h2 className="mb-2 text-sm font-extrabold uppercase tracking-wide text-[#060D1F]">
+              <h2 className="mb-2 text-sm font-extrabold uppercase tracking-wide text-[#0B1226]">
                 {t.cvModal.certsTitle}
               </h2>
-              <ul className="space-y-2 text-xs text-slate-700">
+              <ul className="space-y-2 text-xs text-soft">
                 {certificates.map((c) => (
                   <li key={c.id}>
-                    <span className="font-bold text-slate-900">{c.title[lang]}</span> (
+                    <span className="font-bold text-soft">{c.title[lang]}</span> (
                     {c.date})
                   </li>
                 ))}

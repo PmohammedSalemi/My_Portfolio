@@ -4,8 +4,8 @@ import { useState } from "react";
 import { ArrowDown, ArrowUp, FolderPlus, Plus, Trash2 } from "lucide-react";
 
 const inputCls =
-  "w-full rounded-xl border border-slate-500/30 bg-navy-950/80 px-3.5 py-2 text-sm text-white placeholder:text-slate-500 transition focus:border-gold focus:outline-none";
-const labelCls = "mb-1 block text-[11px] font-semibold text-slate-300";
+  "w-full rounded-xl border border-soft/30 bg-page/80 px-3.5 py-2 text-sm text-ink placeholder:text-soft transition focus:border-accent focus:outline-none";
+const labelCls = "mb-1 block text-[11px] font-semibold text-soft";
 
 function moveItem(arr, index, delta) {
   const next = index + delta;
@@ -104,10 +104,10 @@ export default function SkillsTab({ draft, mutateDraft, lang, flash }) {
       {/* Header + Add Category Toggle */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="font-display text-xl font-bold text-white">
+          <h2 className="font-display text-xl font-bold text-ink">
             {isAr ? "إدارة فئات المهارات والمهارات" : "Manage Skill Categories & Skills"}
           </h2>
-          <p className="mt-1 text-xs text-slate-400">
+          <p className="mt-1 text-xs text-soft">
             {isAr
               ? "أضف عناوين رئيسية/فئات جديدة تحت «مهاراتي التقنية والتجارية»، عدّل أسماءها بالعربي والإنجليزي، أعد ترتيبها، وتحكم بكل مهارة داخلها."
               : "Add new headings/categories, edit bilingual names, reorder categories, and add/edit/delete every skill inside."}
@@ -116,7 +116,7 @@ export default function SkillsTab({ draft, mutateDraft, lang, flash }) {
         <button
           type="button"
           onClick={() => setShowNewCat((v) => !v)}
-          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-gold-rich to-gold px-4 py-2.5 text-xs font-bold text-navy-950 shadow-glow-gold"
+          className="inline-flex items-center gap-2 rounded-xl accent px-4 py-2.5 text-xs font-bold text-onaccent shadow-glow-accent"
         >
           <FolderPlus className="h-4 w-4" />
           <span>{isAr ? "إضافة فئة / عنوان رئيسي جديد" : "Add New Category"}</span>
@@ -127,9 +127,9 @@ export default function SkillsTab({ draft, mutateDraft, lang, flash }) {
       {showNewCat ? (
         <form
           onSubmit={handleAddCategory}
-          className="glass-panel-strong space-y-4 rounded-2xl border-gold/40 p-5"
+          className="glass-panel-strong space-y-4 rounded-2xl border-accent/40 p-5"
         >
-          <h3 className="text-sm font-bold text-gold">
+          <h3 className="text-sm font-bold text-accent">
             {isAr ? "فئة مهارات جديدة" : "New Skill Category"}
           </h3>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -180,14 +180,14 @@ export default function SkillsTab({ draft, mutateDraft, lang, flash }) {
           <div className="flex gap-2">
             <button
               type="submit"
-              className="rounded-xl bg-gold px-5 py-2 text-xs font-bold text-navy-950"
+              className="rounded-xl bg-accent px-5 py-2 text-xs font-bold text-onaccent"
             >
               {isAr ? "إضافة الفئة" : "Create Category"}
             </button>
             <button
               type="button"
               onClick={() => setShowNewCat(false)}
-              className="rounded-xl border border-slate-500/35 px-4 py-2 text-xs text-slate-300"
+              className="rounded-xl border border-soft/35 px-4 py-2 text-xs text-soft"
             >
               {isAr ? "إلغاء" : "Cancel"}
             </button>
@@ -199,9 +199,9 @@ export default function SkillsTab({ draft, mutateDraft, lang, flash }) {
       {categories.length > 0 ? (
         <form
           onSubmit={handleAddSkill}
-          className="glass-panel space-y-4 rounded-2xl border-gold/25 p-5"
+          className="glass-panel space-y-4 rounded-2xl border-accent/25 p-5"
         >
-          <h3 className="text-sm font-bold text-white">
+          <h3 className="text-sm font-bold text-ink">
             {isAr ? "إضافة مهارة جديدة داخل فئة" : "Add Skill to Category"}
           </h3>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -241,7 +241,7 @@ export default function SkillsTab({ draft, mutateDraft, lang, flash }) {
             <div>
               <label className={labelCls}>
                 {isAr ? "نسبة الإتقان" : "Proficiency"}:{" "}
-                <span className="font-mono text-gold">{newSkillLevel}%</span>
+                <span className="font-mono text-accent">{newSkillLevel}%</span>
               </label>
               <input
                 type="range"
@@ -249,13 +249,13 @@ export default function SkillsTab({ draft, mutateDraft, lang, flash }) {
                 max={100}
                 value={newSkillLevel}
                 onChange={(e) => setNewSkillLevel(Number(e.target.value))}
-                className="mt-2.5 w-full accent-gold"
+                className="mt-2.5 w-full accent"
               />
             </div>
           </div>
           <button
             type="submit"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-electric px-4 py-2 text-xs font-bold text-white hover:bg-electric-deep"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-accent px-4 py-2 text-xs font-bold text-ink hover:bg-accent"
           >
             <Plus className="h-4 w-4" />
             <span>{isAr ? "إضافة المهارة" : "Add Skill"}</span>
@@ -274,7 +274,7 @@ export default function SkillsTab({ draft, mutateDraft, lang, flash }) {
           return (
             <div key={cat.id} className="glass-panel rounded-2xl p-5">
               {/* Category Header Controls */}
-              <div className="flex flex-wrap items-end gap-3 border-b border-slate-500/20 pb-4">
+              <div className="flex flex-wrap items-end gap-3 border-b border-soft/20 pb-4">
                 <div className="min-w-[160px] flex-1">
                   <label className={labelCls}>{isAr ? "عنوان الفئة (عربي)" : "Category (AR)"}</label>
                   <input
@@ -337,7 +337,7 @@ export default function SkillsTab({ draft, mutateDraft, lang, flash }) {
                     disabled={cIdx === 0}
                     onClick={() => mutateDraft((d) => moveItem(d.skillCategories, cIdx, -1))}
                     title={isAr ? "تحريك للأعلى" : "Move up"}
-                    className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-500/30 bg-navy-900 text-slate-200 hover:border-gold hover:text-gold disabled:opacity-35"
+                    className="flex h-9 w-9 items-center justify-center rounded-lg border border-soft/30 bg-page text-soft hover:border-accent hover:text-accent disabled:opacity-35"
                   >
                     <ArrowUp className="h-4 w-4" />
                   </button>
@@ -346,7 +346,7 @@ export default function SkillsTab({ draft, mutateDraft, lang, flash }) {
                     disabled={cIdx === categories.length - 1}
                     onClick={() => mutateDraft((d) => moveItem(d.skillCategories, cIdx, 1))}
                     title={isAr ? "تحريك للأسفل" : "Move down"}
-                    className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-500/30 bg-navy-900 text-slate-200 hover:border-gold hover:text-gold disabled:opacity-35"
+                    className="flex h-9 w-9 items-center justify-center rounded-lg border border-soft/30 bg-page text-soft hover:border-accent hover:text-accent disabled:opacity-35"
                   >
                     <ArrowDown className="h-4 w-4" />
                   </button>
@@ -354,7 +354,7 @@ export default function SkillsTab({ draft, mutateDraft, lang, flash }) {
                     type="button"
                     onClick={() => handleDeleteCategory(cIdx, catTitle[lang] || catTitle.ar)}
                     title={isAr ? "حذف الفئة" : "Delete category"}
-                    className="flex h-9 w-9 items-center justify-center rounded-lg bg-red-500/15 text-red-400 hover:bg-red-500 hover:text-white"
+                    className="flex h-9 w-9 items-center justify-center rounded-lg bg-accent/15 text-accent hover:bg-accent hover:text-ink"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
@@ -371,7 +371,7 @@ export default function SkillsTab({ draft, mutateDraft, lang, flash }) {
                   return (
                     <div
                       key={`${cat.id}-sk-${sIdx}`}
-                      className="grid items-center gap-2 rounded-xl border border-slate-500/20 bg-navy-950/60 p-2.5 sm:grid-cols-12"
+                      className="grid items-center gap-2 rounded-xl border border-soft/20 bg-page/60 p-2.5 sm:grid-cols-12"
                     >
                       <input
                         className={`${inputCls} text-xs sm:col-span-4`}
@@ -416,9 +416,9 @@ export default function SkillsTab({ draft, mutateDraft, lang, flash }) {
                               );
                             })
                           }
-                          className="w-full rounded-lg border border-slate-500/30 bg-navy-900 px-2 py-2 text-center font-mono text-xs text-gold"
+                          className="w-full rounded-lg border border-soft/30 bg-page px-2 py-2 text-center font-mono text-xs text-accent"
                         />
-                        <span className="font-mono text-xs text-slate-400">%</span>
+                        <span className="font-mono text-xs text-soft">%</span>
                       </div>
                       <div className="flex items-center justify-end gap-1 sm:col-span-2">
                         <button
@@ -427,7 +427,7 @@ export default function SkillsTab({ draft, mutateDraft, lang, flash }) {
                           onClick={() =>
                             mutateDraft((d) => moveItem(d.skillCategories[cIdx].skills, sIdx, -1))
                           }
-                          className="rounded-lg p-1.5 text-slate-300 hover:bg-white/10 disabled:opacity-30"
+                          className="rounded-lg p-1.5 text-soft hover:bg-white/10 disabled:opacity-30"
                         >
                           <ArrowUp className="h-3.5 w-3.5" />
                         </button>
@@ -437,7 +437,7 @@ export default function SkillsTab({ draft, mutateDraft, lang, flash }) {
                           onClick={() =>
                             mutateDraft((d) => moveItem(d.skillCategories[cIdx].skills, sIdx, 1))
                           }
-                          className="rounded-lg p-1.5 text-slate-300 hover:bg-white/10 disabled:opacity-30"
+                          className="rounded-lg p-1.5 text-soft hover:bg-white/10 disabled:opacity-30"
                         >
                           <ArrowDown className="h-3.5 w-3.5" />
                         </button>
@@ -448,7 +448,7 @@ export default function SkillsTab({ draft, mutateDraft, lang, flash }) {
                               d.skillCategories[cIdx].skills.splice(sIdx, 1);
                             })
                           }
-                          className="rounded-lg p-1.5 text-red-400 hover:bg-red-500/20"
+                          className="rounded-lg p-1.5 text-accent hover:bg-accent/20"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </button>
@@ -457,7 +457,7 @@ export default function SkillsTab({ draft, mutateDraft, lang, flash }) {
                   );
                 })}
                 {(cat.skills || []).length === 0 ? (
-                  <p className="py-2 text-center text-xs text-slate-500">
+                  <p className="py-2 text-center text-xs text-soft">
                     {isAr ? "لا توجد مهارات في هذه الفئة بعد." : "No skills in this category yet."}
                   </p>
                 ) : null}

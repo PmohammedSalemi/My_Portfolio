@@ -204,8 +204,8 @@ export default function ExportDropdown({
 
   const buttonClasses =
     variant === "gold"
-      ? `inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-gold-rich via-gold to-gold-soft px-5 py-3 text-sm font-bold text-navy-950 shadow-glow-gold transition-all duration-300 hover:-translate-y-0.5 hover:brightness-105 ${fullWidthMobile ? "w-full sm:w-auto" : ""}`
-      : `inline-flex items-center justify-center gap-2 rounded-xl border border-gold/55 bg-navy-900/90 px-5 py-3 text-sm font-bold text-gold shadow-glow-blue transition-all duration-300 hover:-translate-y-0.5 hover:bg-navy-800 hover:border-gold dark:bg-navy-900/95 ${fullWidthMobile ? "w-full sm:w-auto" : ""}`;
+      ? `inline-flex items-center justify-center gap-2 rounded-xl accent px-5 py-3 text-sm font-bold text-onaccent shadow-glow-accent transition-all duration-300 hover:-translate-y-0.5 hover:brightness-105 ${fullWidthMobile ? "w-full sm:w-auto" : ""}`
+      : `inline-flex items-center justify-center gap-2 rounded-xl border border-accent/55 bg-page/90 px-5 py-3 text-sm font-bold text-accent shadow-glow-accent transition-all duration-300 hover:-translate-y-0.5 hover:bg-page hover:border-accent dark:bg-page/95 ${fullWidthMobile ? "w-full sm:w-auto" : ""}`;
 
   return (
     <div ref={rootRef} className={`relative ${fullWidthMobile ? "block w-full sm:inline-block sm:w-auto" : "inline-block"}`}>
@@ -231,21 +231,21 @@ export default function ExportDropdown({
         <div
           dir={isSiteAr ? "rtl" : "ltr"}
           role="menu"
-          className="glass-panel-strong absolute start-0 top-full z-50 mt-2.5 w-full max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-gold/40 bg-white/95 p-3 shadow-2xl animate-zoom-in dark:bg-navy-950/95 sm:w-72"
+          className="glass-panel-strong absolute start-0 top-full z-50 mt-2.5 w-full max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-accent/40 bg-white/95 p-3 shadow-2xl animate-zoom-in dark:bg-page/95 sm:w-72"
         >
           {/* Step 1: Choose Language */}
-          <p className="mb-2 text-[11px] font-bold text-slate-600 dark:text-slate-300">
+          <p className="mb-2 text-[11px] font-bold text-soft dark:text-soft">
             {isSiteAr ? "1. اختر اللغة:" : "1. Choose language:"}
           </p>
-          <div className="grid grid-cols-2 gap-1.5 rounded-xl border border-slate-400/20 bg-slate-100 p-1 dark:bg-navy-900">
+          <div className="grid grid-cols-2 gap-1.5 rounded-xl border border-soft/20 bg-soft p-1 dark:bg-page">
             <button
               type="button"
               disabled={Boolean(exportingFormat)}
               onClick={() => setSelectedLang("ar")}
               className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
                 selectedLang === "ar"
-                  ? "bg-gold text-navy-950 shadow-sm"
-                  : "text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
+                  ? "bg-accent text-onaccent shadow-sm"
+                  : "text-soft hover:text-soft dark:text-soft dark:hover:text-ink"
               }`}
             >
               عربي (RTL)
@@ -256,8 +256,8 @@ export default function ExportDropdown({
               onClick={() => setSelectedLang("en")}
               className={`rounded-lg px-3 py-1.5 font-mono text-xs font-bold transition ${
                 selectedLang === "en"
-                  ? "bg-gold text-navy-950 shadow-sm"
-                  : "text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
+                  ? "bg-accent text-onaccent shadow-sm"
+                  : "text-soft hover:text-soft dark:text-soft dark:hover:text-ink"
               }`}
             >
               English
@@ -265,7 +265,7 @@ export default function ExportDropdown({
           </div>
 
           {/* Step 2: Choose Format */}
-          <p className="mb-2 mt-3.5 text-[11px] font-bold text-slate-600 dark:text-slate-300">
+          <p className="mb-2 mt-3.5 text-[11px] font-bold text-soft dark:text-soft">
             {isSiteAr ? "2. اختر صيغة التحميل:" : "2. Choose format:"}
           </p>
           <div className="space-y-1.5">
@@ -280,25 +280,25 @@ export default function ExportDropdown({
                   onClick={() => handleSelectFormat(id)}
                   className={`flex w-full items-center gap-3 rounded-xl border px-3 py-2 text-start transition disabled:opacity-60 ${
                     isPngSelected
-                      ? "border-gold bg-gold/15 dark:border-gold dark:bg-gold/15"
-                      : "border-slate-400/15 bg-white/80 hover:border-gold/60 hover:bg-gold/10 dark:bg-navy-900/90 dark:hover:border-gold/60 dark:hover:bg-gold/10"
+                      ? "border-accent bg-accent/15 dark:border-accent dark:bg-accent/15"
+                      : "border-soft/15 bg-white/80 hover:border-accent/60 hover:bg-accent/10 dark:bg-page/90 dark:hover:border-accent/60 dark:hover:bg-accent/10"
                   }`}
                 >
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-electric/15 text-electric-deep dark:bg-gold/15 dark:text-gold">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent/15 text-accent dark:bg-accent/15 dark:text-accent">
                     {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Icon className="h-4 w-4" />}
                   </span>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
-                      <span dir="ltr" className="font-mono text-xs font-extrabold text-slate-900 dark:text-white">
+                      <span dir="ltr" className="font-mono text-xs font-extrabold text-soft dark:text-ink">
                         {label}
                       </span>
                       {busy ? (
-                        <span className="text-[10px] font-semibold text-amber-600 dark:text-gold">
+                        <span className="text-[10px] font-semibold text-accent dark:text-accent">
                           {isSiteAr ? "جاري التجهيز..." : "Generating..."}
                         </span>
                       ) : null}
                     </div>
-                    <span className="block text-[10px] text-slate-500 dark:text-slate-400">
+                    <span className="block text-[10px] text-soft dark:text-soft">
                       {isSiteAr ? descAr : descEn}
                     </span>
                   </div>
@@ -312,11 +312,11 @@ export default function ExportDropdown({
             <div
               role="note"
               data-png-notice="true"
-              className="mt-3 rounded-xl border border-amber-500/45 bg-amber-50/95 p-3 dark:border-gold/45 dark:bg-amber-950/35"
+              className="mt-3 rounded-xl border border-accent/45 bg-accent/95 p-3 dark:border-accent/45 dark:bg-accent/35"
             >
               <div className="flex items-start gap-2">
-                <Info className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-gold" />
-                <p className="text-[11px] font-semibold leading-relaxed text-amber-900 dark:text-amber-100">
+                <Info className="mt-0.5 h-4 w-4 shrink-0 text-accent dark:text-accent" />
+                <p className="text-[11px] font-semibold leading-relaxed text-accent dark:text-accent">
                   {isSiteAr ? PNG_NOTICE_AR : PNG_NOTICE_EN}
                 </p>
               </div>
@@ -325,7 +325,7 @@ export default function ExportDropdown({
                   type="button"
                   disabled={Boolean(exportingFormat)}
                   onClick={() => startExport("png")}
-                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-gradient-to-r from-gold-rich to-gold px-3 py-1.5 text-[11px] font-bold text-navy-950 transition hover:brightness-105 disabled:opacity-60"
+                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg accent px-3 py-1.5 text-[11px] font-bold text-onaccent transition hover:brightness-105 disabled:opacity-60"
                 >
                   {exportingFormat === "png" ? (
                     <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -346,7 +346,7 @@ export default function ExportDropdown({
                   type="button"
                   disabled={Boolean(exportingFormat)}
                   onClick={() => setPngConfirmOpen(false)}
-                  className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 transition hover:bg-slate-100 disabled:opacity-60 dark:border-white/15 dark:bg-navy-900 dark:text-slate-300 dark:hover:bg-white/10"
+                  className="rounded-lg border border-soft bg-white px-2.5 py-1.5 text-[11px] font-semibold text-soft transition hover:bg-soft disabled:opacity-60 dark:border-soft/15 dark:bg-page dark:text-soft dark:hover:bg-white/10"
                 >
                   {isSiteAr ? "إلغاء" : "Cancel"}
                 </button>

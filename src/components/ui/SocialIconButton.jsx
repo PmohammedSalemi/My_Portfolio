@@ -25,58 +25,58 @@ const PLATFORM_META = {
   github: {
     label: "GitHub",
     icon: Github,
-    hoverColor: "#e2e8f0",
-    glow: "0 0 24px rgba(15, 23, 42, 0.9), 0 0 14px rgba(226, 232, 240, 0.45)",
-    bgActive: "#0f172a",
+    hoverColor: "#8B95B0",
+    glow: "0 0 24px rgba(15, 23, 42, 0.9), 0 0 14px rgba(139, 149, 176, 0.45)",
+    bgActive: "#0B1226",
     rippleColor: "rgba(255,255,255,0.5)",
   },
   linkedin: {
     label: "LinkedIn",
     icon: Linkedin,
-    hoverColor: "#0A66C2",
-    glow: "0 0 24px rgba(10, 102, 194, 0.72)",
-    bgActive: "#0A66C2",
-    rippleColor: "rgba(96,165,250,0.65)",
+    hoverColor: "#D9A94A",
+    glow: "0 0 24px rgba(217, 169, 74, 0.72)",
+    bgActive: "#D9A94A",
+    rippleColor: "rgba(139,149,176,0.65)",
   },
   instagram: {
     label: "Instagram",
     icon: Instagram,
-    hoverColor: "#E1306C",
+    hoverColor: "#D9A94A",
     glow: "0 0 24px rgba(225, 48, 108, 0.65), 0 0 16px rgba(131, 58, 180, 0.55)",
-    bgActive: "linear-gradient(135deg,#833AB4,#E1306C,#F77737)",
-    rippleColor: "rgba(244,114,182,0.65)",
+    bgActive: "linear-gradient(135deg,#D9A94A,#D9A94A,#D9A94A)",
+    rippleColor: "rgba(217,169,74,0.65)",
   },
   x: {
     label: "X",
     icon: XIcon,
-    hoverColor: "#38bdf8",
-    glow: "0 0 22px rgba(148, 163, 184, 0.65)",
-    bgActive: "#111827",
-    rippleColor: "rgba(148,163,184,0.6)",
+    hoverColor: "#D9A94A",
+    glow: "0 0 22px rgba(139, 149, 176, 0.65)",
+    bgActive: "#0B1226",
+    rippleColor: "rgba(139,149,176,0.6)",
   },
   snapchat: {
     label: "Snapchat",
     icon: SnapchatIcon,
-    hoverColor: "#FFFC00",
-    glow: "0 0 22px rgba(255, 252, 0, 0.65)",
-    bgActive: "#d9b700",
-    rippleColor: "rgba(255,252,0,0.6)",
+    hoverColor: "#D9A94A",
+    glow: "0 0 22px rgba(217, 169, 74, 0.65)",
+    bgActive: "#D9A94A",
+    rippleColor: "rgba(217,169,74,0.6)",
   },
   whatsapp: {
     label: "WhatsApp",
     icon: MessageCircle,
-    hoverColor: "#25D366",
-    glow: "0 0 24px rgba(37, 211, 102, 0.7)",
-    bgActive: "#25D366",
-    rippleColor: "rgba(74,222,128,0.65)",
+    hoverColor: "#D9A94A",
+    glow: "0 0 24px rgba(217, 169, 74, 0.7)",
+    bgActive: "#D9A94A",
+    rippleColor: "rgba(217,169,74,0.65)",
   },
   email: {
     label: "Email",
     icon: Mail,
-    hoverColor: "#F5C451",
-    glow: "0 0 24px rgba(245, 196, 81, 0.68)",
-    bgActive: "#d99b1e",
-    rippleColor: "rgba(253,230,138,0.7)",
+    hoverColor: "#D9A94A",
+    glow: "0 0 24px rgba(217, 169, 74, 0.68)",
+    bgActive: "#D9A94A",
+    rippleColor: "rgba(217,169,74,0.7)",
   },
 };
 
@@ -166,8 +166,8 @@ export default function SocialIconButton({
     showLabel ? "px-4 py-2.5" : sizeClass
   } ${
     hovered
-      ? "-translate-y-1.5 scale-105 border-white/30 text-white"
-      : "border-slate-400/20 bg-white/80 text-slate-700 dark:bg-navy-800/75 dark:text-slate-200"
+      ? "-translate-y-1.5 scale-105 border-soft/30 text-ink"
+      : "border-soft/20 bg-white/80 text-soft dark:bg-page/75 dark:text-soft"
   }`;
 
   const commonStyle = {
@@ -205,7 +205,7 @@ export default function SocialIconButton({
       {tooltip ? (
         <div
           role="status"
-          className="pointer-events-none absolute bottom-[calc(100%+10px)] left-1/2 z-40 max-w-[calc(100vw-2rem)] -translate-x-1/2 truncate whitespace-nowrap rounded-lg border border-gold/40 bg-navy-900/95 px-3 py-1.5 text-xs font-medium text-white shadow-xl animate-zoom-in"
+          className="pointer-events-none absolute bottom-[calc(100%+10px)] left-1/2 z-40 max-w-[calc(100vw-2rem)] -translate-x-1/2 truncate whitespace-nowrap rounded-lg border border-accent/40 bg-page/95 px-3 py-1.5 text-xs font-medium text-ink shadow-xl animate-zoom-in"
         >
           {tooltip}
         </div>

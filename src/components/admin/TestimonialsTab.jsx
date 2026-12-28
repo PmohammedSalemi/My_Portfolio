@@ -4,8 +4,8 @@ import { useRef, useState } from "react";
 import { ArrowDown, ArrowUp, Edit3, MessageSquareQuote, Plus, Star, Trash2, Upload, X } from "lucide-react";
 
 const inputCls =
-  "w-full rounded-xl border border-slate-500/30 bg-navy-950/80 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 transition focus:border-gold focus:outline-none";
-const labelCls = "mb-1.5 block text-xs font-semibold text-slate-300";
+  "w-full rounded-xl border border-soft/30 bg-page/80 px-3.5 py-2.5 text-sm text-ink placeholder:text-soft transition focus:border-accent focus:outline-none";
+const labelCls = "mb-1.5 block text-xs font-semibold text-soft";
 
 const EMPTY_TESTIMONIAL = {
   id: "",
@@ -109,11 +109,11 @@ export default function TestimonialsTab({ draft, mutateDraft, lang, flash }) {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="flex items-center gap-2 font-display text-xl font-bold text-white">
-            <MessageSquareQuote className="h-5 w-5 text-gold" />
+          <h2 className="flex items-center gap-2 font-display text-xl font-bold text-ink">
+            <MessageSquareQuote className="h-5 w-5 text-accent" />
             <span>{isAr ? "إدارة آراء العملاء والشركاء" : "Manage Client Testimonials"}</span>
           </h2>
-          <p className="mt-1 text-xs text-slate-400">
+          <p className="mt-1 text-xs text-soft">
             {isAr
               ? "أضف أو عدّل أو احذف أو أعد ترتيب الآراء، مع التقييم بالنجوم وصورة اختيارية وحقول كاملة بالعربي والإنجليزي."
               : "Add, edit, delete, and reorder testimonials with star ratings, optional photo upload, and full Arabic/English text."}
@@ -122,7 +122,7 @@ export default function TestimonialsTab({ draft, mutateDraft, lang, flash }) {
         <button
           type="button"
           onClick={openNew}
-          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-gold-rich to-gold px-4 py-2.5 text-xs font-bold text-navy-950 shadow-glow-gold"
+          className="inline-flex items-center gap-2 rounded-xl accent px-4 py-2.5 text-xs font-bold text-onaccent shadow-glow-accent"
         >
           <Plus className="h-4 w-4" />
           <span>{isAr ? "إضافة رأي جديد" : "Add Testimonial"}</span>
@@ -133,9 +133,9 @@ export default function TestimonialsTab({ draft, mutateDraft, lang, flash }) {
       {editing ? (
         <form
           onSubmit={applyEdit}
-          className="glass-panel-strong space-y-4 rounded-2xl border-gold/40 p-6"
+          className="glass-panel-strong space-y-4 rounded-2xl border-accent/40 p-6"
         >
-          <h3 className="font-display text-lg font-bold text-gold">
+          <h3 className="font-display text-lg font-bold text-accent">
             {testimonials.some((x) => x.id === editing.id)
               ? isAr ? "تعديل رأي العميل" : "Edit Testimonial"
               : isAr ? "رأي عميل جديد" : "New Testimonial"}
@@ -205,7 +205,7 @@ export default function TestimonialsTab({ draft, mutateDraft, lang, flash }) {
             {/* Star Rating Picker */}
             <div>
               <label className={labelCls}>{isAr ? "التقييم بالنجوم" : "Star Rating"}</label>
-              <div className="flex items-center gap-1.5 rounded-xl border border-slate-500/30 bg-navy-950/75 px-3 py-2">
+              <div className="flex items-center gap-1.5 rounded-xl border border-soft/30 bg-page/75 px-3 py-2">
                 {[1, 2, 3, 4, 5].map((n) => (
                   <button
                     key={n}
@@ -216,12 +216,12 @@ export default function TestimonialsTab({ draft, mutateDraft, lang, flash }) {
                   >
                     <Star
                       className={`h-5 w-5 ${
-                        n <= editing.rating ? "fill-gold text-gold" : "text-slate-600"
+                        n <= editing.rating ? "fill-accent text-accent" : "text-soft"
                       }`}
                     />
                   </button>
                 ))}
-                <span className="ms-2 font-mono text-xs font-bold text-gold">{editing.rating}/5</span>
+                <span className="ms-2 font-mono text-xs font-bold text-accent">{editing.rating}/5</span>
               </div>
             </div>
 
@@ -236,12 +236,12 @@ export default function TestimonialsTab({ draft, mutateDraft, lang, flash }) {
                     <img
                       src={editing.photo}
                       alt=""
-                      className="h-10 w-10 rounded-full border border-gold object-cover"
+                      className="h-10 w-10 rounded-full border border-accent object-cover"
                     />
                     <button
                       type="button"
                       onClick={() => setEditing((p) => ({ ...p, photo: "" }))}
-                      className="absolute -end-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-white"
+                      className="absolute -end-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-accent text-ink"
                       title={isAr ? "إزالة الصورة" : "Remove photo"}
                     >
                       <X className="h-3 w-3" />
@@ -266,7 +266,7 @@ export default function TestimonialsTab({ draft, mutateDraft, lang, flash }) {
                   type="button"
                   disabled={uploading}
                   onClick={() => fileRef.current?.click()}
-                  className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-gold/45 bg-gold/15 px-3 py-2.5 text-xs font-bold text-gold hover:bg-gold hover:text-navy-950"
+                  className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-accent/45 bg-accent/15 px-3 py-2.5 text-xs font-bold text-accent hover:bg-accent hover:text-onaccent"
                 >
                   <Upload className="h-3.5 w-3.5" />
                   <span>{uploading ? "..." : isAr ? "رفع" : "Upload"}</span>
@@ -276,13 +276,13 @@ export default function TestimonialsTab({ draft, mutateDraft, lang, flash }) {
           </div>
 
           <div className="flex gap-2.5 pt-2">
-            <button type="submit" className="rounded-xl bg-gold px-5 py-2.5 text-xs font-bold text-navy-950">
+            <button type="submit" className="rounded-xl bg-accent px-5 py-2.5 text-xs font-bold text-onaccent">
               {isAr ? "اعتماد الرأي" : "Apply Testimonial"}
             </button>
             <button
               type="button"
               onClick={() => setEditing(null)}
-              className="rounded-xl border border-slate-500/35 px-5 py-2.5 text-xs text-slate-300"
+              className="rounded-xl border border-soft/35 px-5 py-2.5 text-xs text-soft"
             >
               {isAr ? "إلغاء" : "Cancel"}
             </button>
@@ -304,31 +304,31 @@ export default function TestimonialsTab({ draft, mutateDraft, lang, flash }) {
                   <img
                     src={item.photo}
                     alt={item.name?.[lang] || ""}
-                    className="h-12 w-12 shrink-0 rounded-full border-2 border-gold/60 object-cover"
+                    className="h-12 w-12 shrink-0 rounded-full border-2 border-accent/60 object-cover"
                   />
                 ) : (
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-gold/60 bg-navy-900 font-display text-base font-extrabold text-gold">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-accent/60 bg-page font-display text-base font-extrabold text-accent">
                     {(item.name?.[lang] || "★").slice(0, 1)}
                   </span>
                 )}
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="font-display text-sm font-bold text-white">
+                    <h3 className="font-display text-sm font-bold text-ink">
                       {item.name?.[lang] || item.name?.ar || item.name?.en}
                     </h3>
-                    <span className="flex items-center gap-0.5 text-gold">
+                    <span className="flex items-center gap-0.5 text-accent">
                       {[1, 2, 3, 4, 5].map((n) => (
                         <Star
                           key={n}
-                          className={`h-3.5 w-3.5 ${n <= rating ? "fill-gold" : "text-slate-600"}`}
+                          className={`h-3.5 w-3.5 ${n <= rating ? "fill-accent" : "text-soft"}`}
                         />
                       ))}
                     </span>
                   </div>
-                  <p className="text-xs text-electric-bright">
+                  <p className="text-xs text-accent">
                     {item.role?.[lang] || item.role?.ar || item.role?.en}
                   </p>
-                  <p className="mt-2 text-xs leading-relaxed text-slate-300">
+                  <p className="mt-2 text-xs leading-relaxed text-soft">
                     “{item.quote?.[lang] || item.quote?.ar || item.quote?.en}”
                   </p>
                 </div>
@@ -339,7 +339,7 @@ export default function TestimonialsTab({ draft, mutateDraft, lang, flash }) {
                   type="button"
                   disabled={idx === 0}
                   onClick={() => mutateDraft((d) => moveItem(d.testimonials, idx, -1))}
-                  className="rounded-lg border border-slate-500/25 p-2 text-slate-300 hover:border-gold hover:text-gold disabled:opacity-30"
+                  className="rounded-lg border border-soft/25 p-2 text-soft hover:border-accent hover:text-accent disabled:opacity-30"
                 >
                   <ArrowUp className="h-3.5 w-3.5" />
                 </button>
@@ -347,21 +347,21 @@ export default function TestimonialsTab({ draft, mutateDraft, lang, flash }) {
                   type="button"
                   disabled={idx === testimonials.length - 1}
                   onClick={() => mutateDraft((d) => moveItem(d.testimonials, idx, 1))}
-                  className="rounded-lg border border-slate-500/25 p-2 text-slate-300 hover:border-gold hover:text-gold disabled:opacity-30"
+                  className="rounded-lg border border-soft/25 p-2 text-soft hover:border-accent hover:text-accent disabled:opacity-30"
                 >
                   <ArrowDown className="h-3.5 w-3.5" />
                 </button>
                 <button
                   type="button"
                   onClick={() => openEdit(item)}
-                  className="rounded-lg bg-electric/20 p-2 text-electric-bright hover:bg-electric hover:text-white"
+                  className="rounded-lg bg-accent/20 p-2 text-accent hover:bg-accent hover:text-ink"
                 >
                   <Edit3 className="h-3.5 w-3.5" />
                 </button>
                 <button
                   type="button"
                   onClick={() => handleDelete(idx)}
-                  className="rounded-lg bg-red-500/15 p-2 text-red-400 hover:bg-red-500 hover:text-white"
+                  className="rounded-lg bg-accent/15 p-2 text-accent hover:bg-accent hover:text-ink"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                 </button>

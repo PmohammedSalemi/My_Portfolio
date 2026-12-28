@@ -50,10 +50,10 @@ export default function CertificatesSection() {
         {certificates.length === 0 ? (
           <Reveal>
             <div className="glass-panel mx-auto flex max-w-xl flex-col items-center justify-center gap-3 rounded-3xl px-6 py-12 text-center">
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gold/15 text-gold">
+              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-accent/15 text-accent">
                 <Award className="h-6 w-6" />
               </span>
-              <p className="break-words text-sm font-medium text-slate-600 dark:text-slate-300">
+              <p className="break-words text-sm font-medium text-soft dark:text-soft">
                 {s.emptyState}
               </p>
             </div>
@@ -76,17 +76,17 @@ export default function CertificatesSection() {
                     title={`cert_${cert.date || idx + 1}.pdf`}
                     accent={accent}
                     enableTilt
-                    className={`flex h-full flex-col ${cert.featured ? "border-gold/45" : ""}`}
+                    className={`flex h-full flex-col ${cert.featured ? "border-accent/45" : ""}`}
                     bodyClassName="flex flex-1 flex-col p-0"
                     rightBadge={
                       <div className="flex items-center gap-1">
                         {cert.featured ? (
-                          <span className="inline-flex items-center gap-0.5 rounded-md bg-gold/20 px-1.5 py-0.5 text-[10px] font-bold text-amber-700 dark:text-gold">
+                          <span className="inline-flex items-center gap-0.5 rounded-md bg-accent/20 px-1.5 py-0.5 text-[10px] font-bold text-accent dark:text-accent">
                             <Star className="h-2.5 w-2.5 fill-current" />
                             <span>{s.featuredBadge}</span>
                           </span>
                         ) : null}
-                        <span className="rounded-md bg-electric/15 px-2 py-0.5 font-mono text-[10px] font-bold text-electric-deep dark:bg-gold/15 dark:text-gold">
+                        <span className="rounded-md bg-accent/15 px-2 py-0.5 font-mono text-[10px] font-bold text-accent dark:bg-accent/15 dark:text-accent">
                           {typeLabel}
                         </span>
                       </div>
@@ -94,7 +94,7 @@ export default function CertificatesSection() {
                   >
                     {/* Image */}
                     <div
-                      className="group/cert relative h-44 w-full overflow-hidden bg-slate-200 dark:bg-navy-900"
+                      className="group/cert relative h-44 w-full overflow-hidden bg-soft dark:bg-page"
                       onMouseEnter={() => cert.image && prefetchImageUrl(cert.image, 1200)}
                       onTouchStart={() => cert.image && prefetchImageUrl(cert.image, 1200)}
                     >
@@ -112,11 +112,11 @@ export default function CertificatesSection() {
                             onClick={() => setPreviewImg(cert)}
                             className="cursor-pointer object-cover transition duration-500 group-hover/cert:scale-105"
                           />
-                          <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-navy-950/45 opacity-0 transition group-hover/cert:opacity-100">
+                          <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-page/45 opacity-0 transition group-hover/cert:opacity-100">
                             <button
                               type="button"
                               onClick={() => setPreviewImg(cert)}
-                              className="pointer-events-auto inline-flex items-center gap-1.5 rounded-xl bg-white/95 px-3.5 py-2 text-xs font-bold text-navy-950 shadow-lg"
+                              className="pointer-events-auto inline-flex items-center gap-1.5 rounded-xl bg-white/95 px-3.5 py-2 text-xs font-bold text-onaccent shadow-lg"
                             >
                               <ZoomIn className="h-4 w-4" />
                               <span>{s.viewImage}</span>
@@ -124,7 +124,7 @@ export default function CertificatesSection() {
                           </div>
                         </>
                       ) : (
-                        <div className="flex h-full w-full items-center justify-center text-slate-400 dark:text-slate-600">
+                        <div className="flex h-full w-full items-center justify-center text-soft dark:text-soft">
                           <Award className="h-10 w-10" />
                         </div>
                       )}
@@ -133,26 +133,26 @@ export default function CertificatesSection() {
                     {/* Content */}
                     <div className="flex min-w-0 flex-1 flex-col p-4 sm:p-5">
                       <div className="flex items-start justify-between gap-2">
-                        <Award className="mt-0.5 h-5 w-5 shrink-0 text-gold" />
+                        <Award className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
                         {displayDate ? (
-                          <span className="shrink-0 whitespace-nowrap font-mono text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                          <span className="shrink-0 whitespace-nowrap font-mono text-[11px] font-medium text-soft dark:text-soft">
                             {displayDate}
                           </span>
                         ) : null}
                       </div>
 
-                      <h3 className="mt-2 break-words font-display text-base font-bold text-slate-900 dark:text-white">
+                      <h3 className="mt-2 break-words font-display text-base font-bold text-soft dark:text-ink">
                         {title}
                       </h3>
 
                       {issuer ? (
-                        <p className="mt-1 break-words text-xs font-semibold text-electric-deep dark:text-electric-bright">
+                        <p className="mt-1 break-words text-xs font-semibold text-accent dark:text-accent">
                           {issuer}
                         </p>
                       ) : null}
 
                       {description ? (
-                        <p className="mt-2.5 break-words text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                        <p className="mt-2.5 break-words text-xs leading-relaxed text-soft dark:text-soft">
                           {description}
                         </p>
                       ) : null}
@@ -160,7 +160,7 @@ export default function CertificatesSection() {
                       {cert.credentialId ? (
                         <p
                           dir="ltr"
-                          className="mt-2.5 break-all font-mono text-[11px] text-slate-500 dark:text-slate-400"
+                          className="mt-2.5 break-all font-mono text-[11px] text-soft dark:text-soft"
                         >
                           ID: {cert.credentialId}
                         </p>
@@ -173,7 +173,7 @@ export default function CertificatesSection() {
                             <span
                               key={`${cert.id}-tag-${i}`}
                               dir="auto"
-                              className="max-w-full break-words rounded-md border border-slate-400/20 bg-slate-100 px-2 py-0.5 font-mono text-[10px] font-medium text-slate-700 dark:bg-navy-950/70 dark:text-electric-cyan"
+                              className="max-w-full break-words rounded-md border border-soft/20 bg-soft px-2 py-0.5 font-mono text-[10px] font-medium text-soft dark:bg-page/70 dark:text-accent"
                             >
                               {tag}
                             </span>
@@ -188,7 +188,7 @@ export default function CertificatesSection() {
                             href={cert.verificationUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-gold/45 bg-gold/10 px-3.5 py-2 text-xs font-bold text-amber-800 transition hover:bg-gold hover:text-navy-950 dark:text-gold sm:w-auto"
+                            className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-accent/45 bg-accent/10 px-3.5 py-2 text-xs font-bold text-accent transition hover:bg-accent hover:text-onaccent dark:text-accent sm:w-auto"
                           >
                             <ExternalLink className="h-3.5 w-3.5 shrink-0" />
                             <span>{s.verifyBtn}</span>
@@ -207,20 +207,20 @@ export default function CertificatesSection() {
       {/* Lightbox Modal */}
       {previewImg ? (
         <div
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-navy-950/85 p-4 backdrop-blur-md"
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-page/85 p-4 backdrop-blur-md"
           role="dialog"
           aria-modal="true"
           onClick={() => setPreviewImg(null)}
         >
           <div
-            className="relative max-h-[90vh] w-full max-w-3xl overflow-hidden rounded-2xl border border-gold/40 bg-navy-900 p-2 shadow-2xl animate-zoom-in"
+            className="relative max-h-[90vh] w-full max-w-3xl overflow-hidden rounded-2xl border border-accent/40 bg-page p-2 shadow-2xl animate-zoom-in"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={() => setPreviewImg(null)}
               aria-label="Close"
-              className="absolute end-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-navy-950/80 text-white hover:text-gold"
+              className="absolute end-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-page/80 text-ink hover:text-accent"
             >
               <X className="h-4 w-4" />
             </button>
@@ -235,7 +235,7 @@ export default function CertificatesSection() {
                 className="rounded-xl object-contain"
               />
             </div>
-            <p className="break-words p-3 text-center text-sm font-bold text-white">
+            <p className="break-words p-3 text-center text-sm font-bold text-ink">
               {getCertificateTitle(previewImg, lang)}
             </p>
           </div>

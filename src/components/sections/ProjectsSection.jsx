@@ -16,15 +16,15 @@ const ProjectModal = dynamic(loadProjectModal, {
   ssr: false,
   loading: () => (
     <div
-      className="fixed inset-0 z-[70] flex items-center justify-center bg-navy-950/85 p-4"
+      className="fixed inset-0 z-[70] flex items-center justify-center bg-page/85 p-4"
       role="dialog"
       aria-modal="true"
     >
-      <div className="glass-panel-strong h-[65vh] w-full max-w-2xl animate-pulse rounded-3xl border border-gold/25 p-4">
-        <div className="h-60 w-full rounded-2xl bg-slate-800/60 sm:h-72" />
-        <div className="mt-5 h-6 w-2/3 rounded-lg bg-slate-800/60" />
-        <div className="mt-3 h-4 w-full rounded bg-slate-800/50" />
-        <div className="mt-2 h-4 w-5/6 rounded bg-slate-800/50" />
+      <div className="glass-panel-strong h-[65vh] w-full max-w-2xl animate-pulse rounded-3xl border border-accent/25 p-4">
+        <div className="h-60 w-full rounded-2xl bg-soft/60 sm:h-72" />
+        <div className="mt-5 h-6 w-2/3 rounded-lg bg-soft/60" />
+        <div className="mt-3 h-4 w-full rounded bg-soft/50" />
+        <div className="mt-2 h-4 w-5/6 rounded bg-soft/50" />
       </div>
     </div>
   ),
@@ -71,7 +71,7 @@ export default function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="relative w-full border-y border-slate-400/10 bg-slate-100/50 py-16 dark:bg-navy-900/40 sm:py-20 md:py-28"
+      className="relative w-full border-y border-soft/10 bg-soft/50 py-16 dark:bg-page/40 sm:py-20 md:py-28"
     >
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader tag={s.tag} title={s.title} subtitle={s.subtitle} />
@@ -87,8 +87,8 @@ export default function ProjectsSection() {
                 onClick={() => setFilter(f.id)}
                 className={`rounded-xl border px-4 py-2 text-xs font-bold transition-all duration-300 sm:text-sm ${
                   active
-                    ? "border-gold bg-gradient-to-r from-electric to-electric-deep text-white shadow-glow-blue dark:from-gold-rich dark:to-gold dark:text-navy-950 dark:shadow-glow-gold"
-                    : "border-slate-400/20 bg-white/75 text-slate-700 hover:border-electric/50 hover:text-electric-deep dark:bg-navy-850/75 dark:text-slate-300 dark:hover:border-gold/50 dark:hover:text-gold"
+                    ? "border-accent accent text-ink shadow-glow-accent dark:from-accent dark:to-accent dark:text-onaccent dark:shadow-glow-accent"
+                    : "border-soft/20 bg-white/75 text-soft hover:border-accent/50 hover:text-accent dark:bg-page/75 dark:text-soft dark:hover:border-accent/50 dark:hover:text-accent"
                 }`}
               >
                 {f.label}
@@ -99,7 +99,7 @@ export default function ProjectsSection() {
 
         {/* Project Grid */}
         {filtered.length === 0 ? (
-          <p className="py-12 text-center text-slate-500">{s.noProjects}</p>
+          <p className="py-12 text-center text-soft">{s.noProjects}</p>
         ) : (
           <div className="grid grid-cols-1 gap-6 sm:gap-7 md:grid-cols-2 lg:grid-cols-3">
             {filtered.map((project, idx) => (
@@ -117,7 +117,7 @@ export default function ProjectsSection() {
                   className="flex h-full flex-col"
                   bodyClassName="flex flex-1 flex-col p-0"
                   rightBadge={
-                    <span className="rounded-md bg-electric/15 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase text-electric-deep dark:bg-gold/15 dark:text-gold">
+                    <span className="rounded-md bg-accent/15 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase text-accent dark:bg-accent/15 dark:text-accent">
                       {project.category}
                     </span>
                   }
@@ -128,7 +128,7 @@ export default function ProjectsSection() {
                     onClick={() => openProject(project)}
                     onMouseEnter={() => prefetchProject(project)}
                     onTouchStart={() => prefetchProject(project)}
-                    className="group/img relative block h-48 w-full cursor-pointer overflow-hidden bg-slate-200 text-start dark:bg-navy-900"
+                    className="group/img relative block h-48 w-full cursor-pointer overflow-hidden bg-soft text-start dark:bg-page"
                     aria-label={project.title[lang]}
                   >
                     <Image
@@ -142,15 +142,15 @@ export default function ProjectsSection() {
                       sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       className="object-cover transition-transform duration-500 group-hover/img:scale-105"
                     />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/70 via-navy-950/10 to-transparent opacity-80 transition group-hover/img:opacity-60" />
+                    <div className="pointer-events-none absolute inset-0 transparent opacity-80 transition group-hover/img:opacity-60" />
                   </button>
 
                   {/* Body */}
                   <div className="flex min-w-0 flex-1 flex-col p-4 sm:p-5">
-                    <h3 className="break-words font-display text-base font-bold text-slate-900 dark:text-white sm:text-lg">
+                    <h3 className="break-words font-display text-base font-bold text-soft dark:text-ink sm:text-lg">
                       {project.title[lang]}
                     </h3>
-                    <p className="mt-2 line-clamp-3 flex-1 break-words text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                    <p className="mt-2 line-clamp-3 flex-1 break-words text-sm leading-relaxed text-soft dark:text-soft">
                       {project.shortDesc[lang]}
                     </p>
 
@@ -160,7 +160,7 @@ export default function ProjectsSection() {
                         <span
                           key={tech}
                           dir="ltr"
-                          className="max-w-full break-words rounded-md border border-slate-400/20 bg-slate-100 px-2 py-0.5 font-mono text-[11px] font-medium text-slate-700 dark:bg-navy-950/70 dark:text-electric-cyan"
+                          className="max-w-full break-words rounded-md border border-soft/20 bg-soft px-2 py-0.5 font-mono text-[11px] font-medium text-soft dark:bg-page/70 dark:text-accent"
                         >
                           {tech}
                         </span>
@@ -168,13 +168,13 @@ export default function ProjectsSection() {
                     </div>
 
                     {/* Buttons */}
-                    <div className="mt-5 flex flex-col items-stretch gap-2.5 border-t border-slate-400/15 pt-4 sm:flex-row sm:items-center">
+                    <div className="mt-5 flex flex-col items-stretch gap-2.5 border-t border-soft/15 pt-4 sm:flex-row sm:items-center">
                       <button
                         type="button"
                         onClick={() => openProject(project)}
                         onMouseEnter={() => prefetchProject(project)}
                         onTouchStart={() => prefetchProject(project)}
-                        className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-electric px-3 py-2.5 text-xs font-bold text-white transition hover:bg-electric-deep dark:bg-gold dark:text-navy-950 dark:hover:bg-gold-soft sm:flex-1 sm:py-2"
+                        className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-accent px-3 py-2.5 text-xs font-bold text-ink transition hover:bg-accent dark:bg-accent dark:text-onaccent dark:hover:bg-accent sm:flex-1 sm:py-2"
                       >
                         <ExternalLink className="h-3.5 w-3.5 shrink-0" />
                         <span>{s.viewProject}</span>
@@ -182,7 +182,7 @@ export default function ProjectsSection() {
                       <button
                         type="button"
                         onClick={() => handleLink(project.githubUrl, s.viewCode)}
-                        className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-slate-400/25 bg-white/75 px-3 py-2.5 text-xs font-semibold text-slate-800 transition hover:border-gold hover:text-electric-deep dark:bg-navy-950/70 dark:text-slate-200 dark:hover:text-gold sm:flex-1 sm:py-2"
+                        className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-soft/25 bg-white/75 px-3 py-2.5 text-xs font-semibold text-soft transition hover:border-accent hover:text-accent dark:bg-page/70 dark:text-soft dark:hover:text-accent sm:flex-1 sm:py-2"
                       >
                         <Github className="h-3.5 w-3.5 shrink-0" />
                         <span>{s.viewCode}</span>

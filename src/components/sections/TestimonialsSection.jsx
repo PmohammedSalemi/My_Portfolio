@@ -16,7 +16,7 @@ export default function TestimonialsSection() {
   return (
     <section
       id="testimonials"
-      className="relative w-full border-y border-slate-400/10 bg-slate-100/50 py-16 dark:bg-navy-900/40 sm:py-20 md:py-28"
+      className="relative w-full border-y border-soft/10 bg-soft/50 py-16 dark:bg-page/40 sm:py-20 md:py-28"
     >
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader tag={s.tag} title={s.title} subtitle={s.subtitle} />
@@ -42,10 +42,10 @@ export default function TestimonialsSection() {
 
             return (
               <Reveal key={item.id || idx} delay={idx * 80} className="min-w-0">
-                <div className="glass-panel flex h-full min-w-0 flex-col rounded-3xl p-5 transition-all duration-300 hover:-translate-y-1 hover:border-gold/45 sm:p-7">
+                <div className="glass-panel flex h-full min-w-0 flex-col rounded-3xl p-5 transition-all duration-300 hover:-translate-y-1 hover:border-accent/45 sm:p-7">
                   <div className="flex items-center justify-between">
                     <div
-                      className="flex items-center gap-0.5 text-gold"
+                      className="flex items-center gap-0.5 text-accent"
                       aria-label={`${rating} out of 5 stars`}
                     >
                       {[1, 2, 3, 4, 5].map((n) => (
@@ -53,20 +53,20 @@ export default function TestimonialsSection() {
                           key={n}
                           className={`h-4 w-4 ${
                             n <= rating
-                              ? "fill-gold text-gold"
-                              : "text-slate-400/40 dark:text-slate-600"
+                              ? "fill-accent text-accent"
+                              : "text-soft/40 dark:text-soft"
                           }`}
                         />
                       ))}
                     </div>
-                    <Quote className="h-7 w-7 shrink-0 text-electric/25 dark:text-gold/25" />
+                    <Quote className="h-7 w-7 shrink-0 text-accent/25 dark:text-accent/25" />
                   </div>
 
-                  <p className="mt-5 flex-1 break-words text-sm leading-[1.85] text-slate-700 dark:text-slate-200">
+                  <p className="mt-5 flex-1 break-words text-sm leading-[1.85] text-soft dark:text-soft">
                     “{displayQuote}”
                   </p>
 
-                  <div className="mt-6 flex min-w-0 items-center gap-3.5 border-t border-slate-400/15 pt-5">
+                  <div className="mt-6 flex min-w-0 items-center gap-3.5 border-t border-soft/15 pt-5">
                     {item.photo ? (
                       <Image
                         src={item.photo}
@@ -76,18 +76,18 @@ export default function TestimonialsSection() {
                         quality={75}
                         sizes="48px"
                         loading="lazy"
-                        className="h-12 w-12 shrink-0 rounded-full border-2 border-gold/60 object-cover"
+                        className="h-12 w-12 shrink-0 rounded-full border-2 border-accent/60 object-cover"
                       />
                     ) : (
-                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-gold/60 bg-navy-900 font-display text-base font-extrabold text-gold">
+                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-accent/60 bg-page font-display text-base font-extrabold text-accent">
                         {displayName.trim().slice(0, 1) || "★"}
                       </span>
                     )}
                     <div className="min-w-0 flex-1">
-                      <p className="break-words font-display text-sm font-bold text-slate-900 dark:text-white">
+                      <p className="break-words font-display text-sm font-bold text-soft dark:text-ink">
                         {displayName}
                       </p>
-                      <p className="break-words text-xs text-slate-500 dark:text-slate-400">
+                      <p className="break-words text-xs text-soft dark:text-soft">
                         {displayRole}
                       </p>
                     </div>

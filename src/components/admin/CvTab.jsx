@@ -5,8 +5,8 @@ import ExportDropdown from "@/components/ui/ExportDropdown";
 import AtsExportDropdown from "@/components/ui/AtsExportDropdown";
 
 const inputCls =
-  "w-full rounded-xl border border-slate-500/30 bg-navy-950/80 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 transition focus:border-gold focus:outline-none";
-const labelCls = "mb-1.5 block text-xs font-semibold text-slate-300";
+  "w-full rounded-xl border border-soft/30 bg-page/80 px-3.5 py-2.5 text-sm text-ink placeholder:text-soft transition focus:border-accent focus:outline-none";
+const labelCls = "mb-1.5 block text-xs font-semibold text-soft";
 
 export default function CvTab({ draft, mutateDraft, lang }) {
   const isAr = lang === "ar";
@@ -28,11 +28,11 @@ export default function CvTab({ draft, mutateDraft, lang }) {
       <div className="glass-panel rounded-2xl p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <h2 className="flex items-center gap-2 font-display text-xl font-bold text-white">
-              <FileText className="h-5 w-5 text-gold" />
+            <h2 className="flex items-center gap-2 font-display text-xl font-bold text-ink">
+              <FileText className="h-5 w-5 text-accent" />
               <span>{isAr ? "بيانات السيرة الذاتية وملف الأعمال" : "CV & Portfolio Export Data"}</span>
             </h2>
-            <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
+            <p className="mt-1.5 text-xs leading-relaxed text-soft">
               {isAr
                 ? "نفس هذه البيانات تُستخدم تلقائياً عند تحميل السيفي أو البورتفوليو بجميع الصيغ (PDF / DOCX / PNG) وبالعربي والإنجليزي."
                 : "These exact fields power the downloaded CV and Portfolio files across PDF, DOCX, and PNG in both Arabic and English."}
@@ -128,7 +128,7 @@ export default function CvTab({ draft, mutateDraft, lang }) {
                 })
               }
             />
-            <p className="mt-1 text-[11px] text-slate-400">
+            <p className="mt-1 text-[11px] text-soft">
               {isAr
                 ? "مرتبط مباشرةً بحساب LinkedIn في تبويب الملف الشخصي. إذا تركته كقيمة مؤقتة (YOUR_LINKEDIN_USERNAME) فلن يُطبع نصاً وهمياً في السيفي."
                 : "Synced with the Profile tab. Placeholder values (YOUR_LINKEDIN_USERNAME) are omitted until you enter your real URL."}
@@ -229,11 +229,11 @@ export default function CvTab({ draft, mutateDraft, lang }) {
         </div>
 
         {/* Display Options */}
-        <div className="mt-6 border-t border-slate-500/20 pt-5">
-          <h3 className="mb-3 text-sm font-bold text-gold">
+        <div className="mt-6 border-t border-soft/20 pt-5">
+          <h3 className="mb-3 text-sm font-bold text-accent">
             {isAr ? "خيارات العرض في السيفي" : "CV Display Options"}
           </h3>
-          <div className="flex flex-wrap items-center gap-4 text-xs text-slate-200">
+          <div className="flex flex-wrap items-center gap-4 text-xs text-soft">
             {[
               ["showProfilePhoto", isAr ? "إظهار الصورة الشخصية" : "Show profile photo"],
               ["showHighlights", isAr ? "إظهار أبرز الإنجازات" : "Show highlights"],
@@ -245,14 +245,14 @@ export default function CvTab({ draft, mutateDraft, lang }) {
                   type="checkbox"
                   checked={cv[key] !== false}
                   onChange={(e) => updateCv((c) => { c[key] = e.target.checked; })}
-                  className="h-4 w-4 accent-gold"
+                  className="h-4 w-4 accent"
                 />
                 <span>{label}</span>
               </label>
             ))}
 
             <div className="flex items-center gap-2">
-              <span className="text-slate-300">
+              <span className="text-soft">
                 {isAr ? "عدد المشاريع في السيفي:" : "Projects in CV:"}
               </span>
               <input
@@ -265,16 +265,16 @@ export default function CvTab({ draft, mutateDraft, lang }) {
                     c.selectedProjectsCount = Math.max(1, Math.min(20, Number(e.target.value) || 4));
                   })
                 }
-                className="w-16 rounded-lg border border-slate-500/30 bg-navy-950 px-2 py-1 text-center font-mono text-xs text-gold"
+                className="w-16 rounded-lg border border-soft/30 bg-page px-2 py-1 text-center font-mono text-xs text-accent"
               />
             </div>
           </div>
         </div>
 
         {/* Languages */}
-        <div className="mt-6 border-t border-slate-500/20 pt-5">
+        <div className="mt-6 border-t border-soft/20 pt-5">
           <div className="mb-3 flex items-center justify-between gap-2">
-            <h3 className="text-sm font-bold text-gold">
+            <h3 className="text-sm font-bold text-accent">
               {isAr ? "اللغات في السيفي" : "Languages"}
             </h3>
             <button
@@ -288,7 +288,7 @@ export default function CvTab({ draft, mutateDraft, lang }) {
                   });
                 })
               }
-              className="inline-flex items-center gap-1 rounded-lg bg-gold/15 px-3 py-1.5 text-xs font-bold text-gold hover:bg-gold hover:text-navy-950"
+              className="inline-flex items-center gap-1 rounded-lg bg-accent/15 px-3 py-1.5 text-xs font-bold text-accent hover:bg-accent hover:text-onaccent"
             >
               <Plus className="h-3.5 w-3.5" />
               <span>{isAr ? "إضافة لغة" : "Add Language"}</span>
@@ -298,7 +298,7 @@ export default function CvTab({ draft, mutateDraft, lang }) {
             {languages.map((item, idx) => (
               <div
                 key={idx}
-                className="grid items-center gap-2 rounded-xl border border-slate-500/20 bg-navy-950/60 p-3 sm:grid-cols-9"
+                className="grid items-center gap-2 rounded-xl border border-soft/20 bg-page/60 p-3 sm:grid-cols-9"
               >
                 <input
                   className={`${inputCls} sm:col-span-2`}
@@ -349,7 +349,7 @@ export default function CvTab({ draft, mutateDraft, lang }) {
                       c.languages.splice(idx, 1);
                     })
                   }
-                  className="flex h-9 w-9 items-center justify-center rounded-lg bg-red-500/15 text-red-400 hover:bg-red-500 hover:text-white"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg bg-accent/15 text-accent hover:bg-accent hover:text-ink"
                   aria-label="Delete"
                 >
                   <Trash2 className="h-4 w-4" />

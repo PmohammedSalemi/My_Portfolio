@@ -70,8 +70,8 @@ function CodeRainCanvas({ isDark }) {
 
       for (const d of drops) {
         ctx.fillStyle = isDark
-          ? `rgba(96, 165, 250, ${d.alpha})`
-          : `rgba(29, 78, 216, ${d.alpha * 0.7})`;
+          ? `rgba(139, 149, 176, ${d.alpha})`
+          : `rgba(11, 18, 38, ${d.alpha * 0.7})`;
         ctx.fillText(d.char, d.x, d.y);
         d.y += d.speed;
         if (d.y > height + 20) {
@@ -85,11 +85,11 @@ function CodeRainCanvas({ isDark }) {
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fillStyle = p.gold
           ? isDark
-            ? "rgba(245, 196, 81, 0.35)"
-            : "rgba(201, 138, 18, 0.28)"
+            ? "rgba(217, 169, 74, 0.35)"
+            : "rgba(217, 169, 74, 0.28)"
           : isDark
-            ? "rgba(34, 211, 238, 0.32)"
-            : "rgba(37, 99, 235, 0.22)";
+            ? "rgba(217, 169, 74, 0.32)"
+            : "rgba(11, 18, 38, 0.22)";
         ctx.fill();
         p.x += p.vx;
         p.y += p.vy;
@@ -175,11 +175,11 @@ export default function HeroSection() {
       {/* Decorative ambient glows (desktop only to prevent mobile GPU scroll jank) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 start-1/4 hidden h-72 w-72 rounded-full bg-electric/20 blur-[120px] md:block"
+        className="pointer-events-none absolute -top-24 start-1/4 hidden h-72 w-72 rounded-full bg-accent/20 blur-[120px] md:block"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-10 end-1/5 hidden h-80 w-80 rounded-full bg-gold/15 blur-[130px] md:block"
+        className="pointer-events-none absolute bottom-10 end-1/5 hidden h-80 w-80 rounded-full bg-accent/15 blur-[130px] md:block"
       />
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -187,24 +187,24 @@ export default function HeroSection() {
           {/* Text & CTAs */}
           <div className="order-2 min-w-0 text-center lg:order-1 lg:col-span-7 lg:text-start">
             {/* Availability pill */}
-            <div className="mb-5 inline-flex max-w-full flex-wrap items-center justify-center gap-2 rounded-full border border-emerald-400/35 bg-emerald-500/10 px-3.5 py-1.5 text-center text-xs font-semibold text-emerald-700 backdrop-blur-md dark:text-emerald-300 sm:px-4">
+            <div className="mb-5 inline-flex max-w-full flex-wrap items-center justify-center gap-2 rounded-full border border-accent/35 bg-accent/10 px-3.5 py-1.5 text-center text-xs font-semibold text-accent backdrop-blur-md dark:text-accent sm:px-4">
               <span className="relative flex h-2 w-2 shrink-0">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
               </span>
               <span className="break-words">{t.hero.greetingBadge}</span>
             </div>
 
             {/* Terminal typing effect line */}
             <div className="mb-4 flex min-h-[34px] max-w-full items-center justify-center lg:justify-start">
-              <div className="inline-flex max-w-full items-center gap-2 rounded-xl border border-electric/25 bg-white/75 px-3 py-1.5 font-mono text-[11px] font-medium text-electric-deep shadow-sm backdrop-blur-md dark:border-electric-cyan/25 dark:bg-navy-900/80 dark:text-electric-cyan sm:px-3.5 sm:text-sm">
+              <div className="inline-flex max-w-full items-center gap-2 rounded-xl border border-accent/25 bg-white/75 px-3 py-1.5 font-mono text-[11px] font-medium text-accent shadow-sm backdrop-blur-md dark:border-accent/25 dark:bg-page/80 dark:text-accent sm:px-3.5 sm:text-sm">
                 <span className="min-w-0 break-words">{typedText}</span>
-                <span className="inline-block h-4 w-2 shrink-0 rounded-[1px] bg-gold animate-blink" />
+                <span className="inline-block h-4 w-2 shrink-0 rounded-[1px] bg-accent animate-blink" />
               </div>
             </div>
 
             {/* Full Name */}
-            <h1 className="break-words font-display text-2xl font-extrabold leading-[1.2] tracking-tight text-slate-900 dark:text-white min-[360px]:text-[1.9rem] sm:text-5xl lg:text-[3.35rem]">
+            <h1 className="break-words font-display text-2xl font-extrabold leading-[1.2] tracking-tight text-soft dark:text-ink min-[360px]:text-[1.9rem] sm:text-5xl lg:text-[3.35rem]">
               <span className="text-gradient-gold">
                 {lang === "en"
                   ? personalInfo.name[lang].replace("Al-Salmi", "Al\u2011Salmi")
@@ -213,12 +213,12 @@ export default function HeroSection() {
             </h1>
 
             {/* Job Title */}
-            <p className="mt-4 break-words text-sm font-semibold tracking-wide text-electric-deep dark:text-electric-bright sm:text-base lg:text-lg">
+            <p className="mt-4 break-words text-sm font-semibold tracking-wide text-accent dark:text-accent sm:text-base lg:text-lg">
               {personalInfo.jobTitle[lang]}
             </p>
 
             {/* Powerful Tagline */}
-            <p className="mx-auto mt-4 max-w-2xl break-words text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:mt-5 sm:text-lg lg:mx-0">
+            <p className="mx-auto mt-4 max-w-2xl break-words text-sm leading-relaxed text-soft dark:text-soft sm:mt-5 sm:text-lg lg:mx-0">
               {t.hero.tagline}
             </p>
 
@@ -236,7 +236,7 @@ export default function HeroSection() {
               <MagneticButton className="w-full sm:w-auto">
                 <a
                   href="#contact"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-electric px-5 py-3 text-sm font-bold text-white shadow-glow-blue transition-all duration-300 hover:-translate-y-0.5 hover:bg-electric-deep sm:w-auto"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-bold text-ink shadow-glow-accent transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent sm:w-auto"
                 >
                   <Mail className="h-4 w-4 shrink-0" />
                   <span>{t.hero.buttons.contactMe}</span>
@@ -246,9 +246,9 @@ export default function HeroSection() {
               <MagneticButton className="w-full sm:w-auto">
                 <a
                   href="#projects"
-                  className="glass-panel inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-slate-800 transition-all duration-300 hover:-translate-y-0.5 hover:border-gold/60 hover:text-gold dark:text-white sm:w-auto"
+                  className="glass-panel inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-soft transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/60 hover:text-accent dark:text-ink sm:w-auto"
                 >
-                  <Sparkles className="h-4 w-4 shrink-0 text-gold" />
+                  <Sparkles className="h-4 w-4 shrink-0 text-accent" />
                   <span>{t.hero.buttons.viewWork}</span>
                 </a>
               </MagneticButton>
@@ -260,7 +260,7 @@ export default function HeroSection() {
                 <button
                   type="button"
                   onClick={() => handleExternalSocial("github")}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-400/25 bg-white/75 px-4 py-2.5 text-xs font-semibold text-slate-800 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-slate-500 hover:bg-slate-900 hover:text-white dark:bg-navy-850/75 dark:text-slate-200 dark:hover:border-white/50 sm:w-auto sm:py-2"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-soft/25 bg-white/75 px-4 py-2.5 text-xs font-semibold text-soft backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-soft hover:bg-soft hover:text-ink dark:bg-page/75 dark:text-soft dark:hover:border-soft/50 sm:w-auto sm:py-2"
                 >
                   <Github className="h-4 w-4 shrink-0" />
                   <span>{t.hero.buttons.visitGithub}</span>
@@ -276,7 +276,7 @@ export default function HeroSection() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => showToast(t.socialTooltips.linkedin, "info", 1800)}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#0A66C2]/35 bg-[#0A66C2]/10 px-4 py-2.5 text-xs font-semibold text-[#0A66C2] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#0A66C2] hover:text-white hover:shadow-[0_0_22px_rgba(10,102,194,0.55)] dark:text-[#60A5FA] sm:w-auto sm:py-2"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#D9A94A]/35 bg-[#D9A94A]/10 px-4 py-2.5 text-xs font-semibold text-[#D9A94A] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#D9A94A] hover:text-ink hover:shadow-[0_0_22px_rgba(217,169,74,0.55)] dark:text-[#D9A94A] sm:w-auto sm:py-2"
                 >
                   <Linkedin className="h-4 w-4 shrink-0" />
                   <span>{t.hero.buttons.visitLinkedin}</span>
@@ -300,15 +300,15 @@ export default function HeroSection() {
               {/* Rotating dashed outer ring */}
               <div
                 aria-hidden="true"
-                className="absolute inset-0 rounded-full border border-dashed border-gold/45 animate-spin-slow"
+                className="absolute inset-0 rounded-full border border-dashed border-accent/45 animate-spin-slow"
               />
               {/* Soft electric-gold radial aura */}
               <div
                 aria-hidden="true"
-                className="absolute inset-4 rounded-full bg-gradient-to-tr from-electric/35 via-gold/25 to-electric-cyan/30 blur-2xl"
+                className="absolute inset-4 rounded-full accent/30 blur-2xl"
               />
               {/* Glowing gold ring border + photo (ONLY priority image on the page) */}
-              <div className="relative h-[86%] w-[86%] overflow-hidden rounded-full border-[3.5px] border-gold p-1.5 shadow-[0_0_55px_rgba(245,196,81,0.42)] bg-gradient-to-br from-gold/40 via-navy-900 to-electric/40 md:animate-float">
+              <div className="relative h-[86%] w-[86%] overflow-hidden rounded-full border-[3.5px] border-accent p-1.5 shadow-[0_0_55px_rgba(217,169,74,0.42)] accent/40 md:animate-float">
                 <div className="relative h-full w-full overflow-hidden rounded-full">
                   <Image
                     src={siteConfig.profileImage}
@@ -327,9 +327,9 @@ export default function HeroSection() {
               {/* Floating code badge */}
               <div
                 dir="ltr"
-                className="glass-panel-strong absolute -bottom-1 left-1/2 max-w-[calc(100vw-2rem)] -translate-x-1/2 truncate whitespace-nowrap rounded-full border-gold/40 px-3.5 py-1.5 font-mono text-[10px] font-semibold text-slate-900 shadow-lg dark:text-gold sm:px-4 sm:text-[11px]"
+                className="glass-panel-strong absolute -bottom-1 left-1/2 max-w-[calc(100vw-2rem)] -translate-x-1/2 truncate whitespace-nowrap rounded-full border-accent/40 px-3.5 py-1.5 font-mono text-[10px] font-semibold text-soft shadow-lg dark:text-accent sm:px-4 sm:text-[11px]"
               >
-                <span className="me-1.5 inline-block h-2 w-2 rounded-full bg-emerald-400 sm:me-2" />
+                <span className="me-1.5 inline-block h-2 w-2 rounded-full bg-accent sm:me-2" />
                 {t.hero.statusTag}
               </div>
             </div>
@@ -342,7 +342,7 @@ export default function HeroSection() {
             <div
               key={item.label}
               className={`flex min-w-0 flex-col items-center justify-center text-center ${
-                idx !== 0 ? "md:border-s md:border-slate-400/15" : ""
+                idx !== 0 ? "md:border-s md:border-soft/15" : ""
               }`}
             >
               <span
@@ -351,7 +351,7 @@ export default function HeroSection() {
               >
                 {item.value}
               </span>
-              <span className="mt-1 break-words text-xs font-medium text-slate-600 dark:text-slate-300 sm:text-sm">
+              <span className="mt-1 break-words text-xs font-medium text-soft dark:text-soft sm:text-sm">
                 {item.label}
               </span>
             </div>
@@ -363,7 +363,7 @@ export default function HeroSection() {
           <a
             href="#about"
             aria-label={t.nav.about}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-400/25 text-slate-500 transition hover:border-gold hover:text-gold dark:text-slate-400 animate-bounce"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-soft/25 text-soft transition hover:border-accent hover:text-accent dark:text-soft animate-bounce"
           >
             <ArrowDown className="h-4 w-4" />
           </a>

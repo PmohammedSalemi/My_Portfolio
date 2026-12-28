@@ -13,22 +13,22 @@ const ICON_MAP = {
 
 const COLOR_STYLES = {
   cyan: {
-    ring: "hover:border-electric-cyan/55",
-    iconWrap: "bg-electric-cyan/15 text-cyan-700 dark:text-electric-cyan",
-    badge: "bg-electric-cyan/15 text-cyan-700 dark:text-electric-cyan",
-    bar: "from-electric-cyan to-electric",
+    ring: "hover:border-accent/55",
+    iconWrap: "bg-accent/15 text-accent dark:text-accent",
+    badge: "bg-accent/15 text-accent dark:text-accent",
+    bar: "from-accent to-accent",
   },
   blue: {
-    ring: "hover:border-electric/55",
-    iconWrap: "bg-electric/15 text-electric-deep dark:text-electric-bright",
-    badge: "bg-electric/15 text-electric-deep dark:text-electric-bright",
-    bar: "from-electric to-indigo-500",
+    ring: "hover:border-accent/55",
+    iconWrap: "bg-accent/15 text-accent dark:text-accent",
+    badge: "bg-accent/15 text-accent dark:text-accent",
+    bar: "from-accent to-accent",
   },
   gold: {
-    ring: "hover:border-gold/60",
-    iconWrap: "bg-gold/15 text-amber-700 dark:text-gold",
-    badge: "bg-gold/15 text-amber-700 dark:text-gold",
-    bar: "from-gold-rich via-gold to-gold-soft",
+    ring: "hover:border-accent/60",
+    iconWrap: "bg-accent/15 text-accent dark:text-accent",
+    badge: "bg-accent/15 text-accent dark:text-accent",
+    bar: "from-accent via-accent to-accent",
   },
 };
 
@@ -40,7 +40,7 @@ export default function AmbitionsSection() {
   return (
     <section
       id="ambitions"
-      className="relative w-full border-y border-slate-400/10 bg-slate-100/50 py-16 dark:bg-navy-900/40 sm:py-20 md:py-28"
+      className="relative w-full border-y border-soft/10 bg-soft/50 py-16 dark:bg-page/40 sm:py-20 md:py-28"
     >
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader tag={s.tag} title={s.title} subtitle={s.subtitle} />
@@ -67,10 +67,10 @@ export default function AmbitionsSection() {
                   >
                     {goal.timeframe[lang]}
                   </span>
-                  <h3 className="mt-4 break-words font-display text-lg font-extrabold text-slate-900 dark:text-white sm:text-xl">
+                  <h3 className="mt-4 break-words font-display text-lg font-extrabold text-soft dark:text-ink sm:text-xl">
                     {goal.title[lang]}
                   </h3>
-                  <p className="mt-3 break-words text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                  <p className="mt-3 break-words text-sm leading-relaxed text-soft dark:text-soft">
                     {goal.description[lang]}
                   </p>
                 </div>

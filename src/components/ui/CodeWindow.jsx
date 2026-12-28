@@ -17,10 +17,10 @@ export default function CodeWindow({
   const tilt = useTilt(5);
   const accentRing =
     accent === "gold"
-      ? "hover:border-gold/50 hover:shadow-glow-gold"
+      ? "hover:border-accent/50 hover:shadow-glow-accent"
       : accent === "cyan"
-        ? "hover:border-electric-cyan/50"
-        : "hover:border-electric/50 hover:shadow-glow-blue";
+        ? "hover:border-accent/50"
+        : "hover:border-accent/50 hover:shadow-glow-accent";
 
   return (
     <div
@@ -33,14 +33,14 @@ export default function CodeWindow({
       {/* Top editor bar with 3 colored dots */}
       <div
         dir="ltr"
-        className="flex min-w-0 items-center justify-between gap-2 border-b border-slate-400/15 px-3 py-2.5 sm:px-4"
+        className="flex min-w-0 items-center justify-between gap-2 border-b border-soft/15 px-3 py-2.5 sm:px-4"
         style={{ backgroundColor: "var(--bg-code-bar)" }}
       >
         <div className="flex min-w-0 flex-1 items-center gap-1.5 sm:gap-2">
-          <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#FF5F56] shadow-[0_0_8px_rgba(255,95,86,0.55)]" />
-          <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#FFBD2E] shadow-[0_0_8px_rgba(255,189,46,0.55)]" />
-          <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#27C93F] shadow-[0_0_8px_rgba(39,201,63,0.55)]" />
-          <span className="ml-1.5 min-w-0 truncate font-mono text-[11px] text-slate-500 dark:text-slate-400 sm:ml-2">
+          <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#8B95B0] shadow-[0_0_8px_rgba(139,149,176,0.55)]" />
+          <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#D9A94A] shadow-[0_0_8px_rgba(139,149,176,0.55)]" />
+          <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#D9A94A] shadow-[0_0_8px_rgba(139,149,176,0.55)]" />
+          <span className="ml-1.5 min-w-0 truncate font-mono text-[11px] text-soft dark:text-soft sm:ml-2">
             {title}
           </span>
         </div>

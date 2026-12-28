@@ -31,8 +31,8 @@ import {
 } from "@/lib/certificates";
 
 const inputCls =
-  "w-full rounded-xl border border-slate-500/30 bg-navy-950/80 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 transition focus:border-gold focus:outline-none";
-const labelCls = "mb-1.5 block text-xs font-semibold text-slate-300";
+  "w-full rounded-xl border border-soft/30 bg-page/80 px-3.5 py-2.5 text-sm text-ink placeholder:text-soft transition focus:border-accent focus:outline-none";
+const labelCls = "mb-1.5 block text-xs font-semibold text-soft";
 
 const SERVER_ALLOWED_TYPES = new Set(["image/jpeg", "image/jpg", "image/png", "image/webp"]);
 const SERVER_MAX_BYTES = 5 * 1024 * 1024;
@@ -87,7 +87,7 @@ async function compressCertificateImage(file) {
   const ctx = canvas.getContext("2d");
   if (!ctx) return file;
 
-  ctx.fillStyle = "#0b1224";
+  ctx.fillStyle = "#0B1226";
   ctx.fillRect(0, 0, targetW, targetH);
   ctx.drawImage(img, 0, 0, targetW, targetH);
 
@@ -537,11 +537,11 @@ export default function CertificatesTab({
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="flex items-center gap-2 font-display text-xl font-bold text-white">
-            <Award className="h-5 w-5 text-gold" />
+          <h2 className="flex items-center gap-2 font-display text-xl font-bold text-ink">
+            <Award className="h-5 w-5 text-accent" />
             <span>{isAr ? "إدارة الشهادات والدورات" : "Manage Certificates & Courses"}</span>
           </h2>
-          <p className="mt-1 text-xs text-slate-400">
+          <p className="mt-1 text-xs text-soft">
             {isAr
               ? `الإجمالي: ${certificates.length} • منشورة: ${publishedCount} • مسودة: ${draftCount} — تُحفظ التغييرات فوراً وتظهر على الموقع العام مباشرة.`
               : `Total: ${certificates.length} • Published: ${publishedCount} • Drafts: ${draftCount} — Changes save immediately.`}
@@ -550,7 +550,7 @@ export default function CertificatesTab({
         <button
           type="button"
           onClick={openCreateForm}
-          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-gold-rich to-gold px-4 py-2.5 text-xs font-bold text-navy-950 shadow-glow-gold transition hover:brightness-105"
+          className="inline-flex items-center gap-2 rounded-xl accent px-4 py-2.5 text-xs font-bold text-onaccent shadow-glow-accent transition hover:brightness-105"
         >
           <Plus className="h-4 w-4" />
           <span>{isAr ? "إضافة شهادة" : "Add Certificate"}</span>
@@ -562,10 +562,10 @@ export default function CertificatesTab({
         <form
           onSubmit={handleSubmit}
           noValidate
-          className="glass-panel-strong space-y-5 rounded-2xl border-gold/40 p-4 sm:p-6"
+          className="glass-panel-strong space-y-5 rounded-2xl border-accent/40 p-4 sm:p-6"
         >
-          <div className="flex items-center justify-between gap-3 border-b border-slate-500/20 pb-3">
-            <h3 className="font-display text-lg font-bold text-gold">
+          <div className="flex items-center justify-between gap-3 border-b border-soft/20 pb-3">
+            <h3 className="font-display text-lg font-bold text-accent">
               {isEditing
                 ? isAr
                   ? "تعديل الشهادة / الدورة"
@@ -578,7 +578,7 @@ export default function CertificatesTab({
               type="button"
               onClick={closeForm}
               aria-label={isAr ? "إغلاق النموذج" : "Close form"}
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-500/30 text-slate-300 transition hover:border-gold hover:text-gold"
+              className="flex h-8 w-8 items-center justify-center rounded-lg border border-soft/30 text-soft transition hover:border-accent hover:text-accent"
             >
               <X className="h-4 w-4" />
             </button>
@@ -591,7 +591,7 @@ export default function CertificatesTab({
                 {isAr ? "العنوان (عربي) *" : "Title (Arabic) *"}
               </label>
               <input
-                className={`${inputCls} ${fieldErrors.title ? "border-red-500/70" : ""}`}
+                className={`${inputCls} ${fieldErrors.title ? "border-accent/70" : ""}`}
                 placeholder={isAr ? "مثال: تحليل البيانات الاحترافي من Google" : "Arabic title"}
                 value={form.titleAr}
                 onChange={(e) => {
@@ -600,7 +600,7 @@ export default function CertificatesTab({
                 }}
               />
               {fieldErrors.title ? (
-                <p role="alert" className="mt-1 flex items-center gap-1 text-[11px] font-semibold text-red-300">
+                <p role="alert" className="mt-1 flex items-center gap-1 text-[11px] font-semibold text-accent">
                   <AlertCircle className="h-3.5 w-3.5 shrink-0" />
                   <span>{fieldErrors.title}</span>
                 </p>
@@ -630,7 +630,7 @@ export default function CertificatesTab({
                 type="text"
                 dir="auto"
                 maxLength={60}
-                className={`${inputCls} ${fieldErrors.type ? "border-red-500/70" : ""}`}
+                className={`${inputCls} ${fieldErrors.type ? "border-accent/70" : ""}`}
                 placeholder={
                   isAr
                     ? "مثال: شهادة، دورة، ورشة عمل، دبلوم..."
@@ -643,7 +643,7 @@ export default function CertificatesTab({
                 }}
               />
               {fieldErrors.type ? (
-                <p role="alert" className="mt-1 flex items-center gap-1 text-[11px] font-semibold text-red-300">
+                <p role="alert" className="mt-1 flex items-center gap-1 text-[11px] font-semibold text-accent">
                   <AlertCircle className="h-3.5 w-3.5 shrink-0" />
                   <span>{fieldErrors.type}</span>
                 </p>
@@ -658,7 +658,7 @@ export default function CertificatesTab({
               <input
                 type="month"
                 dir="ltr"
-                className={`${inputCls} ${fieldErrors.date ? "border-red-500/70" : ""}`}
+                className={`${inputCls} ${fieldErrors.date ? "border-accent/70" : ""}`}
                 value={form.date}
                 onChange={(e) => {
                   setForm((p) => ({ ...p, date: e.target.value, legacyYear: "" }));
@@ -666,14 +666,14 @@ export default function CertificatesTab({
                 }}
               />
               {form.legacyYear && !form.date ? (
-                <p className="mt-1 text-[11px] text-slate-400">
+                <p className="mt-1 text-[11px] text-soft">
                   {isAr
                     ? `السنة المحفوظة حالياً: ${form.legacyYear} (يمكنك اختيار الشهر الآن)`
                     : `Current saved year: ${form.legacyYear}`}
                 </p>
               ) : null}
               {fieldErrors.date ? (
-                <p role="alert" className="mt-1 text-[11px] font-semibold text-red-300">
+                <p role="alert" className="mt-1 text-[11px] font-semibold text-accent">
                   {fieldErrors.date}
                 </p>
               ) : null}
@@ -728,7 +728,7 @@ export default function CertificatesTab({
               <input
                 dir="ltr"
                 type="url"
-                className={`${inputCls} ${fieldErrors.verificationUrl ? "border-red-500/70" : ""}`}
+                className={`${inputCls} ${fieldErrors.verificationUrl ? "border-accent/70" : ""}`}
                 placeholder="https://www.coursera.org/verify/..."
                 value={form.verificationUrl}
                 onChange={(e) => {
@@ -739,7 +739,7 @@ export default function CertificatesTab({
                 }}
               />
               {fieldErrors.verificationUrl ? (
-                <p role="alert" className="mt-1 flex items-center gap-1 text-[11px] font-semibold text-red-300">
+                <p role="alert" className="mt-1 flex items-center gap-1 text-[11px] font-semibold text-accent">
                   <AlertCircle className="h-3.5 w-3.5 shrink-0" />
                   <span>{fieldErrors.verificationUrl}</span>
                 </p>
@@ -751,9 +751,9 @@ export default function CertificatesTab({
               <label className={labelCls}>
                 {isAr ? "صورة الشهادة (ارفع صورة أو أدخل رابطاً)" : "Certificate Image (Upload or URL)"}
               </label>
-              <div className="flex flex-col gap-3 rounded-2xl border border-slate-500/25 bg-navy-950/60 p-3.5 sm:flex-row sm:items-start">
+              <div className="flex flex-col gap-3 rounded-2xl border border-soft/25 bg-page/60 p-3.5 sm:flex-row sm:items-start">
                 {/* Preview thumbnail */}
-                <div className="relative h-32 w-full shrink-0 overflow-hidden rounded-xl border border-white/10 bg-navy-900 sm:h-28 sm:w-44">
+                <div className="relative h-32 w-full shrink-0 overflow-hidden rounded-xl border border-soft/10 bg-page sm:h-28 sm:w-44">
                   {form.image && isValidImageSrc(form.image) ? (
                     <>
                       <img
@@ -765,13 +765,13 @@ export default function CertificatesTab({
                         type="button"
                         onClick={() => setForm((p) => ({ ...p, image: "" }))}
                         aria-label={isAr ? "إزالة الصورة" : "Remove image"}
-                        className="absolute end-1.5 top-1.5 flex h-7 w-7 items-center justify-center rounded-full bg-navy-950/85 text-white transition hover:bg-red-500"
+                        className="absolute end-1.5 top-1.5 flex h-7 w-7 items-center justify-center rounded-full bg-page/85 text-ink transition hover:bg-accent"
                       >
                         <X className="h-3.5 w-3.5" />
                       </button>
                     </>
                   ) : (
-                    <div className="flex h-full w-full flex-col items-center justify-center gap-1 text-slate-500">
+                    <div className="flex h-full w-full flex-col items-center justify-center gap-1 text-soft">
                       <Award className="h-7 w-7" />
                       <span className="text-[10px]">
                         {isAr ? "معاينة الصورة" : "Image Preview"}
@@ -779,7 +779,7 @@ export default function CertificatesTab({
                     </div>
                   )}
                   {uploadingImage ? (
-                    <div className="absolute inset-0 flex items-center justify-center bg-navy-950/80 text-gold">
+                    <div className="absolute inset-0 flex items-center justify-center bg-page/80 text-accent">
                       <Loader2 className="h-6 w-6 animate-spin" />
                     </div>
                   ) : null}
@@ -789,7 +789,7 @@ export default function CertificatesTab({
                 <div className="min-w-0 flex-1 space-y-2.5">
                   <input
                     dir="ltr"
-                    className={`${inputCls} ${fieldErrors.image ? "border-red-500/70" : ""}`}
+                    className={`${inputCls} ${fieldErrors.image ? "border-accent/70" : ""}`}
                     placeholder="https://... or /api/media/uploads/..."
                     value={form.image}
                     onChange={(e) => {
@@ -809,7 +809,7 @@ export default function CertificatesTab({
                       type="button"
                       disabled={uploadingImage}
                       onClick={() => fileRef.current?.click()}
-                      className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border border-gold/45 bg-gold/15 px-4 py-2 text-xs font-bold text-gold transition hover:bg-gold hover:text-navy-950 disabled:opacity-60"
+                      className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border border-accent/45 bg-accent/15 px-4 py-2 text-xs font-bold text-accent transition hover:bg-accent hover:text-onaccent disabled:opacity-60"
                     >
                       {uploadingImage ? (
                         <Loader2 className="h-4 w-4 animate-spin" />
@@ -826,12 +826,12 @@ export default function CertificatesTab({
                             : "Upload Image"}
                       </span>
                     </button>
-                    <span className="text-[11px] text-slate-400">
+                    <span className="text-[11px] text-soft">
                       JPG / PNG / WebP
                     </span>
                   </div>
                   {uploadError || fieldErrors.image ? (
-                    <p role="alert" className="flex items-center gap-1 text-[11px] font-semibold text-red-300">
+                    <p role="alert" className="flex items-center gap-1 text-[11px] font-semibold text-accent">
                       <AlertCircle className="h-3.5 w-3.5 shrink-0" />
                       <span>{uploadError || fieldErrors.image}</span>
                     </p>
@@ -886,7 +886,7 @@ export default function CertificatesTab({
                   {parsedSkills.map((tag, i) => (
                     <span
                       key={`${tag}-${i}`}
-                      className="rounded-md border border-electric/35 bg-electric/15 px-2 py-0.5 font-mono text-[11px] font-medium text-electric-bright"
+                      className="rounded-md border border-accent/35 bg-accent/15 px-2 py-0.5 font-mono text-[11px] font-medium text-accent"
                     >
                       {tag}
                     </span>
@@ -904,7 +904,7 @@ export default function CertificatesTab({
                 <input
                   type="number"
                   dir="ltr"
-                  className={`${inputCls} ${fieldErrors.displayOrder ? "border-red-500/70" : ""}`}
+                  className={`${inputCls} ${fieldErrors.displayOrder ? "border-accent/70" : ""}`}
                   value={form.displayOrder}
                   onChange={(e) => setForm((p) => ({ ...p, displayOrder: e.target.value }))}
                 />
@@ -925,37 +925,37 @@ export default function CertificatesTab({
 
             {/* Featured & Published toggles */}
             <div className="grid grid-cols-1 gap-3 sm:col-span-2 sm:grid-cols-2">
-              <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-slate-500/25 bg-navy-950/60 p-3.5 transition hover:border-gold/50">
+              <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-soft/25 bg-page/60 p-3.5 transition hover:border-accent/50">
                 <input
                   type="checkbox"
                   checked={form.featured}
                   onChange={(e) => setForm((p) => ({ ...p, featured: e.target.checked }))}
-                  className="h-4 w-4 accent-[#F5C451]"
+                  className="h-4 w-4 accent-[#D9A94A]"
                 />
                 <div className="min-w-0">
-                  <span className="flex items-center gap-1.5 text-xs font-bold text-white">
-                    <Star className="h-3.5 w-3.5 text-gold" />
+                  <span className="flex items-center gap-1.5 text-xs font-bold text-ink">
+                    <Star className="h-3.5 w-3.5 text-accent" />
                     <span>{isAr ? "شهادة مميزة (Featured)" : "Featured"}</span>
                   </span>
-                  <span className="block text-[11px] text-slate-400">
+                  <span className="block text-[11px] text-soft">
                     {isAr ? "تظهر بعلامة مميزة ذهبية في البطاقة." : "Highlighted with a gold Featured badge."}
                   </span>
                 </div>
               </label>
 
-              <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-slate-500/25 bg-navy-950/60 p-3.5 transition hover:border-emerald-400/50">
+              <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-soft/25 bg-page/60 p-3.5 transition hover:border-accent/50">
                 <input
                   type="checkbox"
                   checked={form.published}
                   onChange={(e) => setForm((p) => ({ ...p, published: e.target.checked }))}
-                  className="h-4 w-4 accent-emerald-500"
+                  className="h-4 w-4 accent"
                 />
                 <div className="min-w-0">
-                  <span className="flex items-center gap-1.5 text-xs font-bold text-white">
+                  <span className="flex items-center gap-1.5 text-xs font-bold text-ink">
                     {form.published ? (
-                      <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
+                      <CheckCircle2 className="h-3.5 w-3.5 text-accent" />
                     ) : (
-                      <EyeOff className="h-3.5 w-3.5 text-slate-400" />
+                      <EyeOff className="h-3.5 w-3.5 text-soft" />
                     )}
                     <span>
                       {form.published
@@ -967,7 +967,7 @@ export default function CertificatesTab({
                           : "Draft (Hidden)"}
                     </span>
                   </span>
-                  <span className="block text-[11px] text-slate-400">
+                  <span className="block text-[11px] text-soft">
                     {isAr
                       ? "عند إلغاء التفعيل تُحفظ كمسودة ولا تظهر للزوار."
                       : "Uncheck to hide from the public portfolio."}
@@ -977,11 +977,11 @@ export default function CertificatesTab({
             </div>
           </div>
 
-          <div className="flex flex-col gap-2.5 border-t border-slate-500/20 pt-4 sm:flex-row">
+          <div className="flex flex-col gap-2.5 border-t border-soft/20 pt-4 sm:flex-row">
             <button
               type="submit"
               disabled={submitting || uploadingImage}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-gold-rich to-gold px-6 py-2.5 text-xs font-bold text-navy-950 shadow-glow-gold transition hover:brightness-105 disabled:opacity-60 sm:w-auto"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl accent px-6 py-2.5 text-xs font-bold text-onaccent shadow-glow-accent transition hover:brightness-105 disabled:opacity-60 sm:w-auto"
             >
               {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
               <span>
@@ -1002,7 +1002,7 @@ export default function CertificatesTab({
               type="button"
               disabled={submitting}
               onClick={closeForm}
-              className="w-full rounded-xl border border-slate-500/35 px-5 py-2.5 text-xs font-semibold text-slate-300 transition hover:bg-white/5 sm:w-auto"
+              className="w-full rounded-xl border border-soft/35 px-5 py-2.5 text-xs font-semibold text-soft transition hover:bg-white/5 sm:w-auto"
             >
               {isAr ? "إلغاء" : "Cancel"}
             </button>
@@ -1019,7 +1019,7 @@ export default function CertificatesTab({
                     }
                   );
                 }}
-                className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-red-500/40 bg-red-500/15 px-5 py-2.5 text-xs font-bold text-red-300 transition hover:bg-red-500 hover:text-white disabled:opacity-60 sm:ms-auto sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-accent/40 bg-accent/15 px-5 py-2.5 text-xs font-bold text-accent transition hover:bg-accent hover:text-ink disabled:opacity-60 sm:ms-auto sm:w-auto"
               >
                 <Trash2 className="h-3.5 w-3.5" />
                 <span>{isAr ? "حذف الشهادة" : "Delete Certificate"}</span>
@@ -1032,7 +1032,7 @@ export default function CertificatesTab({
       {/* Search & Filter Toolbar */}
       <div className="glass-panel flex flex-col gap-3 rounded-2xl p-3.5 sm:flex-row sm:items-center">
         <div className="relative min-w-0 flex-1">
-          <Search className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <Search className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-soft" />
           <input
             type="search"
             value={searchQuery}
@@ -1052,8 +1052,8 @@ export default function CertificatesTab({
               onClick={() => setTypeFilter(opt.id)}
               className={`rounded-xl border px-3.5 py-2 text-xs font-bold transition ${
                 typeFilter === opt.id
-                  ? "border-gold bg-gold text-navy-950"
-                  : "border-slate-500/30 bg-navy-950/60 text-slate-300 hover:border-gold/50"
+                  ? "border-accent bg-accent text-onaccent"
+                  : "border-soft/30 bg-page/60 text-soft hover:border-accent/50"
               }`}
             >
               {opt.label}
@@ -1065,8 +1065,8 @@ export default function CertificatesTab({
       {/* Certificates List */}
       {filtered.length === 0 ? (
         <div className="glass-panel flex flex-col items-center justify-center gap-2 rounded-2xl px-4 py-12 text-center">
-          <Award className="h-8 w-8 text-slate-500" />
-          <p className="text-sm font-semibold text-slate-300">
+          <Award className="h-8 w-8 text-soft" />
+          <p className="text-sm font-semibold text-soft">
             {isAr
               ? "لا توجد شهادات أو دورات مطابقة لبحثك."
               : "No matching certificates or courses found."}
@@ -1087,12 +1087,12 @@ export default function CertificatesTab({
               <div
                 key={cert.id}
                 className={`glass-panel flex flex-col gap-4 rounded-2xl p-4 sm:flex-row sm:items-start sm:justify-between ${
-                  cert.featured ? "border-gold/45" : ""
+                  cert.featured ? "border-accent/45" : ""
                 }`}
               >
                 <div className="flex min-w-0 flex-1 items-start gap-3.5">
                   {/* Thumbnail */}
-                  <div className="h-16 w-24 shrink-0 overflow-hidden rounded-xl border border-white/10 bg-navy-900">
+                  <div className="h-16 w-24 shrink-0 overflow-hidden rounded-xl border border-soft/10 bg-page">
                     {cert.image ? (
                       <img
                         src={cert.image}
@@ -1100,7 +1100,7 @@ export default function CertificatesTab({
                         className="h-full w-full object-cover"
                       />
                     ) : (
-                      <div className="flex h-full w-full items-center justify-center text-slate-500">
+                      <div className="flex h-full w-full items-center justify-center text-soft">
                         <Award className="h-6 w-6" />
                       </div>
                     )}
@@ -1112,8 +1112,8 @@ export default function CertificatesTab({
                       <span
                         className={`rounded-md px-2 py-0.5 text-[10px] font-bold ${
                           isCourse
-                            ? "bg-electric-cyan/15 text-electric-cyan"
-                            : "bg-electric/20 text-electric-bright"
+                            ? "bg-accent/15 text-accent"
+                            : "bg-accent/20 text-accent"
                         }`}
                       >
                         {typeLabel}
@@ -1122,8 +1122,8 @@ export default function CertificatesTab({
                       <span
                         className={`rounded-md px-2 py-0.5 text-[10px] font-bold ${
                           isPublished
-                            ? "bg-emerald-500/15 text-emerald-300"
-                            : "bg-slate-600/40 text-slate-300"
+                            ? "bg-accent/15 text-accent"
+                            : "bg-soft/40 text-soft"
                         }`}
                       >
                         {isPublished
@@ -1136,29 +1136,29 @@ export default function CertificatesTab({
                       </span>
 
                       {cert.featured ? (
-                        <span className="inline-flex items-center gap-1 rounded-md bg-gold/20 px-2 py-0.5 text-[10px] font-bold text-gold">
-                          <Star className="h-3 w-3 fill-gold" />
+                        <span className="inline-flex items-center gap-1 rounded-md bg-accent/20 px-2 py-0.5 text-[10px] font-bold text-accent">
+                          <Star className="h-3 w-3 fill-accent" />
                           <span>{isAr ? "مميزة" : "Featured"}</span>
                         </span>
                       ) : null}
 
-                      <span className="rounded-md border border-slate-500/25 px-1.5 py-0.5 font-mono text-[10px] text-slate-400">
+                      <span className="rounded-md border border-soft/25 px-1.5 py-0.5 font-mono text-[10px] text-soft">
                         #{cert.displayOrder ?? 1}
                       </span>
                     </div>
 
-                    <h3 className="mt-1.5 break-words font-display text-sm font-bold text-white sm:text-base">
+                    <h3 className="mt-1.5 break-words font-display text-sm font-bold text-ink sm:text-base">
                       {title}
                     </h3>
 
-                    <p className="mt-0.5 break-words text-xs text-slate-400">
-                      <span className="text-electric-bright">{issuer}</span>
+                    <p className="mt-0.5 break-words text-xs text-soft">
+                      <span className="text-accent">{issuer}</span>
                       {issuer && formattedDate ? " • " : ""}
                       <span className="font-mono">{formattedDate}</span>
                     </p>
 
                     {desc ? (
-                      <p className="mt-1.5 line-clamp-2 break-words text-xs text-slate-300">
+                      <p className="mt-1.5 line-clamp-2 break-words text-xs text-soft">
                         {desc}
                       </p>
                     ) : null}
@@ -1168,7 +1168,7 @@ export default function CertificatesTab({
                         {cert.skills.map((tag, i) => (
                           <span
                             key={`${cert.id}-sk-${i}`}
-                            className="rounded border border-slate-500/25 bg-navy-950/70 px-1.5 py-0.5 font-mono text-[10px] text-slate-300"
+                            className="rounded border border-soft/25 bg-page/70 px-1.5 py-0.5 font-mono text-[10px] text-soft"
                           >
                             {tag}
                           </span>
@@ -1186,7 +1186,7 @@ export default function CertificatesTab({
                       target="_blank"
                       rel="noopener noreferrer"
                       title={isAr ? "فتح رابط التحقق" : "Open verification link"}
-                      className="inline-flex items-center gap-1 rounded-lg border border-slate-500/25 px-2.5 py-1.5 text-[11px] font-bold text-slate-200 transition hover:border-gold hover:text-gold"
+                      className="inline-flex items-center gap-1 rounded-lg border border-soft/25 px-2.5 py-1.5 text-[11px] font-bold text-soft transition hover:border-accent hover:text-accent"
                     >
                       <ExternalLink className="h-3.5 w-3.5" />
                       <span className="sm:hidden">{isAr ? "التحقق" : "Verify"}</span>
@@ -1206,14 +1206,14 @@ export default function CertificatesTab({
                           ? "نشر على الموقع"
                           : "Publish"
                     }
-                    className="inline-flex items-center gap-1 rounded-lg border border-slate-500/25 px-2.5 py-1.5 text-[11px] font-bold text-slate-200 transition hover:border-emerald-400 hover:text-emerald-300 disabled:opacity-50"
+                    className="inline-flex items-center gap-1 rounded-lg border border-soft/25 px-2.5 py-1.5 text-[11px] font-bold text-soft transition hover:border-accent hover:text-accent disabled:opacity-50"
                   >
                     {togglingId === cert.id ? (
                       <Loader2 className="h-3.5 w-3.5 animate-spin" />
                     ) : isPublished ? (
-                      <Eye className="h-3.5 w-3.5 text-emerald-400" />
+                      <Eye className="h-3.5 w-3.5 text-accent" />
                     ) : (
-                      <EyeOff className="h-3.5 w-3.5 text-slate-400" />
+                      <EyeOff className="h-3.5 w-3.5 text-soft" />
                     )}
                     <span className="sm:hidden">
                       {isPublished ? (isAr ? "منشورة" : "Live") : isAr ? "مسودة" : "Draft"}
@@ -1223,7 +1223,7 @@ export default function CertificatesTab({
                   <button
                     type="button"
                     onClick={() => openEditForm(cert)}
-                    className="inline-flex items-center gap-1 rounded-lg bg-electric/20 px-2.5 py-1.5 text-[11px] font-bold text-electric-bright transition hover:bg-electric hover:text-white"
+                    className="inline-flex items-center gap-1 rounded-lg bg-accent/20 px-2.5 py-1.5 text-[11px] font-bold text-accent transition hover:bg-accent hover:text-ink"
                   >
                     <Edit3 className="h-3.5 w-3.5" />
                     <span>{isAr ? "تعديل" : "Edit"}</span>
@@ -1232,7 +1232,7 @@ export default function CertificatesTab({
                   <button
                     type="button"
                     onClick={() => setDeleteTarget(cert)}
-                    className="inline-flex min-h-[34px] touch-manipulation items-center gap-1 rounded-lg bg-red-500/15 px-3 py-1.5 text-[11px] font-bold text-red-300 transition hover:bg-red-500 hover:text-white"
+                    className="inline-flex min-h-[34px] touch-manipulation items-center gap-1 rounded-lg bg-accent/15 px-3 py-1.5 text-[11px] font-bold text-accent transition hover:bg-accent hover:text-ink"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                     <span>{isAr ? "حذف" : "Delete"}</span>
@@ -1248,28 +1248,28 @@ export default function CertificatesTab({
       {mounted && deleteTarget
         ? createPortal(
             <div
-              className="fixed inset-0 z-[100] flex items-center justify-center bg-navy-950/85 p-4 backdrop-blur-md"
+              className="fixed inset-0 z-[100] flex items-center justify-center bg-page/85 p-4 backdrop-blur-md"
               role="dialog"
               aria-modal="true"
               onClick={() => !deleting && setDeleteTarget(null)}
             >
               <div
-                className="glass-panel-strong w-full max-w-md rounded-2xl border border-red-500/40 p-6 shadow-2xl animate-zoom-in"
+                className="glass-panel-strong w-full max-w-md rounded-2xl border border-accent/40 p-6 shadow-2xl animate-zoom-in"
                 onClick={(e) => e.stopPropagation()}
               >
                 <div className="flex items-start gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-red-500/15 text-red-400">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent/15 text-accent">
                     <Trash2 className="h-5 w-5" />
                   </span>
                   <div className="min-w-0 flex-1">
-                    <h3 className="font-display text-base font-bold text-white">
+                    <h3 className="font-display text-base font-bold text-ink">
                       {isAr ? "تأكيد حذف الشهادة" : "Confirm Delete"}
                     </h3>
-                    <p className="mt-1.5 break-words text-sm leading-relaxed text-slate-300">
+                    <p className="mt-1.5 break-words text-sm leading-relaxed text-soft">
                       {isAr ? (
                         <>
                           هل أنت متأكد من حذف{" "}
-                          <span className="font-bold text-gold">
+                          <span className="font-bold text-accent">
                             «{getCertificateTitle(deleteTarget, lang)}»
                           </span>{" "}
                           نهائياً من الموقع ولوحة التحكم؟
@@ -1277,7 +1277,7 @@ export default function CertificatesTab({
                       ) : (
                         <>
                           Are you sure you want to permanently delete{" "}
-                          <span className="font-bold text-gold">
+                          <span className="font-bold text-accent">
                             &ldquo;{getCertificateTitle(deleteTarget, lang)}&rdquo;
                           </span>
                           ?
@@ -1292,7 +1292,7 @@ export default function CertificatesTab({
                     type="button"
                     disabled={deleting}
                     onClick={() => setDeleteTarget(null)}
-                    className="w-full rounded-xl border border-slate-500/35 px-4 py-2.5 text-xs font-semibold text-slate-300 transition hover:bg-white/5 sm:w-auto sm:py-2"
+                    className="w-full rounded-xl border border-soft/35 px-4 py-2.5 text-xs font-semibold text-soft transition hover:bg-white/5 sm:w-auto sm:py-2"
                   >
                     {isAr ? "إلغاء" : "Cancel"}
                   </button>
@@ -1300,7 +1300,7 @@ export default function CertificatesTab({
                     type="button"
                     disabled={deleting}
                     onClick={confirmDelete}
-                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-red-600 px-5 py-2.5 text-xs font-bold text-white transition hover:bg-red-500 disabled:opacity-60 sm:w-auto sm:py-2"
+                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-accent px-5 py-2.5 text-xs font-bold text-ink transition hover:bg-accent disabled:opacity-60 sm:w-auto sm:py-2"
                   >
                     {deleting ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}
                     <span>

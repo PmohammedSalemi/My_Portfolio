@@ -169,7 +169,7 @@ async function compressImageForUpload(file) {
     const qualityLevels = outputType === "image/png" ? [1] : [0.85, 0.72, 0.58];
 
     if (outputType === "image/jpeg") {
-      ctx.fillStyle = "#0b1224";
+      ctx.fillStyle = "#0B1226";
       ctx.fillRect(0, 0, targetW, targetH);
     }
     ctx.drawImage(source, 0, 0, targetW, targetH);
@@ -186,7 +186,7 @@ async function compressImageForUpload(file) {
 
     // If PNG stayed too large, re-encode as JPEG
     if (outputType === "image/png" && blob.size > SERVER_MAX_IMAGE_BYTES) {
-      ctx.fillStyle = "#0b1224";
+      ctx.fillStyle = "#0B1226";
       ctx.fillRect(0, 0, targetW, targetH);
       ctx.drawImage(source, 0, 0, targetW, targetH);
       blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.8));
@@ -212,36 +212,36 @@ const EMPTY_EXPERIENCE = {
 };
 
 const inputCls =
-  "w-full rounded-xl border border-slate-500/30 bg-navy-950/80 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 transition focus:border-gold focus:outline-none";
+  "w-full rounded-xl border border-soft/30 bg-page/80 px-3.5 py-2.5 text-sm text-ink placeholder:text-soft transition focus:border-accent focus:outline-none";
 
-const labelCls = "mb-1.5 block text-xs font-semibold text-slate-300";
+const labelCls = "mb-1.5 block text-xs font-semibold text-soft";
 
 function LangToggle({ lang, setLang }) {
   return (
     <div
       role="group"
       aria-label="Language Switcher"
-      className="flex items-center rounded-xl border border-slate-500/30 bg-navy-900/90 p-1"
+      className="flex items-center rounded-xl border border-soft/30 bg-page/90 p-1"
     >
       <button
         type="button"
         onClick={() => setLang("ar")}
         className={`rounded-lg px-2.5 py-1 text-xs font-bold transition ${
           lang === "ar"
-            ? "bg-gold text-navy-950"
-            : "text-slate-300 hover:text-white"
+            ? "bg-accent text-onaccent"
+            : "text-soft hover:text-ink"
         }`}
       >
         عربي
       </button>
-      <span className="px-0.5 text-slate-500">|</span>
+      <span className="px-0.5 text-soft">|</span>
       <button
         type="button"
         onClick={() => setLang("en")}
         className={`rounded-lg px-2.5 py-1 font-mono text-xs font-bold transition ${
           lang === "en"
-            ? "bg-gold text-navy-950"
-            : "text-slate-300 hover:text-white"
+            ? "bg-accent text-onaccent"
+            : "text-soft hover:text-ink"
         }`}
       >
         EN
@@ -643,49 +643,49 @@ export default function AdminClient({ initialAuthenticated }) {
     return (
       <div
         dir={isRtl ? "rtl" : "ltr"}
-        className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-navy-950 bg-artboard-dark bg-grid-pattern px-4 py-12 text-white"
+        className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-page bg-artboard-dark bg-grid-pattern px-4 py-12 text-ink"
       >
         <div className="absolute end-5 top-5 flex items-center gap-2.5">
           <LangToggle lang={lang} setLang={setLang} />
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-500/30 bg-navy-900/80 px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-gold hover:text-gold"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-soft/30 bg-page/80 px-3 py-1.5 text-xs font-semibold text-soft transition hover:border-accent hover:text-accent"
           >
             <ExternalLink className="h-3.5 w-3.5" />
             <span>{t.backToSite}</span>
           </Link>
         </div>
 
-        <div className="glass-panel-strong relative w-full max-w-md overflow-hidden rounded-3xl border border-gold/35 shadow-2xl">
+        <div className="glass-panel-strong relative w-full max-w-md overflow-hidden rounded-3xl border border-accent/35 shadow-2xl">
           {/* Code window header */}
           <div
             dir="ltr"
-            className="flex items-center justify-between border-b border-slate-400/15 bg-navy-950/90 px-4 py-2.5"
+            className="flex items-center justify-between border-b border-soft/15 bg-page/90 px-4 py-2.5"
           >
             <div className="flex items-center gap-2">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F56]" />
-              <span className="h-2.5 w-2.5 rounded-full bg-[#FFBD2E]" />
-              <span className="h-2.5 w-2.5 rounded-full bg-[#27C93F]" />
-              <span className="ml-2 font-mono text-[11px] text-slate-400">
+              <span className="h-2.5 w-2.5 rounded-full bg-[#8B95B0]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#D9A94A]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#D9A94A]" />
+              <span className="ml-2 font-mono text-[11px] text-soft">
                 admin_auth.secure
               </span>
             </div>
-            <Lock className="h-3.5 w-3.5 text-gold" />
+            <Lock className="h-3.5 w-3.5 text-accent" />
           </div>
 
           <div className="p-7 sm:p-8">
-            <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl border border-gold/45 bg-gold/10 text-gold shadow-glow-gold">
+            <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl border border-accent/45 bg-accent/10 text-accent shadow-glow-accent">
               <ShieldCheck className="h-7 w-7" />
             </div>
 
             <div className="text-center">
-              <span className="inline-block rounded-full border border-gold/35 bg-gold/10 px-3 py-0.5 text-[11px] font-bold text-gold">
+              <span className="inline-block rounded-full border border-accent/35 bg-accent/10 px-3 py-0.5 text-[11px] font-bold text-accent">
                 {t.badge}
               </span>
-              <h1 className="mt-3 font-display text-2xl font-extrabold text-white">
+              <h1 className="mt-3 font-display text-2xl font-extrabold text-ink">
                 {t.loginTitle}
               </h1>
-              <p className="mt-2 text-xs leading-relaxed text-slate-400">
+              <p className="mt-2 text-xs leading-relaxed text-soft">
                 {t.loginSubtitle}
               </p>
             </div>
@@ -710,7 +710,7 @@ export default function AdminClient({ initialAuthenticated }) {
                     type="button"
                     onClick={() => setShowPassword((v) => !v)}
                     aria-label="Toggle password visibility"
-                    className="absolute end-3 top-1/2 -translate-y-1/2 text-slate-400 transition hover:text-gold"
+                    className="absolute end-3 top-1/2 -translate-y-1/2 text-soft transition hover:text-accent"
                   >
                     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
@@ -720,7 +720,7 @@ export default function AdminClient({ initialAuthenticated }) {
               {loginError ? (
                 <p
                   role="alert"
-                  className="flex items-center gap-2 rounded-xl border border-red-500/35 bg-red-500/10 px-3 py-2 text-xs font-semibold text-red-300"
+                  className="flex items-center gap-2 rounded-xl border border-accent/35 bg-accent/10 px-3 py-2 text-xs font-semibold text-accent"
                 >
                   <AlertCircle className="h-4 w-4 shrink-0" />
                   <span>{loginError}</span>
@@ -730,7 +730,7 @@ export default function AdminClient({ initialAuthenticated }) {
               <button
                 type="submit"
                 disabled={loginLoading}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-gold-rich via-gold to-gold-soft px-5 py-3 text-sm font-bold text-navy-950 shadow-glow-gold transition hover:brightness-105 disabled:opacity-60"
+                className="flex w-full items-center justify-center gap-2 rounded-xl accent px-5 py-3 text-sm font-bold text-onaccent shadow-glow-accent transition hover:brightness-105 disabled:opacity-60"
               >
                 <Lock className="h-4 w-4" />
                 <span>{loginLoading ? t.loggingIn : t.loginButton}</span>
@@ -766,18 +766,18 @@ export default function AdminClient({ initialAuthenticated }) {
   return (
     <div
       dir={isRtl ? "rtl" : "ltr"}
-      className="min-h-screen bg-navy-950 bg-artboard-dark text-white"
+      className="min-h-screen bg-page bg-artboard-dark text-ink"
     >
       {/* Top Sticky Admin Bar */}
-      <header className="sticky top-0 z-40 border-b border-slate-500/20 bg-navy-950/90 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-soft/20 bg-page/90 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-gold/45 bg-navy-900 text-gold">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-accent/45 bg-page text-accent">
               <Code2 className="h-5 w-5" />
             </span>
             <div className="leading-tight">
-              <p className="font-display text-sm font-extrabold text-white">{t.brand}</p>
-              <span className="font-mono text-[10px] font-bold uppercase text-gold">
+              <p className="font-display text-sm font-extrabold text-ink">{t.brand}</p>
+              <span className="font-mono text-[10px] font-bold uppercase text-accent">
                 {t.badge}
               </span>
             </div>
@@ -789,7 +789,7 @@ export default function AdminClient({ initialAuthenticated }) {
             <Link
               href="/"
               target="_blank"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-500/30 bg-navy-900 px-3 py-2 text-xs font-semibold text-slate-200 transition hover:border-electric hover:text-white"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-soft/30 bg-page px-3 py-2 text-xs font-semibold text-soft transition hover:border-accent hover:text-ink"
             >
               <ExternalLink className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">{t.viewSite}</span>
@@ -801,21 +801,21 @@ export default function AdminClient({ initialAuthenticated }) {
               disabled={saving || !draft}
               className={`relative inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition ${
                 dirty
-                  ? "bg-gradient-to-r from-gold-rich via-gold to-gold-soft text-navy-950 shadow-glow-gold"
-                  : "border border-gold/40 bg-gold/15 text-gold hover:bg-gold hover:text-navy-950"
+                  ? "accent text-onaccent shadow-glow-accent"
+                  : "border border-accent/40 bg-accent/15 text-accent hover:bg-accent hover:text-onaccent"
               }`}
             >
               <Save className="h-3.5 w-3.5" />
               <span>{saving ? t.saving : t.saveAll}</span>
               {dirty ? (
-                <span className="h-2 w-2 rounded-full bg-red-600" title={t.unsaved} />
+                <span className="h-2 w-2 rounded-full bg-accent" title={t.unsaved} />
               ) : null}
             </button>
 
             <button
               type="button"
               onClick={handleLogout}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-red-500/35 bg-red-500/10 px-3 py-2 text-xs font-bold text-red-300 transition hover:bg-red-500 hover:text-white"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-accent/35 bg-accent/10 px-3 py-2 text-xs font-bold text-accent transition hover:bg-accent hover:text-ink"
             >
               <LogOut className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">{t.logout}</span>
@@ -830,14 +830,14 @@ export default function AdminClient({ initialAuthenticated }) {
           role="status"
           className={`fixed bottom-6 left-1/2 z-50 flex max-w-[92vw] -translate-x-1/2 items-center gap-2.5 rounded-2xl border px-4 py-3 text-xs font-bold shadow-2xl backdrop-blur-xl animate-zoom-in ${
             notice.type === "err"
-              ? "border-red-500/50 bg-red-950/95 text-red-200"
-              : "border-gold/50 bg-navy-900/95 text-white"
+              ? "border-accent/50 bg-accent/95 text-accent"
+              : "border-accent/50 bg-page/95 text-ink"
           }`}
         >
           {notice.type === "err" ? (
-            <AlertCircle className="h-4 w-4 text-red-400" />
+            <AlertCircle className="h-4 w-4 text-accent" />
           ) : (
-            <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+            <CheckCircle2 className="h-4 w-4 text-accent" />
           )}
           <span>{notice.text}</span>
         </div>
@@ -857,8 +857,8 @@ export default function AdminClient({ initialAuthenticated }) {
                   onClick={() => setActiveTab(tab.id)}
                   className={`flex shrink-0 items-center gap-2 rounded-xl px-3 py-2 text-xs font-bold transition-colors duration-150 sm:gap-2.5 sm:px-3.5 sm:py-2.5 sm:text-sm ${
                     active
-                      ? "bg-gradient-to-r from-gold-rich to-gold text-navy-950 shadow-glow-gold"
-                      : "bg-transparent text-slate-300 hover:bg-white/5 hover:text-white"
+                      ? "accent text-onaccent shadow-glow-accent"
+                      : "bg-transparent text-soft hover:bg-white/5 hover:text-ink"
                   }`}
                 >
                   <Icon className="h-4 w-4 shrink-0" />
@@ -872,7 +872,7 @@ export default function AdminClient({ initialAuthenticated }) {
         {/* Main Content Area */}
         <main className="lg:col-span-9">
           {loadingData || !draft ? (
-            <div className="glass-panel flex h-64 items-center justify-center rounded-2xl text-sm text-slate-300">
+            <div className="glass-panel flex h-64 items-center justify-center rounded-2xl text-sm text-soft">
               {t.loadingData}
             </div>
           ) : null}
@@ -881,10 +881,10 @@ export default function AdminClient({ initialAuthenticated }) {
           {draft && activeTab === "overview" ? (
             <div className="space-y-6">
               <div className="glass-panel rounded-2xl p-6">
-                <h1 className="font-display text-2xl font-extrabold text-white">
+                <h1 className="font-display text-2xl font-extrabold text-ink">
                   {t.overview.title}
                 </h1>
-                <p className="mt-2 text-sm text-slate-300">{t.overview.subtitle}</p>
+                <p className="mt-2 text-sm text-soft">{t.overview.subtitle}</p>
 
                 <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-7">
                   {[
@@ -900,20 +900,20 @@ export default function AdminClient({ initialAuthenticated }) {
                       key={stat.label}
                       type="button"
                       onClick={() => setActiveTab(stat.tab)}
-                      className="rounded-2xl border border-slate-500/20 bg-navy-950/70 p-4 text-center transition hover:border-gold/60"
+                      className="rounded-2xl border border-soft/20 bg-page/70 p-4 text-center transition hover:border-accent/60"
                     >
-                      <p className="font-display text-3xl font-extrabold text-gold">{stat.val}</p>
-                      <p className="mt-1 text-xs font-medium text-slate-300">{stat.label}</p>
+                      <p className="font-display text-3xl font-extrabold text-accent">{stat.val}</p>
+                      <p className="mt-1 text-xs font-medium text-soft">{stat.label}</p>
                     </button>
                   ))}
                 </div>
               </div>
 
-              <div className="glass-panel flex items-start gap-3.5 rounded-2xl border-gold/30 p-5">
-                <ShieldCheck className="mt-0.5 h-6 w-6 shrink-0 text-gold" />
+              <div className="glass-panel flex items-start gap-3.5 rounded-2xl border-accent/30 p-5">
+                <ShieldCheck className="mt-0.5 h-6 w-6 shrink-0 text-accent" />
                 <div>
-                  <h2 className="text-sm font-bold text-gold">{t.overview.tipTitle}</h2>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-300">
+                  <h2 className="text-sm font-bold text-accent">{t.overview.tipTitle}</h2>
+                  <p className="mt-1 text-xs leading-relaxed text-soft">
                     {t.overview.tipBody}
                   </p>
                 </div>
@@ -924,7 +924,7 @@ export default function AdminClient({ initialAuthenticated }) {
           {/* ---------------- MY DATA TAB ---------------- */}
           {draft && activeTab === "profile" ? (
             <div className="glass-panel space-y-6 rounded-2xl p-6">
-              <h2 className="font-display text-xl font-bold text-white">{t.profile.title}</h2>
+              <h2 className="font-display text-xl font-bold text-ink">{t.profile.title}</h2>
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label className={labelCls}>{t.profile.nameAr}</label>
@@ -1061,8 +1061,8 @@ export default function AdminClient({ initialAuthenticated }) {
                 </div>
               </div>
 
-              <div className="border-t border-slate-500/20 pt-5">
-                <h3 className="mb-4 text-sm font-bold text-gold">{t.profile.socialsTitle}</h3>
+              <div className="border-t border-soft/20 pt-5">
+                <h3 className="mb-4 text-sm font-bold text-accent">{t.profile.socialsTitle}</h3>
                 <div className="grid gap-4 sm:grid-cols-2">
                   {["github", "linkedin", "instagram", "x", "snapchat"].map((key) => (
                     <div key={key}>
@@ -1094,13 +1094,13 @@ export default function AdminClient({ initialAuthenticated }) {
           {/* ---------------- PHOTO TAB ---------------- */}
           {draft && activeTab === "photo" ? (
             <div className="glass-panel rounded-2xl p-6 sm:p-8">
-              <h2 className="font-display text-xl font-bold text-white">{t.photo.title}</h2>
-              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-300">
+              <h2 className="font-display text-xl font-bold text-ink">{t.photo.title}</h2>
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-soft">
                 {t.photo.subtitle}
               </p>
 
               <div className="mt-8 flex flex-col items-center gap-6 sm:flex-row">
-                <div className="relative h-44 w-44 shrink-0 overflow-hidden rounded-full border-[3.5px] border-gold p-1.5 shadow-glow-gold">
+                <div className="relative h-44 w-44 shrink-0 overflow-hidden rounded-full border-[3.5px] border-accent p-1.5 shadow-glow-accent">
                   <img
                     src={draft.siteConfig.profileImage}
                     alt={t.photo.currentLabel}
@@ -1108,8 +1108,8 @@ export default function AdminClient({ initialAuthenticated }) {
                   />
                 </div>
                 <div className="space-y-3 text-center sm:text-start">
-                  <p className="text-xs font-medium text-slate-400">{t.photo.currentLabel}</p>
-                  <p dir="ltr" className="font-mono text-xs text-electric-cyan">
+                  <p className="text-xs font-medium text-soft">{t.photo.currentLabel}</p>
+                  <p dir="ltr" className="font-mono text-xs text-accent">
                     public/profile.jpg
                   </p>
                   <input
@@ -1123,7 +1123,7 @@ export default function AdminClient({ initialAuthenticated }) {
                     type="button"
                     disabled={uploadingPhoto}
                     onClick={() => profileFileRef.current?.click()}
-                    className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-gold-rich via-gold to-gold-soft px-5 py-3 text-sm font-bold text-navy-950 shadow-glow-gold transition hover:brightness-105 disabled:opacity-60"
+                    className="inline-flex items-center gap-2 rounded-xl accent px-5 py-3 text-sm font-bold text-onaccent shadow-glow-accent transition hover:brightness-105 disabled:opacity-60"
                   >
                     <Upload className="h-4 w-4" />
                     <span>{uploadingPhoto ? t.photo.uploading : t.photo.uploadBtn}</span>
@@ -1137,11 +1137,11 @@ export default function AdminClient({ initialAuthenticated }) {
           {draft && activeTab === "projects" ? (
             <div className="space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <h2 className="font-display text-xl font-bold text-white">{t.projects.title}</h2>
+                <h2 className="font-display text-xl font-bold text-ink">{t.projects.title}</h2>
                 <button
                   type="button"
                   onClick={openNewProject}
-                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-gold-rich to-gold px-4 py-2.5 text-xs font-bold text-navy-950 shadow-glow-gold"
+                  className="inline-flex items-center gap-2 rounded-xl accent px-4 py-2.5 text-xs font-bold text-onaccent shadow-glow-accent"
                 >
                   <Plus className="h-4 w-4" />
                   <span>{t.projects.addBtn}</span>
@@ -1151,9 +1151,9 @@ export default function AdminClient({ initialAuthenticated }) {
               {editingProject ? (
                 <form
                   onSubmit={applyProjectEdit}
-                  className="glass-panel-strong space-y-4 rounded-2xl border-gold/40 p-6"
+                  className="glass-panel-strong space-y-4 rounded-2xl border-accent/40 p-6"
                 >
-                  <h3 className="font-display text-lg font-bold text-gold">
+                  <h3 className="font-display text-lg font-bold text-accent">
                     {draft.projects.some((p) => p.id === editingProject.id)
                       ? t.projects.editProjectTitle
                       : t.projects.newProjectTitle}
@@ -1202,10 +1202,10 @@ export default function AdminClient({ initialAuthenticated }) {
                     </div>
                     <div className="sm:col-span-2">
                       <div className="mb-2">
-                        <label className="block text-xs font-semibold text-slate-200">
+                        <label className="block text-xs font-semibold text-soft">
                           {t.projects.galleryTitle}
                         </label>
-                        <p className="mt-1 text-[11px] leading-relaxed text-slate-400">
+                        <p className="mt-1 text-[11px] leading-relaxed text-soft">
                           {t.projects.galleryHint}
                         </p>
                       </div>
@@ -1224,21 +1224,21 @@ export default function AdminClient({ initialAuthenticated }) {
                               key={`project-slot-${slotIdx}`}
                               className={`flex flex-col rounded-2xl border p-3 transition ${
                                 slotError
-                                  ? "border-red-500/60 bg-red-500/5"
+                                  ? "border-accent/60 bg-accent/5"
                                   : isCover
-                                    ? "border-gold/45 bg-gold/5"
-                                    : "border-slate-500/30 bg-navy-950/60"
+                                    ? "border-accent/45 bg-accent/5"
+                                    : "border-soft/30 bg-page/60"
                               }`}
                             >
                               <div className="mb-2.5 flex items-center justify-between gap-2">
-                                <span className="text-xs font-bold text-slate-200">
+                                <span className="text-xs font-bold text-soft">
                                   {slotTitle}
                                 </span>
                                 <span
                                   className={`rounded-md px-2 py-0.5 text-[10px] font-bold ${
                                     isCover
-                                      ? "bg-gold/20 text-gold"
-                                      : "bg-slate-700/70 text-slate-300"
+                                      ? "bg-accent/20 text-accent"
+                                      : "bg-soft/70 text-soft"
                                   }`}
                                 >
                                   {isCover ? t.projects.coverBadge : t.projects.optionalBadge}
@@ -1257,7 +1257,7 @@ export default function AdminClient({ initialAuthenticated }) {
 
                               {slotUrl ? (
                                 <div className="space-y-2.5">
-                                  <div className="relative h-36 w-full overflow-hidden rounded-xl border border-white/10 bg-navy-900">
+                                  <div className="relative h-36 w-full overflow-hidden rounded-xl border border-soft/10 bg-page">
                                     <img
                                       src={slotUrl}
                                       alt={slotTitle}
@@ -1269,12 +1269,12 @@ export default function AdminClient({ initialAuthenticated }) {
                                       onClick={() => handleRemoveProjectSlot(slotIdx)}
                                       aria-label={`${t.projects.removeImage} ${slotTitle}`}
                                       title={t.projects.removeImage}
-                                      className="absolute end-2 top-2 flex h-8 w-8 items-center justify-center rounded-full border border-white/25 bg-navy-950/85 text-white backdrop-blur-md transition hover:border-red-400 hover:bg-red-500"
+                                      className="absolute end-2 top-2 flex h-8 w-8 items-center justify-center rounded-full border border-soft/25 bg-page/85 text-ink backdrop-blur-md transition hover:border-accent hover:bg-accent"
                                     >
                                       <X className="h-4 w-4" />
                                     </button>
                                     {isUploading ? (
-                                      <div className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 bg-navy-950/75 text-xs font-semibold text-gold backdrop-blur-sm">
+                                      <div className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 bg-page/75 text-xs font-semibold text-accent backdrop-blur-sm">
                                         <Loader2 className="h-6 w-6 animate-spin" />
                                         <span>{t.projects.uploadingSlot}</span>
                                       </div>
@@ -1285,7 +1285,7 @@ export default function AdminClient({ initialAuthenticated }) {
                                       type="button"
                                       disabled={isUploading}
                                       onClick={() => projectSlotRefs.current[slotIdx]?.click()}
-                                      className="inline-flex min-h-[40px] flex-1 touch-manipulation items-center justify-center gap-1.5 rounded-xl border border-gold/45 bg-gold/15 px-3 py-2 text-xs font-bold text-gold transition hover:bg-gold hover:text-navy-950 disabled:opacity-60"
+                                      className="inline-flex min-h-[40px] flex-1 touch-manipulation items-center justify-center gap-1.5 rounded-xl border border-accent/45 bg-accent/15 px-3 py-2 text-xs font-bold text-accent transition hover:bg-accent hover:text-onaccent disabled:opacity-60"
                                     >
                                       <RefreshCw className="h-3.5 w-3.5" />
                                       <span>{t.projects.replaceImage}</span>
@@ -1294,7 +1294,7 @@ export default function AdminClient({ initialAuthenticated }) {
                                       type="button"
                                       disabled={isUploading}
                                       onClick={() => handleRemoveProjectSlot(slotIdx)}
-                                      className="inline-flex min-h-[40px] touch-manipulation items-center justify-center gap-1 rounded-xl border border-red-400/35 bg-red-500/10 px-3 py-2 text-xs font-bold text-red-300 transition hover:bg-red-500 hover:text-white disabled:opacity-60"
+                                      className="inline-flex min-h-[40px] touch-manipulation items-center justify-center gap-1 rounded-xl border border-accent/35 bg-accent/10 px-3 py-2 text-xs font-bold text-accent transition hover:bg-accent hover:text-ink disabled:opacity-60"
                                     >
                                       <Trash2 className="h-3.5 w-3.5" />
                                       <span>{t.projects.removeImage}</span>
@@ -1306,24 +1306,24 @@ export default function AdminClient({ initialAuthenticated }) {
                                   type="button"
                                   disabled={isUploading}
                                   onClick={() => projectSlotRefs.current[slotIdx]?.click()}
-                                  className="flex min-h-[144px] w-full touch-manipulation flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-slate-500/40 bg-navy-900/60 px-3 py-5 text-center transition hover:border-gold/65 hover:bg-gold/10 active:scale-[0.99] disabled:opacity-70"
+                                  className="flex min-h-[144px] w-full touch-manipulation flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-soft/40 bg-page/60 px-3 py-5 text-center transition hover:border-accent/65 hover:bg-accent/10 active:scale-[0.99] disabled:opacity-70"
                                 >
                                   {isUploading ? (
                                     <>
-                                      <Loader2 className="h-7 w-7 animate-spin text-gold" />
-                                      <span className="text-xs font-semibold text-gold">
+                                      <Loader2 className="h-7 w-7 animate-spin text-accent" />
+                                      <span className="text-xs font-semibold text-accent">
                                         {t.projects.uploadingSlot}
                                       </span>
                                     </>
                                   ) : (
                                     <>
-                                      <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gold/15 text-gold">
+                                      <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent/15 text-accent">
                                         <ImagePlus className="h-5 w-5" />
                                       </span>
-                                      <span className="text-xs font-semibold leading-snug text-slate-200">
+                                      <span className="text-xs font-semibold leading-snug text-soft">
                                         {t.projects.tapToUpload}
                                       </span>
-                                      <span className="inline-flex items-center gap-1 text-[10px] font-medium text-slate-400">
+                                      <span className="inline-flex items-center gap-1 text-[10px] font-medium text-soft">
                                         <Upload className="h-3 w-3" />
                                         <span>JPG / PNG / WebP</span>
                                       </span>
@@ -1335,7 +1335,7 @@ export default function AdminClient({ initialAuthenticated }) {
                               {slotError ? (
                                 <p
                                   role="alert"
-                                  className="mt-2 flex items-start gap-1.5 text-[11px] font-semibold text-red-300"
+                                  className="mt-2 flex items-start gap-1.5 text-[11px] font-semibold text-accent"
                                 >
                                   <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                                   <span>{slotError}</span>
@@ -1426,14 +1426,14 @@ export default function AdminClient({ initialAuthenticated }) {
                     <button
                       type="submit"
                       disabled={uploadingSlots.some(Boolean)}
-                      className="rounded-xl bg-gold px-5 py-2.5 text-xs font-bold text-navy-950 disabled:opacity-60"
+                      className="rounded-xl bg-accent px-5 py-2.5 text-xs font-bold text-onaccent disabled:opacity-60"
                     >
                       {t.projects.saveItem}
                     </button>
                     <button
                       type="button"
                       onClick={() => setEditingProject(null)}
-                      className="rounded-xl border border-slate-500/35 px-5 py-2.5 text-xs font-semibold text-slate-300"
+                      className="rounded-xl border border-soft/35 px-5 py-2.5 text-xs font-semibold text-soft"
                     >
                       {t.projects.cancel}
                     </button>
@@ -1453,20 +1453,20 @@ export default function AdminClient({ initialAuthenticated }) {
                       className="h-24 w-24 shrink-0 rounded-xl object-cover"
                     />
                     <div className="flex min-w-0 flex-1 flex-col">
-                      <span className="w-fit rounded bg-gold/15 px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-gold">
+                      <span className="w-fit rounded bg-accent/15 px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-accent">
                         {p.category}
                       </span>
-                      <h3 className="mt-1 truncate text-sm font-bold text-white">
+                      <h3 className="mt-1 truncate text-sm font-bold text-ink">
                         {p.title[lang]}
                       </h3>
-                      <p className="mt-0.5 line-clamp-2 text-xs text-slate-400">
+                      <p className="mt-0.5 line-clamp-2 text-xs text-soft">
                         {p.shortDesc[lang]}
                       </p>
                       <div className="mt-auto flex gap-2 pt-2">
                         <button
                           type="button"
                           onClick={() => openEditProject(p)}
-                          className="inline-flex items-center gap-1 rounded-lg bg-electric/20 px-2.5 py-1 text-[11px] font-bold text-electric-bright hover:bg-electric hover:text-white"
+                          className="inline-flex items-center gap-1 rounded-lg bg-accent/20 px-2.5 py-1 text-[11px] font-bold text-accent hover:bg-accent hover:text-ink"
                         >
                           <Edit3 className="h-3 w-3" />
                           {t.projects.editBtn}
@@ -1474,7 +1474,7 @@ export default function AdminClient({ initialAuthenticated }) {
                         <button
                           type="button"
                           onClick={() => deleteProject(p.id)}
-                          className="inline-flex items-center gap-1 rounded-lg bg-red-500/15 px-2.5 py-1 text-[11px] font-bold text-red-300 hover:bg-red-500 hover:text-white"
+                          className="inline-flex items-center gap-1 rounded-lg bg-accent/15 px-2.5 py-1 text-[11px] font-bold text-accent hover:bg-accent hover:text-ink"
                         >
                           <Trash2 className="h-3 w-3" />
                           {t.projects.deleteBtn}
@@ -1526,13 +1526,13 @@ export default function AdminClient({ initialAuthenticated }) {
           {draft && activeTab === "experience" ? (
             <div className="space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <h2 className="font-display text-xl font-bold text-white">
+                <h2 className="font-display text-xl font-bold text-ink">
                   {t.experience.title}
                 </h2>
                 <button
                   type="button"
                   onClick={() => setShowNewExp((v) => !v)}
-                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-gold-rich to-gold px-4 py-2.5 text-xs font-bold text-navy-950"
+                  className="inline-flex items-center gap-2 rounded-xl accent px-4 py-2.5 text-xs font-bold text-onaccent"
                 >
                   <Plus className="h-4 w-4" />
                   <span>{t.experience.addBtn}</span>
@@ -1542,7 +1542,7 @@ export default function AdminClient({ initialAuthenticated }) {
               {showNewExp ? (
                 <form
                   onSubmit={addExperience}
-                  className="glass-panel-strong space-y-4 rounded-2xl border-gold/40 p-6"
+                  className="glass-panel-strong space-y-4 rounded-2xl border-accent/40 p-6"
                 >
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div>
@@ -1646,14 +1646,14 @@ export default function AdminClient({ initialAuthenticated }) {
                   <div className="flex gap-2.5">
                     <button
                       type="submit"
-                      className="rounded-xl bg-gold px-5 py-2.5 text-xs font-bold text-navy-950"
+                      className="rounded-xl bg-accent px-5 py-2.5 text-xs font-bold text-onaccent"
                     >
                       {t.experience.saveItem}
                     </button>
                     <button
                       type="button"
                       onClick={() => setShowNewExp(false)}
-                      className="rounded-xl border border-slate-500/35 px-5 py-2.5 text-xs text-slate-300"
+                      className="rounded-xl border border-soft/35 px-5 py-2.5 text-xs text-soft"
                     >
                       {t.experience.cancel}
                     </button>
@@ -1666,24 +1666,24 @@ export default function AdminClient({ initialAuthenticated }) {
                   <div key={exp.id} className="glass-panel rounded-2xl p-5">
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div>
-                        <span className="rounded-full bg-gold/15 px-2.5 py-0.5 font-mono text-[11px] font-bold text-gold">
+                        <span className="rounded-full bg-accent/15 px-2.5 py-0.5 font-mono text-[11px] font-bold text-accent">
                           {exp.date[lang]}
                         </span>
-                        <h3 className="mt-2 font-display text-base font-bold text-white">
+                        <h3 className="mt-2 font-display text-base font-bold text-ink">
                           {exp.role[lang]}
                         </h3>
-                        <p className="text-xs text-electric-bright">{exp.company[lang]}</p>
+                        <p className="text-xs text-accent">{exp.company[lang]}</p>
                       </div>
                       <button
                         type="button"
                         onClick={() => mutateDraft((d) => { d.experiences.splice(idx, 1); })}
-                        className="inline-flex items-center gap-1 rounded-lg bg-red-500/15 px-3 py-1.5 text-xs font-bold text-red-300 hover:bg-red-500 hover:text-white"
+                        className="inline-flex items-center gap-1 rounded-lg bg-accent/15 px-3 py-1.5 text-xs font-bold text-accent hover:bg-accent hover:text-ink"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                         <span>{t.experience.deleteBtn}</span>
                       </button>
                     </div>
-                    <p className="mt-3 text-xs leading-relaxed text-slate-300">
+                    <p className="mt-3 text-xs leading-relaxed text-soft">
                       {exp.description[lang]}
                     </p>
                   </div>
@@ -1695,7 +1695,7 @@ export default function AdminClient({ initialAuthenticated }) {
           {/* ---------------- AMBITIONS TAB ---------------- */}
           {draft && activeTab === "ambitions" ? (
             <div className="space-y-5">
-              <h2 className="font-display text-xl font-bold text-white">{t.ambitions.title}</h2>
+              <h2 className="font-display text-xl font-bold text-ink">{t.ambitions.title}</h2>
               {draft.ambitions.map((goal, idx) => (
                 <div key={goal.id} className="glass-panel space-y-4 rounded-2xl p-6">
                   <div className="grid gap-4 sm:grid-cols-3">

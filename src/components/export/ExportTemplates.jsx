@@ -124,7 +124,7 @@ function SectionTitle({ title, isAr, compact = false }) {
       style={{
         display: "table",
         width: "100%",
-        borderBottom: "2px solid #d99b1e",
+        borderBottom: "2px solid #D9A94A",
         paddingBottom: "6px",
         marginTop: compact ? "10px" : "14px",
         marginBottom: compact ? "8px" : "10px",
@@ -143,7 +143,7 @@ function SectionTitle({ title, isAr, compact = false }) {
               width: "8px",
               height: "18px",
               borderRadius: "2px",
-              backgroundColor: "#1d4ed8",
+              backgroundColor: "#D9A94A",
               display: "block",
             }}
           />
@@ -155,7 +155,7 @@ function SectionTitle({ title, isAr, compact = false }) {
             margin: 0,
             fontSize: compact ? "15.5px" : "17px",
             fontWeight: 800,
-            color: "#060d1f",
+            color: "#0B1226",
             letterSpacing: "0px",
             lineHeight: 1.4,
             textAlign: isAr ? "right" : "left",
@@ -176,10 +176,10 @@ function HeaderBanner({ badge, name, title, education, photoSrc, info, lang, isP
     <div
       dir={isAr ? "rtl" : "ltr"}
       style={{
-        background: "linear-gradient(135deg, #060d1f 0%, #0e1c3d 65%, #1d4ed8 100%)",
+        background: "linear-gradient(135deg, #0B1226 0%, #0B1226 65%, #D9A94A 100%)",
         color: "#ffffff",
         padding: isPortfolio ? "32px 36px 26px 36px" : "26px 36px 22px 36px",
-        borderBottom: "5px solid #f5c451",
+        borderBottom: "5px solid #D9A94A",
         width: "100%",
         boxSizing: "border-box",
       }}
@@ -198,9 +198,9 @@ function HeaderBanner({ badge, name, title, education, photoSrc, info, lang, isP
             <div
               style={{
                 display: "inline-block",
-                backgroundColor: "rgba(245, 196, 81, 0.2)",
-                border: "1px solid rgba(245, 196, 81, 0.65)",
-                color: "#fde68a",
+                backgroundColor: "rgba(217, 169, 74, 0.2)",
+                border: "1px solid rgba(217, 169, 74, 0.65)",
+                color: "#D9A94A",
                 fontSize: "11px",
                 fontWeight: 700,
                 padding: "4px 12px",
@@ -229,7 +229,7 @@ function HeaderBanner({ badge, name, title, education, photoSrc, info, lang, isP
                 margin: "6px 0 0 0",
                 fontSize: isPortfolio ? "14px" : "13px",
                 fontWeight: 600,
-                color: "#93c5fd",
+                color: "#D9A94A",
                 lineHeight: 1.5,
               }}
             >
@@ -240,7 +240,7 @@ function HeaderBanner({ badge, name, title, education, photoSrc, info, lang, isP
                 style={{
                   margin: "6px 0 0 0",
                   fontSize: "11.5px",
-                  color: "#e2e8f0",
+                  color: "#8B95B0",
                   lineHeight: 1.55,
                 }}
               >
@@ -252,25 +252,25 @@ function HeaderBanner({ badge, name, title, education, photoSrc, info, lang, isP
               style={{
                 marginTop: "12px",
                 fontSize: "11.5px",
-                color: "#f8fafc",
+                color: "#E9EDF6",
                 lineHeight: 1.7,
               }}
             >
               {info?.location?.[lang] ? (
                 <span style={{ display: "inline-block", marginLeft: isAr ? "16px" : "0px", marginRight: isAr ? "0px" : "16px" }}>
-                  <strong style={{ color: "#fde68a" }}>{labels.location}: </strong>
+                  <strong style={{ color: "#D9A94A" }}>{labels.location}: </strong>
                   {info.location[lang]}
                 </span>
               ) : null}
               {info?.email ? (
                 <span style={{ display: "inline-block", marginLeft: isAr ? "16px" : "0px", marginRight: isAr ? "0px" : "16px" }}>
-                  <strong style={{ color: "#fde68a" }}>{labels.email}: </strong>
+                  <strong style={{ color: "#D9A94A" }}>{labels.email}: </strong>
                   <span dir="ltr">{info.email}</span>
                 </span>
               ) : null}
               {info?.whatsappDisplay ? (
                 <span style={{ display: "inline-block" }}>
-                  <strong style={{ color: "#fde68a" }}>{labels.whatsapp}: </strong>
+                  <strong style={{ color: "#D9A94A" }}>{labels.whatsapp}: </strong>
                   <span dir="ltr">{info.whatsappDisplay}</span>
                 </span>
               ) : null}
@@ -290,9 +290,9 @@ function HeaderBanner({ badge, name, title, education, photoSrc, info, lang, isP
                   width: isPortfolio ? "118px" : "104px",
                   height: isPortfolio ? "118px" : "104px",
                   borderRadius: "18px",
-                  border: "3px solid #f5c451",
+                  border: "3px solid #D9A94A",
                   overflow: "hidden",
-                  backgroundColor: "#0e1c3d",
+                  backgroundColor: "#0B1226",
                   boxShadow: "0 8px 24px rgba(0,0,0,0.35)",
                 }}
               >
@@ -323,8 +323,8 @@ function SkillCategoryCard({ cat, lang }) {
     <div
       dir={isAr ? "rtl" : "ltr"}
       style={{
-        backgroundColor: "#f8fafc",
-        border: "1px solid #cbd5e1",
+        backgroundColor: "#E9EDF6",
+        border: "1px solid #8B95B0",
         borderRadius: "10px",
         padding: "13px 15px",
         boxSizing: "border-box",
@@ -335,7 +335,7 @@ function SkillCategoryCard({ cat, lang }) {
         style={{
           fontSize: "13px",
           fontWeight: 800,
-          color: "#1d4ed8",
+          color: "#D9A94A",
           marginBottom: "11px",
           lineHeight: 1.45,
           textAlign: isAr ? "right" : "left",
@@ -377,7 +377,7 @@ function SkillCategoryCard({ cat, lang }) {
                       fontSize: "11.5px",
                       fontWeight: 600,
                       lineHeight: 1.5,
-                      color: "#1e293b",
+                      color: "#0B1226",
                       paddingBottom: "3px",
                       paddingLeft: isAr ? "8px" : "0px",
                       paddingRight: isAr ? "0px" : "8px",
@@ -398,7 +398,7 @@ function SkillCategoryCard({ cat, lang }) {
                       fontSize: "11.5px",
                       fontWeight: 700,
                       lineHeight: 1.5,
-                      color: "#b45309",
+                      color: "#D9A94A",
                       whiteSpace: "nowrap",
                       paddingBottom: "3px",
                     }}
@@ -415,7 +415,7 @@ function SkillCategoryCard({ cat, lang }) {
                   position: "relative",
                   width: "100%",
                   height: "7px",
-                  backgroundColor: "#e2e8f0",
+                  backgroundColor: "#8B95B0",
                   borderRadius: "999px",
                   overflow: "hidden",
                 }}
@@ -429,8 +429,8 @@ function SkillCategoryCard({ cat, lang }) {
                     left: isAr ? "auto" : "0px",
                     width: `${safeLevel}%`,
                     background: isAr
-                      ? "linear-gradient(270deg, #1d4ed8 0%, #d99b1e 100%)"
-                      : "linear-gradient(90deg, #1d4ed8 0%, #d99b1e 100%)",
+                      ? "linear-gradient(270deg, #D9A94A 0%, #D9A94A 100%)"
+                      : "linear-gradient(90deg, #D9A94A 0%, #D9A94A 100%)",
                     borderRadius: "999px",
                   }}
                 />
@@ -450,14 +450,14 @@ function ExperienceCard({ exp, lang, isAr }) {
     <div
       dir={isAr ? "rtl" : "ltr"}
       style={{
-        backgroundColor: "#f8fafc",
+        backgroundColor: "#E9EDF6",
         borderRadius: "8px",
         padding: "11px 16px",
-        border: "1px solid #e2e8f0",
+        border: "1px solid #8B95B0",
         borderRightWidth: isAr ? "4px" : "1px",
         borderLeftWidth: isAr ? "1px" : "4px",
-        borderRightColor: isAr ? "#d99b1e" : "#e2e8f0",
-        borderLeftColor: isAr ? "#e2e8f0" : "#d99b1e",
+        borderRightColor: isAr ? "#D9A94A" : "#8B95B0",
+        borderLeftColor: isAr ? "#8B95B0" : "#D9A94A",
         boxSizing: "border-box",
         width: "100%",
       }}
@@ -471,7 +471,7 @@ function ExperienceCard({ exp, lang, isAr }) {
               margin: 0,
               fontSize: "13px",
               fontWeight: 800,
-              color: "#060d1f",
+              color: "#0B1226",
               lineHeight: 1.45,
               textAlign: isAr ? "right" : "left",
             }}
@@ -492,8 +492,8 @@ function ExperienceCard({ exp, lang, isAr }) {
                 display: "inline-block",
                 fontSize: "10.5px",
                 fontWeight: 700,
-                color: "#b45309",
-                backgroundColor: "#fef3c7",
+                color: "#D9A94A",
+                backgroundColor: "#D9A94A",
                 padding: "3px 9px",
                 borderRadius: "999px",
                 whiteSpace: "nowrap",
@@ -510,7 +510,7 @@ function ExperienceCard({ exp, lang, isAr }) {
         style={{
           fontSize: "11.5px",
           fontWeight: 700,
-          color: "#1d4ed8",
+          color: "#D9A94A",
           marginTop: "4px",
           lineHeight: 1.45,
           textAlign: isAr ? "right" : "left",
@@ -524,7 +524,7 @@ function ExperienceCard({ exp, lang, isAr }) {
           style={{
             margin: "6px 0 0 0",
             fontSize: "11.5px",
-            color: "#334155",
+            color: "#8B95B0",
             lineHeight: 1.65,
             textAlign: isAr ? "right" : "left",
           }}
@@ -535,7 +535,7 @@ function ExperienceCard({ exp, lang, isAr }) {
 
       {achs.length > 0 ? (
         <div style={{ marginTop: "7px", textAlign: isAr ? "right" : "left" }}>
-          <div style={{ fontSize: "11px", fontWeight: 700, color: "#060d1f", marginBottom: "4px", lineHeight: 1.4 }}>
+          <div style={{ fontSize: "11px", fontWeight: 700, color: "#0B1226", marginBottom: "4px", lineHeight: 1.4 }}>
             {labels.achievements}:
           </div>
           {achs.map((a, i) => (
@@ -553,7 +553,7 @@ function ExperienceCard({ exp, lang, isAr }) {
                     display: "table-cell",
                     width: "14px",
                     verticalAlign: "top",
-                    color: "#059669",
+                    color: "#D9A94A",
                     fontWeight: 800,
                     fontSize: "11px",
                     lineHeight: 1.55,
@@ -566,7 +566,7 @@ function ExperienceCard({ exp, lang, isAr }) {
                     display: "table-cell",
                     verticalAlign: "top",
                     fontSize: "11px",
-                    color: "#334155",
+                    color: "#8B95B0",
                     lineHeight: 1.55,
                     textAlign: isAr ? "right" : "left",
                   }}
@@ -592,10 +592,10 @@ function ProjectCard({ project, lang, isPortfolio = false }) {
     <div
       dir={isAr ? "rtl" : "ltr"}
       style={{
-        border: "1px solid #cbd5e1",
+        border: "1px solid #8B95B0",
         borderRadius: "12px",
         padding: isPortfolio ? "13px" : "11px 14px",
-        backgroundColor: "#f8fafc",
+        backgroundColor: "#E9EDF6",
         boxSizing: "border-box",
         width: "100%",
       }}
@@ -618,8 +618,8 @@ function ProjectCard({ project, lang, isPortfolio = false }) {
                   height: "108px",
                   borderRadius: "8px",
                   overflow: "hidden",
-                  border: "1px solid #cbd5e1",
-                  backgroundColor: "#e2e8f0",
+                  border: "1px solid #8B95B0",
+                  backgroundColor: "#8B95B0",
                 }}
               >
                 <img
@@ -642,7 +642,7 @@ function ProjectCard({ project, lang, isPortfolio = false }) {
                     margin: 0,
                     fontSize: isPortfolio ? "13.5px" : "12.5px",
                     fontWeight: 800,
-                    color: "#060d1f",
+                    color: "#0B1226",
                     lineHeight: 1.45,
                     textAlign: isAr ? "right" : "left",
                   }}
@@ -664,8 +664,8 @@ function ProjectCard({ project, lang, isPortfolio = false }) {
                         display: "inline-block",
                         fontSize: "9.5px",
                         fontWeight: 700,
-                        color: "#1d4ed8",
-                        backgroundColor: "#dbeafe",
+                        color: "#D9A94A",
+                        backgroundColor: "#D9A94A",
                         padding: "2px 8px",
                         borderRadius: "6px",
                         textTransform: "uppercase",
@@ -684,7 +684,7 @@ function ProjectCard({ project, lang, isPortfolio = false }) {
               style={{
                 margin: "6px 0 0 0",
                 fontSize: isPortfolio ? "11.5px" : "11px",
-                color: "#334155",
+                color: "#8B95B0",
                 lineHeight: 1.6,
                 textAlign: isAr ? "right" : "left",
               }}
@@ -703,8 +703,8 @@ function ProjectCard({ project, lang, isPortfolio = false }) {
                       isAr={isAr}
                       gap={10}
                       renderItem={(h) => (
-                        <div style={{ fontSize: "10.5px", color: "#334155", lineHeight: 1.5, textAlign: isAr ? "right" : "left" }}>
-                          <span style={{ color: "#059669", fontWeight: 700 }}>✓ </span>
+                        <div style={{ fontSize: "10.5px", color: "#8B95B0", lineHeight: 1.5, textAlign: isAr ? "right" : "left" }}>
+                          <span style={{ color: "#D9A94A", fontWeight: 700 }}>✓ </span>
                           {h}
                         </div>
                       )}
@@ -719,14 +719,14 @@ function ProjectCard({ project, lang, isPortfolio = false }) {
                 style={{
                   marginTop: "7px",
                   fontSize: "10.5px",
-                  color: "#1d4ed8",
+                  color: "#D9A94A",
                   fontWeight: 700,
                   lineHeight: 1.5,
                   textAlign: isAr ? "right" : "left",
                 }}
               >
                 <span>{labels.tech}: </span>
-                <span dir="ltr" style={{ color: "#475569", fontWeight: 500 }}>
+                <span dir="ltr" style={{ color: "#8B95B0", fontWeight: 500 }}>
                   {project.technologies.join(" • ")}
                 </span>
               </div>
@@ -743,8 +743,8 @@ function CertificateCard({ cert, lang, isAr }) {
     <div
       dir={isAr ? "rtl" : "ltr"}
       style={{
-        backgroundColor: "#f8fafc",
-        border: "1px solid #cbd5e1",
+        backgroundColor: "#E9EDF6",
+        border: "1px solid #8B95B0",
         borderRadius: "10px",
         padding: "11px 13px",
         boxSizing: "border-box",
@@ -759,7 +759,7 @@ function CertificateCard({ cert, lang, isAr }) {
               verticalAlign: "top",
               fontSize: "12px",
               fontWeight: 800,
-              color: "#060d1f",
+              color: "#0B1226",
               lineHeight: 1.45,
               textAlign: isAr ? "right" : "left",
             }}
@@ -778,8 +778,8 @@ function CertificateCard({ cert, lang, isAr }) {
               dir="ltr"
               style={{
                 display: "inline-block",
-                backgroundColor: "#fef3c7",
-                color: "#b45309",
+                backgroundColor: "#D9A94A",
+                color: "#D9A94A",
                 fontSize: "10px",
                 fontWeight: 700,
                 padding: "2px 7px",
@@ -795,7 +795,7 @@ function CertificateCard({ cert, lang, isAr }) {
       <div
         style={{
           fontSize: "11px",
-          color: "#475569",
+          color: "#8B95B0",
           marginTop: "5px",
           lineHeight: 1.5,
           textAlign: isAr ? "right" : "left",
@@ -816,8 +816,8 @@ function TestimonialCard({ tm, lang, isAr }) {
     <div
       dir={isAr ? "rtl" : "ltr"}
       style={{
-        backgroundColor: "#fffbeb",
-        border: "1px solid #f59e0b",
+        backgroundColor: "#D9A94A",
+        border: "1px solid #D9A94A",
         borderRadius: "12px",
         padding: "13px 16px",
         boxSizing: "border-box",
@@ -837,7 +837,7 @@ function TestimonialCard({ tm, lang, isAr }) {
                   height: "38px",
                   borderRadius: "999px",
                   objectFit: "cover",
-                  border: "2px solid #d99b1e",
+                  border: "2px solid #D9A94A",
                   display: "block",
                 }}
               />
@@ -847,8 +847,8 @@ function TestimonialCard({ tm, lang, isAr }) {
                   width: "38px",
                   height: "38px",
                   borderRadius: "999px",
-                  backgroundColor: "#060d1f",
-                  color: "#f5c451",
+                  backgroundColor: "#0B1226",
+                  color: "#D9A94A",
                   textAlign: "center",
                   lineHeight: "38px",
                   fontWeight: 800,
@@ -860,10 +860,10 @@ function TestimonialCard({ tm, lang, isAr }) {
             )}
           </div>
           <div style={{ display: "table-cell", verticalAlign: "middle", textAlign: isAr ? "right" : "left" }}>
-            <div style={{ fontSize: "12.5px", fontWeight: 800, color: "#060d1f", lineHeight: 1.4 }}>
+            <div style={{ fontSize: "12.5px", fontWeight: 800, color: "#0B1226", lineHeight: 1.4 }}>
               {getLocalizedText(tm.name, lang)}
             </div>
-            <div style={{ fontSize: "10.5px", color: "#475569", lineHeight: 1.45 }}>
+            <div style={{ fontSize: "10.5px", color: "#8B95B0", lineHeight: 1.45 }}>
               {getLocalizedText(tm.role, lang)}
             </div>
           </div>
@@ -875,7 +875,7 @@ function TestimonialCard({ tm, lang, isAr }) {
               textAlign: isAr ? "left" : "right",
             }}
           >
-            <span dir="ltr" style={{ color: "#d97706", fontSize: "14px", whiteSpace: "nowrap" }}>
+            <span dir="ltr" style={{ color: "#D9A94A", fontSize: "14px", whiteSpace: "nowrap" }}>
               {stars}
             </span>
           </div>
@@ -886,7 +886,7 @@ function TestimonialCard({ tm, lang, isAr }) {
         style={{
           margin: 0,
           fontSize: "11.5px",
-          color: "#1e293b",
+          color: "#0B1226",
           lineHeight: 1.7,
           textAlign: isAr ? "right" : "left",
         }}
@@ -932,7 +932,7 @@ export function CvExportView({ data, lang }) {
       style={{
         width: `${A4_WIDTH}px`,
         backgroundColor: "#ffffff",
-        color: "#0f172a",
+        color: "#0B1226",
         fontFamily: getFallbackFontFamily(lang),
         letterSpacing: "0px",
         direction: isAr ? "rtl" : "ltr",
@@ -956,7 +956,7 @@ export function CvExportView({ data, lang }) {
       {summary ? (
         <div data-export-block="true" data-export-gap-after="10">
           <SectionTitle title={labels.summary} isAr={isAr} compact />
-          <p style={{ margin: 0, fontSize: "12px", lineHeight: 1.75, color: "#1e293b", textAlign: isAr ? "right" : "left" }}>
+          <p style={{ margin: 0, fontSize: "12px", lineHeight: 1.75, color: "#0B1226", textAlign: isAr ? "right" : "left" }}>
             {summary}
           </p>
         </div>
@@ -982,7 +982,7 @@ export function CvExportView({ data, lang }) {
                       display: "table-cell",
                       width: "18px",
                       verticalAlign: "top",
-                      color: "#059669",
+                      color: "#D9A94A",
                       fontWeight: 800,
                       fontSize: "12px",
                       lineHeight: 1.6,
@@ -995,7 +995,7 @@ export function CvExportView({ data, lang }) {
                       display: "table-cell",
                       verticalAlign: "top",
                       fontSize: "11.5px",
-                      color: "#1e293b",
+                      color: "#0B1226",
                       lineHeight: 1.6,
                       textAlign: isAr ? "right" : "left",
                     }}
@@ -1101,13 +1101,13 @@ export function CvExportView({ data, lang }) {
                 key={i}
                 style={{
                   display: "inline-block",
-                  backgroundColor: "#fef3c7",
-                  border: "1px solid #f59e0b",
+                  backgroundColor: "#D9A94A",
+                  border: "1px solid #D9A94A",
                   borderRadius: "8px",
                   padding: "6px 14px",
                   fontSize: "11.5px",
                   fontWeight: 700,
-                  color: "#78350f",
+                  color: "#8B95B0",
                   lineHeight: 1.4,
                   marginLeft: isAr ? "10px" : "0px",
                   marginRight: isAr ? "0px" : "10px",
@@ -1134,7 +1134,7 @@ function chunkArray(arr, size) {
 
 function ToolGridCard({ tool, lang }) {
   const label = getToolName(tool, lang);
-  const color = tool.color || "#60A5FA";
+  const color = tool.color || "#D9A94A";
   const iconSrc =
     tool.iconType === "image" && tool.imageUrl
       ? normalizeExportImageSrc(tool.imageUrl)
@@ -1146,8 +1146,8 @@ function ToolGridCard({ tool, lang }) {
   return (
     <div
       style={{
-        backgroundColor: "#0b1630",
-        border: "1px solid rgba(148, 163, 184, 0.22)",
+        backgroundColor: "#0B1226",
+        border: "1px solid rgba(139, 149, 176, 0.22)",
         borderRadius: "13px",
         padding: "13px 6px 11px",
         textAlign: "center",
@@ -1163,7 +1163,7 @@ function ToolGridCard({ tool, lang }) {
           height: "42px",
           margin: "0 auto",
           borderRadius: "11px",
-          backgroundColor: "#060d1f",
+          backgroundColor: "#0B1226",
           border: "1px solid rgba(255, 255, 255, 0.16)",
           overflow: "hidden",
           boxSizing: "border-box",
@@ -1232,7 +1232,7 @@ function ToolGridCard({ tool, lang }) {
           fontSize: "10.5px",
           fontWeight: 600,
           lineHeight: 1.3,
-          color: "#e2e8f0",
+          color: "#8B95B0",
           textAlign: "center",
           fontFamily: isPureLatinText(label)
             ? '"JetBrains Mono", "Inter", monospace'
@@ -1255,10 +1255,10 @@ function ToolsMasterGridPanel({ tools, lang, isAr }) {
     <div
       dir={isAr ? "rtl" : "ltr"}
       style={{
-        backgroundColor: "#060d1f",
+        backgroundColor: "#0B1226",
         borderRadius: "14px",
         padding: "12px",
-        border: "1px solid #1e293b",
+        border: "1px solid #0B1226",
         boxSizing: "border-box",
         width: "100%",
       }}
@@ -1353,7 +1353,7 @@ export function PortfolioExportView({ data, lang }) {
       style={{
         width: `${A4_WIDTH}px`,
         backgroundColor: "#ffffff",
-        color: "#0f172a",
+        color: "#0B1226",
         fontFamily: getFallbackFontFamily(lang),
         letterSpacing: "0px",
         direction: isAr ? "rtl" : "ltr",
@@ -1395,19 +1395,19 @@ export function PortfolioExportView({ data, lang }) {
                 <div
                   style={{
                     display: "table-cell",
-                    backgroundColor: "#060d1f",
+                    backgroundColor: "#0B1226",
                     color: "#ffffff",
                     borderRadius: "10px",
                     padding: "11px 8px",
                     textAlign: "center",
-                    borderBottom: "3px solid #f5c451",
+                    borderBottom: "3px solid #D9A94A",
                     verticalAlign: "middle",
                   }}
                 >
-                  <div dir="ltr" style={{ fontSize: "21px", fontWeight: 800, color: "#f5c451", lineHeight: 1.2 }}>
+                  <div dir="ltr" style={{ fontSize: "21px", fontWeight: 800, color: "#D9A94A", lineHeight: 1.2 }}>
                     {st.val}
                   </div>
-                  <div style={{ fontSize: "10.5px", color: "#cbd5e1", marginTop: "3px", lineHeight: 1.35 }}>
+                  <div style={{ fontSize: "10.5px", color: "#8B95B0", marginTop: "3px", lineHeight: 1.35 }}>
                     {st.label}
                   </div>
                 </div>
@@ -1422,7 +1422,7 @@ export function PortfolioExportView({ data, lang }) {
       {about ? (
         <div data-export-block="true" data-export-gap-after="12">
           <SectionTitle title={labels.portfolioIntro} isAr={isAr} />
-          <p style={{ margin: 0, fontSize: "12.5px", lineHeight: 1.8, color: "#1e293b", textAlign: isAr ? "right" : "left" }}>
+          <p style={{ margin: 0, fontSize: "12.5px", lineHeight: 1.8, color: "#0B1226", textAlign: isAr ? "right" : "left" }}>
             {about}
           </p>
         </div>
@@ -1528,11 +1528,11 @@ export function PortfolioExportView({ data, lang }) {
         <SectionTitle title={labels.contact} isAr={isAr} />
         <div
           style={{
-            backgroundColor: "#060d1f",
+            backgroundColor: "#0B1226",
             color: "#ffffff",
             borderRadius: "14px",
             padding: "18px 22px",
-            borderTop: "4px solid #f5c451",
+            borderTop: "4px solid #D9A94A",
           }}
         >
           {chunkPairs(contactItems).map((pair, rowIdx) => (
@@ -1543,7 +1543,7 @@ export function PortfolioExportView({ data, lang }) {
                 gap={20}
                 renderItem={(item) => (
                   <div style={{ textAlign: isAr ? "right" : "left", fontSize: "12px", lineHeight: 1.55 }}>
-                    <div style={{ color: "#fde68a", fontSize: "10.5px", fontWeight: 700 }}>
+                    <div style={{ color: "#D9A94A", fontSize: "10.5px", fontWeight: 700 }}>
                       {item.label}
                     </div>
                     <div

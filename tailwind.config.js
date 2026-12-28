@@ -9,24 +9,14 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        navy: {
-          950: "#030712",
-          900: "#060D1F",
-          850: "#09132B",
-          800: "#0E1C3D",
-          700: "#152852",
-        },
-        electric: {
-          DEFAULT: "#3B82F6",
-          bright: "#60A5FA",
-          cyan: "#22D3EE",
-          deep: "#1D4ED8",
-        },
-        gold: {
-          DEFAULT: "#F5C451",
-          soft: "#FDE68A",
-          rich: "#D99B1E",
-        },
+        bg: "rgb(var(--c-bg-rgb) / <alpha-value>)",
+        page: "rgb(var(--c-bg-rgb) / <alpha-value>)",
+        accent: "rgb(var(--c-accent-rgb) / <alpha-value>)",
+        body: "rgb(var(--c-text-rgb) / <alpha-value>)",
+        ink: "rgb(var(--c-text-rgb) / <alpha-value>)",
+        muted: "rgb(var(--c-muted-rgb) / <alpha-value>)",
+        soft: "rgb(var(--c-muted-rgb) / <alpha-value>)",
+        onaccent: "rgb(var(--c-onaccent-rgb) / <alpha-value>)",
       },
       fontFamily: {
         ar: ["var(--font-ibm-arabic)", "var(--font-tajawal)", "var(--font-cairo)", "sans-serif"],
@@ -36,9 +26,8 @@ module.exports = {
         mono: ["var(--font-jetbrains-mono)", "monospace"],
       },
       boxShadow: {
-        glass: "0 12px 40px -12px rgba(3, 7, 18, 0.55)",
-        "glow-blue": "0 0 32px -6px rgba(59, 130, 246, 0.55)",
-        "glow-gold": "0 0 40px -6px rgba(245, 196, 81, 0.45)",
+        glass: "0 12px 40px -12px rgba(0, 0, 0, 0.55)",
+        "glow-accent": "0 0 40px -6px rgba(0, 0, 0, 0.45)",
       },
       keyframes: {
         float: {

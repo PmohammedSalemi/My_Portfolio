@@ -22,7 +22,7 @@ export default function ReadingProgress() {
       aria-hidden="true"
     >
       <div
-        className="h-full bg-gradient-to-r from-electric via-electric-cyan to-gold transition-[width] duration-150 ease-out shadow-[0_0_12px_rgba(245,196,81,0.75)]"
+        className="h-full accent transition-[width] duration-150 ease-out shadow-[0_0_12px_rgba(217,169,74,0.75)]"
         style={{ width: `${progress}%` }}
       />
     </div>
