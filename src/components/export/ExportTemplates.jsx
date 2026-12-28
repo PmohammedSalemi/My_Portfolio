@@ -1,7 +1,12 @@
 "use client";
 
 import React from "react";
-import { getLocalizedText, getToolName, isPureLatinText } from "@/lib/toolIcons";
+import {
+  getLocalizedText,
+  getToolIconComponent,
+  getToolName,
+  isPureLatinText,
+} from "@/lib/toolIcons";
 import { normalizeExportImageSrc } from "@/lib/portfolioDefaults";
 
 export const A4_WIDTH = 794; // exact A4 width at 96 DPI
@@ -1119,188 +1124,187 @@ export function CvExportView({ data, lang }) {
   );
 }
 
-function ToolMasterCard({ tool, categoryById, lang, isAr }) {
+function chunkArray(arr, size) {
+  const rows = [];
+  for (let i = 0; i < arr.length; i += size) {
+    rows.push(arr.slice(i, i + size));
+  }
+  return rows;
+}
+
+function ToolGridCard({ tool, lang }) {
   const label = getToolName(tool, lang);
+  const color = tool.color || "#60A5FA";
   const iconSrc =
     tool.iconType === "image" && tool.imageUrl
       ? normalizeExportImageSrc(tool.imageUrl)
       : "";
-  const accentColor = tool.color || "#1d4ed8";
-  const linkedGroups = (Array.isArray(tool.skillGroupIds) ? tool.skillGroupIds : [])
-    .map((id) => categoryById.get(id))
-    .filter(Boolean);
+  const isLibrary = tool.iconType === "library" && Boolean(tool.iconName);
+  const LibIcon = isLibrary ? getToolIconComponent(tool.iconName) : null;
+  const codeText = (tool.code || String(label).slice(0, 2)).toUpperCase();
+
+  return (
+    <div
+      style={{
+        backgroundColor: "#0b1630",
+        border: "1px solid rgba(148, 163, 184, 0.22)",
+        borderRadius: "13px",
+        padding: "13px 6px 11px",
+        textAlign: "center",
+        boxSizing: "border-box",
+        width: "100%",
+        height: "100%",
+      }}
+    >
+      {/* Centered dark square icon box matching the live site */}
+      <div
+        style={{
+          width: "42px",
+          height: "42px",
+          margin: "0 auto",
+          borderRadius: "11px",
+          backgroundColor: "#060d1f",
+          border: "1px solid rgba(255, 255, 255, 0.16)",
+          overflow: "hidden",
+          boxSizing: "border-box",
+          display: "table",
+        }}
+      >
+        <div
+          style={{
+            display: "table-cell",
+            verticalAlign: "middle",
+            textAlign: "center",
+            width: "42px",
+            height: "42px",
+            padding: iconSrc ? "5px" : "0px",
+            boxSizing: "border-box",
+          }}
+        >
+          {iconSrc ? (
+            <img
+              src={iconSrc}
+              alt={label}
+              crossOrigin="anonymous"
+              style={{
+                width: "30px",
+                height: "30px",
+                objectFit: "contain",
+                display: "block",
+                margin: "0 auto",
+                borderRadius: "4px",
+              }}
+            />
+          ) : LibIcon ? (
+            <LibIcon
+              style={{
+                width: "20px",
+                height: "20px",
+                color,
+                display: "block",
+                margin: "0 auto",
+              }}
+            />
+          ) : (
+            <span
+              dir="ltr"
+              style={{
+                display: "inline-block",
+                fontFamily: '"JetBrains Mono", "Consolas", monospace',
+                fontSize: "13px",
+                fontWeight: 700,
+                lineHeight: "1",
+                color,
+                letterSpacing: "0.02em",
+              }}
+            >
+              {codeText}
+            </span>
+          )}
+        </div>
+      </div>
+
+      {/* Tool name ONLY (no chevron, no skills, no percentages) */}
+      <div
+        dir={isPureLatinText(label) ? "ltr" : "auto"}
+        style={{
+          marginTop: "8px",
+          fontSize: "10.5px",
+          fontWeight: 600,
+          lineHeight: 1.3,
+          color: "#e2e8f0",
+          textAlign: "center",
+          fontFamily: isPureLatinText(label)
+            ? '"JetBrains Mono", "Inter", monospace'
+            : getFallbackFontFamily(lang),
+          wordBreak: "break-word",
+          overflowWrap: "break-word",
+        }}
+      >
+        {label}
+      </div>
+    </div>
+  );
+}
+
+function ToolsMasterGridPanel({ tools, lang, isAr }) {
+  const COLS = 6;
+  const rows = chunkArray(tools, COLS);
 
   return (
     <div
       dir={isAr ? "rtl" : "ltr"}
       style={{
-        backgroundColor: "#f8fafc",
-        border: "1px solid #cbd5e1",
-        borderTop: `3px solid ${accentColor}`,
-        borderRadius: "10px",
-        padding: "11px 13px",
+        backgroundColor: "#060d1f",
+        borderRadius: "14px",
+        padding: "12px",
+        border: "1px solid #1e293b",
         boxSizing: "border-box",
         width: "100%",
       }}
     >
-      {/* Tool header: icon/monogram + name */}
-      <div
-        style={{
-          display: "table",
-          width: "100%",
-          tableLayout: "fixed",
-          borderCollapse: "collapse",
-          marginBottom: linkedGroups.length > 0 ? "8px" : "0px",
-        }}
-      >
-        <div style={{ display: "table-row" }}>
+      {rows.map((row, rowIdx) => {
+        const emptyCount = COLS - row.length;
+        return (
           <div
+            key={`tools-row-${rowIdx}`}
             style={{
-              display: "table-cell",
-              width: "40px",
-              verticalAlign: "middle",
+              display: "table",
+              width: "100%",
+              tableLayout: "fixed",
+              borderCollapse: "collapse",
+              marginBottom: rowIdx === rows.length - 1 ? "0px" : "9px",
             }}
           >
-            <div
-              style={{
-                width: "32px",
-                height: "32px",
-                borderRadius: "8px",
-                backgroundColor: "#060d1f",
-                border: `1.5px solid ${accentColor}`,
-                overflow: "hidden",
-                textAlign: "center",
-                lineHeight: "29px",
-              }}
-            >
-              {iconSrc ? (
-                <img
-                  src={iconSrc}
-                  alt={label}
-                  crossOrigin="anonymous"
-                  style={{
-                    width: "100%",
-                    height: "100%",
-                    objectFit: "contain",
-                    padding: "3px",
-                    display: "block",
-                    boxSizing: "border-box",
-                  }}
-                />
-              ) : (
-                <span
-                  dir="ltr"
-                  style={{
-                    fontSize: "10.5px",
-                    fontWeight: 800,
-                    color: accentColor,
-                    fontFamily: "monospace",
-                  }}
-                >
-                  {tool.code || String(label).slice(0, 2).toUpperCase()}
-                </span>
-              )}
+            <div style={{ display: "table-row" }}>
+              {row.map((tool, colIdx) => (
+                <React.Fragment key={tool.id || `${rowIdx}-${colIdx}`}>
+                  <div
+                    style={{
+                      display: "table-cell",
+                      verticalAlign: "top",
+                      boxSizing: "border-box",
+                    }}
+                  >
+                    <ToolGridCard tool={tool} lang={lang} />
+                  </div>
+                  {colIdx < COLS - 1 ? (
+                    <div style={{ display: "table-cell", width: "9px" }} />
+                  ) : null}
+                </React.Fragment>
+              ))}
+              {Array.from({ length: emptyCount }).map((_, eIdx) => (
+                <React.Fragment key={`empty-${rowIdx}-${eIdx}`}>
+                  <div style={{ display: "table-cell" }} />
+                  {row.length + eIdx < COLS - 1 ? (
+                    <div style={{ display: "table-cell", width: "9px" }} />
+                  ) : null}
+                </React.Fragment>
+              ))}
             </div>
           </div>
-          <div
-            style={{
-              display: "table-cell",
-              verticalAlign: "middle",
-              textAlign: isAr ? "right" : "left",
-              fontSize: "12.5px",
-              fontWeight: 800,
-              color: "#0f172a",
-              lineHeight: 1.35,
-              wordBreak: "break-word",
-            }}
-          >
-            <span dir={isPureLatinText(label) ? "ltr" : isAr ? "rtl" : "ltr"}>
-              {label}
-            </span>
-          </div>
-        </div>
-      </div>
-
-      {/* Linked skill groups loaded dynamically from page structure */}
-      {linkedGroups.length > 0 ? (
-        <div style={{ borderTop: "1px solid #e2e8f0", paddingTop: "7px" }}>
-          {linkedGroups.map((cat, gIdx) => {
-            const groupTitle = getLocalizedText(cat.title, lang);
-            const skills = Array.isArray(cat.skills) ? cat.skills : [];
-            return (
-              <div
-                key={`${tool.id || label}-${cat.id}`}
-                style={{
-                  marginBottom: gIdx === linkedGroups.length - 1 ? "0px" : "7px",
-                }}
-              >
-                <div
-                  style={{
-                    fontSize: "10.5px",
-                    fontWeight: 800,
-                    color: "#1d4ed8",
-                    marginBottom: "3px",
-                    lineHeight: 1.35,
-                    textAlign: isAr ? "right" : "left",
-                  }}
-                >
-                  {groupTitle}
-                </div>
-                <div>
-                  {skills.map((sk, sIdx) => {
-                    const skName = getLocalizedText(sk.name, lang);
-                    const safeLevel = Math.max(0, Math.min(100, Number(sk.level) || 0));
-                    return (
-                      <div
-                        key={`${cat.id}-${sIdx}`}
-                        style={{
-                          display: "table",
-                          width: "100%",
-                          tableLayout: "fixed",
-                          marginBottom: sIdx === skills.length - 1 ? "0px" : "2.5px",
-                        }}
-                      >
-                        <div style={{ display: "table-row" }}>
-                          <div
-                            style={{
-                              display: "table-cell",
-                              fontSize: "9.8px",
-                              color: "#334155",
-                              lineHeight: 1.4,
-                              textAlign: isAr ? "right" : "left",
-                              wordBreak: "break-word",
-                              paddingLeft: isAr ? "6px" : "0px",
-                              paddingRight: isAr ? "0px" : "6px",
-                            }}
-                          >
-                            <span dir={isPureLatinText(skName) ? "ltr" : isAr ? "rtl" : "ltr"}>
-                              • {skName}
-                            </span>
-                          </div>
-                          <div
-                            style={{
-                              display: "table-cell",
-                              width: "34px",
-                              fontSize: "9.5px",
-                              fontWeight: 700,
-                              color: "#b45309",
-                              textAlign: isAr ? "left" : "right",
-                              whiteSpace: "nowrap",
-                              verticalAlign: "top",
-                            }}
-                          >
-                            <span dir="ltr">{safeLevel}%</span>
-                          </div>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      ) : null}
+        );
+      })}
     </div>
   );
 }
@@ -1317,10 +1321,7 @@ export function PortfolioExportView({ data, lang }) {
   const footerNote = getLocalizedText(cv.footerNote, lang) || name;
   const photoSrc = normalizeExportImageSrc(data.siteConfig?.profileImage);
 
-  const categories = data.skillCategories || [];
-  const categoryById = new Map(categories.map((c) => [c.id, c]));
   const tools = data.masteredTools || [];
-  const toolRows = chunkPairs(tools);
   const experiences = data.experiences || [];
   const projects = data.projects || [];
   const certificates = data.certificates || [];
@@ -1427,31 +1428,19 @@ export function PortfolioExportView({ data, lang }) {
         </div>
       ) : null}
 
-      {/* Tools I Master (synced automatically from the live page structure; separate Technical & Business Skills section removed) */}
-      {toolRows.length > 0 ? (
+      {/* Tools I Master (6-col dark icon+name cards matching the website design) */}
+      {tools.length > 0 ? (
         <>
           <div data-export-block="true" data-export-keep-with-next="true" data-export-gap-after="8">
             <SectionTitle title={labels.tools} isAr={isAr} />
           </div>
-          {toolRows.map((row, rowIdx) => (
+          {chunkArray(tools, 24).map((group, gIdx, arr) => (
             <div
-              key={`pf-tool-row-${rowIdx}`}
+              key={`pf-tools-panel-${gIdx}`}
               data-export-block="true"
-              data-export-gap-after={rowIdx === toolRows.length - 1 ? "12" : "10"}
+              data-export-gap-after={gIdx === arr.length - 1 ? "12" : "10"}
             >
-              <TwoColRow
-                items={row}
-                isAr={isAr}
-                gap={10}
-                renderItem={(tool) => (
-                  <ToolMasterCard
-                    tool={tool}
-                    categoryById={categoryById}
-                    lang={lang}
-                    isAr={isAr}
-                  />
-                )}
-              />
+              <ToolsMasterGridPanel tools={group} lang={lang} isAr={isAr} />
             </div>
           ))}
         </>

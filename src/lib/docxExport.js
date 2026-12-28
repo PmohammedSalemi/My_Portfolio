@@ -408,6 +408,202 @@ function buildExperienceBlock(experiences, labels, lang, isAr) {
   return nodes;
 }
 
+async function resolveToolIconBuffer(src) {
+  if (!src || typeof src !== "string") return null;
+  const clean = src.split("?")[0];
+  try {
+    if (clean.startsWith("/api/media/uploads/")) {
+      const filename = clean.replace("/api/media/uploads/", "");
+      if (filename.includes("..") || filename.includes("/") || filename.includes("\\")) {
+        return null;
+      }
+      const parsed = path.parse(filename);
+      const ext = parsed.ext.toLowerCase();
+      // Prefer original PNG/JPG if present (zero extra dependency)
+      if (ext === ".png" || ext === ".jpg" || ext === ".jpeg") {
+        const buf = await fs.readFile(path.join(PUBLIC_DIR, "uploads", filename));
+        return { data: buf, type: detectImageType(buf) };
+      }
+      for (const fallbackExt of [".png", ".jpg", ".jpeg"]) {
+        try {
+          const buf = await fs.readFile(
+            path.join(PUBLIC_DIR, "uploads", `${parsed.name}${fallbackExt}`)
+          );
+          return { data: buf, type: detectImageType(buf) };
+        } catch {
+          // Try next extension
+        }
+      }
+      // Fallback: convert .webp to PNG via sharp if available
+      if (ext === ".webp") {
+        const raw = await fs.readFile(path.join(PUBLIC_DIR, "uploads", filename));
+        const { default: sharp } = await import("sharp");
+        const pngBuf = await sharp(raw)
+          .resize({ width: 96, height: 96, fit: "contain", background: { r: 6, g: 13, b: 31, alpha: 1 } })
+          .png()
+          .toBuffer();
+        return { data: pngBuf, type: "png" };
+      }
+      return null;
+    }
+
+    if (clean.startsWith("https://")) {
+      const parsedUrl = new URL(clean);
+      if (!parsedUrl.hostname.endsWith(".blob.vercel-storage.com")) {
+        return null;
+      }
+      const res = await fetch(src);
+      if (!res.ok) return null;
+      const arrBuf = await res.arrayBuffer();
+      const buf = Buffer.from(arrBuf);
+      if (buf.length >= 4) {
+        if (buf[0] === 0x89 && buf[1] === 0x50) return { data: buf, type: "png" };
+        if (buf[0] === 0xff && buf[1] === 0xd8) return { data: buf, type: "jpg" };
+      }
+      const { default: sharp } = await import("sharp");
+      const pngBuf = await sharp(buf)
+        .resize({ width: 96, height: 96, fit: "contain", background: { r: 6, g: 13, b: 31, alpha: 1 } })
+        .png()
+        .toBuffer();
+      return { data: pngBuf, type: "png" };
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
+function normalizeDocxHex(color, fallback = "60A5FA") {
+  if (!color || typeof color !== "string") return fallback;
+  const hex = color.trim().replace(/^#/, "");
+  if (/^[0-9a-fA-F]{6}$/.test(hex)) return hex.toUpperCase();
+  if (/^[0-9a-fA-F]{3}$/.test(hex)) {
+    return hex
+      .split("")
+      .map((ch) => ch + ch)
+      .join("")
+      .toUpperCase();
+  }
+  return fallback;
+}
+
+async function buildToolsMasterIconGrid(masteredTools, lang, isAr) {
+  const COLS = 6;
+  const tools = Array.isArray(masteredTools) ? masteredTools : [];
+  const icons = await Promise.all(
+    tools.map((t) =>
+      t?.iconType === "image" && t?.imageUrl
+        ? resolveToolIconBuffer(t.imageUrl)
+        : Promise.resolve(null)
+    )
+  );
+
+  const cellWidthPct = Math.floor((100 / COLS) * 100) / 100;
+  const rows = [];
+
+  for (let i = 0; i < tools.length; i += COLS) {
+    const cells = [];
+    for (let col = 0; col < COLS; col++) {
+      const idx = i + col;
+      const tool = tools[idx];
+      if (!tool) {
+        cells.push(
+          new TableCell({
+            width: { size: cellWidthPct, type: WidthType.PERCENTAGE },
+            shading: { fill: "060D1F", type: ShadingType.CLEAR, color: "auto" },
+            borders: {
+              top: { style: BorderStyle.SINGLE, size: 6, color: "060D1F" },
+              bottom: { style: BorderStyle.SINGLE, size: 6, color: "060D1F" },
+              left: { style: BorderStyle.SINGLE, size: 6, color: "060D1F" },
+              right: { style: BorderStyle.SINGLE, size: 6, color: "060D1F" },
+            },
+            children: [new Paragraph("")],
+          })
+        );
+        continue;
+      }
+
+      const name = getToolName(tool, lang);
+      const code = (tool.code || String(name).slice(0, 2)).toUpperCase();
+      const accentHex = normalizeDocxHex(tool.color, "60A5FA");
+      const icon = icons[idx];
+
+      const iconParagraph = icon
+        ? new Paragraph({
+            alignment: AlignmentType.CENTER,
+            spacing: { before: 40, after: 70 },
+            children: [
+              new ImageRun({
+                data: icon.data,
+                type: icon.type,
+                transformation: { width: 28, height: 28 },
+              }),
+            ],
+          })
+        : new Paragraph({
+            alignment: AlignmentType.CENTER,
+            spacing: { before: 60, after: 90 },
+            children: [
+              new TextRun({
+                text: ` ${code} `,
+                bold: true,
+                size: 20,
+                color: accentHex,
+                shading: { fill: "060D1F", type: ShadingType.CLEAR, color: "auto" },
+                font: "Consolas",
+                rightToLeft: false,
+              }),
+            ],
+          });
+
+      const nameParagraph = new Paragraph({
+        alignment: AlignmentType.CENTER,
+        spacing: { after: 40 },
+        children: [
+          new TextRun({
+            text: name,
+            bold: true,
+            size: 16,
+            color: "E2E8F0",
+            font: isAr ? getRunFont(true) : FONT_EN,
+            rightToLeft: false,
+          }),
+        ],
+      });
+
+      cells.push(
+        new TableCell({
+          width: { size: cellWidthPct, type: WidthType.PERCENTAGE },
+          shading: { fill: "0B1630", type: ShadingType.CLEAR, color: "auto" },
+          borders: {
+            top: { style: BorderStyle.SINGLE, size: 12, color: "060D1F" },
+            bottom: { style: BorderStyle.SINGLE, size: 12, color: "060D1F" },
+            left: { style: BorderStyle.SINGLE, size: 12, color: "060D1F" },
+            right: { style: BorderStyle.SINGLE, size: 12, color: "060D1F" },
+          },
+          margins: { top: 90, bottom: 90, left: 60, right: 60 },
+          children: [iconParagraph, nameParagraph],
+        })
+      );
+    }
+    rows.push(new TableRow({ children: cells }));
+  }
+
+  return new Table({
+    width: { size: 100, type: WidthType.PERCENTAGE },
+    visuallyRightToLeft: isAr,
+    borders: {
+      top: { style: BorderStyle.SINGLE, size: 6, color: "1E293B" },
+      bottom: { style: BorderStyle.SINGLE, size: 6, color: "1E293B" },
+      left: { style: BorderStyle.SINGLE, size: 6, color: "1E293B" },
+      right: { style: BorderStyle.SINGLE, size: 6, color: "1E293B" },
+      insideHorizontal: { style: BorderStyle.SINGLE, size: 12, color: "060D1F" },
+      insideVertical: { style: BorderStyle.SINGLE, size: 12, color: "060D1F" },
+    },
+    rows,
+  });
+}
+
 export async function generateDocxBuffer(data, type = "cv", lang = "ar") {
   const isAr = lang === "ar";
   const isPortfolio = type === "portfolio";
@@ -475,108 +671,16 @@ export async function generateDocxBuffer(data, type = "cv", lang = "ar") {
     }
   }
 
-function buildToolsMasterGrid(masteredTools, skillCategories, lang, isAr) {
-  const categoryById = new Map((skillCategories || []).map((c) => [c.id, c]));
-  const rows = [];
-
-  for (let i = 0; i < masteredTools.length; i += 2) {
-    const pair = masteredTools.slice(i, i + 2);
-    const cells = pair.map((tool) => {
-      const toolName = getToolName(tool, lang);
-      const linkedGroups = (Array.isArray(tool.skillGroupIds) ? tool.skillGroupIds : [])
-        .map((id) => categoryById.get(id))
-        .filter(Boolean);
-
-      const cellChildren = [
-        makeParagraph(
-          [
-            makeTextRun(toolName, { bold: true, size: 20, color: NAVY }, isAr),
-          ],
-          { spacing: { after: linkedGroups.length > 0 ? 55 : 0 } },
-          isAr
-        ),
-      ];
-
-      for (const cat of linkedGroups) {
-        const groupTitle = getLocalizedText(cat.title, lang);
-        cellChildren.push(
-          makeParagraph(
-            [makeTextRun(groupTitle, { bold: true, size: 17, color: BLUE }, isAr)],
-            { spacing: { before: 40, after: 25 } },
-            isAr
-          )
-        );
-        for (const sk of cat.skills || []) {
-          const skLabel = getLocalizedText(sk.name, lang);
-          cellChildren.push(
-            makeParagraph(
-              [
-                makeTextRun("• ", { bold: true, color: GOLD, size: 16 }, isAr),
-                makeTextRun(`${skLabel} `, { size: 16, color: TEXT_DARK }, isAr),
-                makeTextRun(
-                  `(${sk.level}%)`,
-                  { bold: true, size: 15, color: BLUE, forceLtr: true },
-                  isAr
-                ),
-              ],
-              { spacing: { after: 22 } },
-              isAr
-            )
-          );
-        }
-      }
-
-      return new TableCell({
-        width: { size: 50, type: WidthType.PERCENTAGE },
-        shading: { fill: SLATE_BG, type: ShadingType.CLEAR, color: "auto" },
-        borders: {
-          top: { style: BorderStyle.SINGLE, size: 12, color: "F5C451" },
-          bottom: { style: BorderStyle.SINGLE, size: 4, color: "FFFFFF" },
-          left: { style: BorderStyle.SINGLE, size: 6, color: "FFFFFF" },
-          right: { style: BorderStyle.SINGLE, size: 6, color: "FFFFFF" },
-        },
-        margins: { top: 110, bottom: 110, left: 150, right: 150 },
-        children: cellChildren,
-      });
-    });
-
-    if (cells.length === 1) {
-      cells.push(
-        new TableCell({
-          width: { size: 50, type: WidthType.PERCENTAGE },
-          borders: {
-            top: { style: BorderStyle.NONE },
-            bottom: { style: BorderStyle.NONE },
-            left: { style: BorderStyle.NONE },
-            right: { style: BorderStyle.NONE },
-          },
-          children: [new Paragraph("")],
-        })
-      );
-    }
-
-    rows.push(new TableRow({ children: cells }));
-  }
-
-  return new Table({
-    width: { size: 100, type: WidthType.PERCENTAGE },
-    visuallyRightToLeft: isAr,
-    rows,
-  });
-}
-
   // Skills (CV only — removed completely from Portfolio export per user request)
   if (!isPortfolio && Array.isArray(data.skillCategories) && data.skillCategories.length > 0) {
     children.push(sectionHeading(labels.skills, isAr));
     children.push(buildTwoColSkillGrid(data.skillCategories, lang, isAr));
   }
 
-  // Tools I Master (Portfolio — synced automatically from live page structure)
+  // Tools I Master (Portfolio — 6-col dark icon+name grid matching website design)
   if (isPortfolio && Array.isArray(data.masteredTools) && data.masteredTools.length > 0) {
     children.push(sectionHeading(labels.tools, isAr));
-    children.push(
-      buildToolsMasterGrid(data.masteredTools, data.skillCategories || [], lang, isAr)
-    );
+    children.push(await buildToolsMasterIconGrid(data.masteredTools, lang, isAr));
   }
 
   // Experience & Achievements
