@@ -34,8 +34,8 @@ export default function CvTab({ draft, mutateDraft, lang }) {
             </h2>
             <p className="mt-1.5 text-xs leading-relaxed text-soft">
               {isAr
-                ? "نفس هذه البيانات تُستخدم تلقائياً عند تحميل السيفي أو البورتفوليو بجميع الصيغ (PDF / DOCX / PNG) وبالعربي والإنجليزي."
-                : "These exact fields power the downloaded CV and Portfolio files across PDF, DOCX, and PNG in both Arabic and English."}
+                ? "نفس هذه البيانات تُستخدم تلقائياً عند تحميل السيفي أو البورتفوليو بصيغة PDF وبالعربي والإنجليزي."
+                : "These exact fields power the downloaded CV and Portfolio PDF files in both Arabic and English."}
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
