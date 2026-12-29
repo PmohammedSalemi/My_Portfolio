@@ -26,8 +26,8 @@ module.exports = {
         mono: ["var(--font-jetbrains-mono)", "monospace"],
       },
       boxShadow: {
-        glass: "0 12px 40px -12px rgba(0, 0, 0, 0.55)",
-        "glow-accent": "0 0 40px -6px rgba(0, 0, 0, 0.45)",
+        glass: "0 18px 40px -18px rgba(10, 30, 90, 0.14)",
+        "glow-accent": "0 0 40px -6px rgba(30, 99, 255, 0.28)",
       },
       keyframes: {
         float: {

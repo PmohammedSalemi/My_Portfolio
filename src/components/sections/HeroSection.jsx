@@ -70,8 +70,8 @@ function CodeRainCanvas({ isDark }) {
 
       for (const d of drops) {
         ctx.fillStyle = isDark
-          ? `rgba(139, 149, 176, ${d.alpha})`
-          : `rgba(11, 18, 38, ${d.alpha * 0.7})`;
+          ? `rgba(90, 96, 112, ${d.alpha})`
+          : `rgba(10, 30, 90, ${d.alpha * 0.7})`;
         ctx.fillText(d.char, d.x, d.y);
         d.y += d.speed;
         if (d.y > height + 20) {
@@ -85,11 +85,11 @@ function CodeRainCanvas({ isDark }) {
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fillStyle = p.gold
           ? isDark
-            ? "rgba(217, 169, 74, 0.35)"
-            : "rgba(217, 169, 74, 0.28)"
+            ? "rgba(30, 99, 255, 0.35)"
+            : "rgba(30, 99, 255, 0.28)"
           : isDark
-            ? "rgba(217, 169, 74, 0.32)"
-            : "rgba(11, 18, 38, 0.22)";
+            ? "rgba(30, 99, 255, 0.32)"
+            : "rgba(10, 30, 90, 0.22)";
         ctx.fill();
         p.x += p.vx;
         p.y += p.vy;
@@ -250,7 +250,7 @@ export default function HeroSection() {
               <MagneticButton className="w-full sm:w-auto">
                 <a
                   href="#contact"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-bold text-ink shadow-glow-accent transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent sm:w-auto"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-bold text-onaccent shadow-glow-accent transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110 sm:w-auto"
                 >
                   <Mail className="h-4 w-4 shrink-0" />
                   <span>{t.hero.buttons.contactMe}</span>
@@ -260,7 +260,7 @@ export default function HeroSection() {
               <MagneticButton className="w-full sm:w-auto">
                 <a
                   href="#projects"
-                  className="glass-panel inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-soft transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/60 hover:text-accent dark:text-ink sm:w-auto"
+                  className="glass-panel inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-ink transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/60 sm:w-auto"
                 >
                   <Sparkles className="h-4 w-4 shrink-0 text-accent" />
                   <span>{t.hero.buttons.viewWork}</span>
@@ -274,7 +274,7 @@ export default function HeroSection() {
                 <button
                   type="button"
                   onClick={() => handleExternalSocial("github")}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-soft/25 bg-white/75 px-4 py-2.5 text-xs font-semibold text-soft backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-soft hover:bg-soft hover:text-ink dark:bg-page/75 dark:text-soft dark:hover:border-soft/50 sm:w-auto sm:py-2"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-soft/25 bg-white px-4 py-2.5 text-xs font-semibold text-ink transition-all duration-300 hover:-translate-y-0.5 hover:border-soft sm:w-auto sm:py-2"
                 >
                   <Github className="h-4 w-4 shrink-0" />
                   <span>{t.hero.buttons.visitGithub}</span>
@@ -290,7 +290,7 @@ export default function HeroSection() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => showToast(t.socialTooltips.linkedin, "info", 1800)}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#D9A94A]/35 bg-[#D9A94A]/10 px-4 py-2.5 text-xs font-semibold text-[#D9A94A] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#D9A94A] hover:text-ink hover:shadow-[0_0_22px_rgba(217,169,74,0.55)] dark:text-[#D9A94A] sm:w-auto sm:py-2"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#1E63FF]/35 bg-[#1E63FF]/10 px-4 py-2.5 text-xs font-semibold text-[#1E63FF] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#1E63FF] hover:text-white hover:shadow-[0_0_22px_rgba(30, 99, 255,0.55)] dark:text-[#1E63FF] sm:w-auto sm:py-2"
                 >
                   <Linkedin className="h-4 w-4 shrink-0" />
                   <span>{t.hero.buttons.visitLinkedin}</span>
@@ -319,10 +319,10 @@ export default function HeroSection() {
               {/* Soft electric-gold radial aura */}
               <div
                 aria-hidden="true"
-                className="absolute inset-4 rounded-full accent/30 blur-2xl"
+                className="absolute inset-4 rounded-full bg-accent/20 blur-2xl"
               />
               {/* Glowing gold ring border + photo (ONLY priority image on the page) */}
-              <div className="relative h-[86%] w-[86%] overflow-hidden rounded-full border-[3.5px] border-accent p-1.5 shadow-[0_0_55px_rgba(217,169,74,0.42)] accent/40 md:animate-float">
+              <div className="relative h-[86%] w-[86%] overflow-hidden rounded-full border-[3.5px] border-accent p-1.5 shadow-[0_0_55px_rgba(30, 99, 255,0.42)] md:animate-float">
                 <div className="relative h-full w-full overflow-hidden rounded-full">
                   <Image
                     src={siteConfig.profileImage}

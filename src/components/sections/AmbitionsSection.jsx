@@ -16,19 +16,19 @@ const COLOR_STYLES = {
     ring: "hover:border-accent/55",
     iconWrap: "bg-accent/15 text-accent dark:text-accent",
     badge: "bg-accent/15 text-accent dark:text-accent",
-    bar: "from-accent to-accent",
+    bar: "bg-accent",
   },
   blue: {
     ring: "hover:border-accent/55",
     iconWrap: "bg-accent/15 text-accent dark:text-accent",
     badge: "bg-accent/15 text-accent dark:text-accent",
-    bar: "from-accent to-accent",
+    bar: "bg-accent",
   },
   gold: {
     ring: "hover:border-accent/60",
     iconWrap: "bg-accent/15 text-accent dark:text-accent",
     badge: "bg-accent/15 text-accent dark:text-accent",
-    bar: "from-accent via-accent to-accent",
+    bar: "bg-accent",
   },
 };
 
@@ -55,7 +55,7 @@ export default function AmbitionsSection() {
                   className={`glass-panel relative flex h-full min-w-0 flex-col overflow-hidden rounded-3xl p-5 transition-all duration-300 hover:-translate-y-1.5 sm:p-7 ${style.ring}`}
                 >
                   <div
-                    className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${style.bar}`}
+                    className={`absolute inset-x-0 top-0 h-1 ${style.bar}`}
                   />
                   <span
                     className={`flex h-12 w-12 items-center justify-center rounded-2xl sm:h-14 sm:w-14 ${style.iconWrap}`}

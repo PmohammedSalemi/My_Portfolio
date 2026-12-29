@@ -169,7 +169,7 @@ async function compressImageForUpload(file) {
     const qualityLevels = outputType === "image/png" ? [1] : [0.85, 0.72, 0.58];
 
     if (outputType === "image/jpeg") {
-      ctx.fillStyle = "#0B1226";
+      ctx.fillStyle = "#0A1E5A";
       ctx.fillRect(0, 0, targetW, targetH);
     }
     ctx.drawImage(source, 0, 0, targetW, targetH);
@@ -186,7 +186,7 @@ async function compressImageForUpload(file) {
 
     // If PNG stayed too large, re-encode as JPEG
     if (outputType === "image/png" && blob.size > SERVER_MAX_IMAGE_BYTES) {
-      ctx.fillStyle = "#0B1226";
+      ctx.fillStyle = "#0A1E5A";
       ctx.fillRect(0, 0, targetW, targetH);
       ctx.drawImage(source, 0, 0, targetW, targetH);
       blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.8));
@@ -663,9 +663,9 @@ export default function AdminClient({ initialAuthenticated }) {
             className="flex items-center justify-between border-b border-soft/15 bg-page/90 px-4 py-2.5"
           >
             <div className="flex items-center gap-2">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#8B95B0]" />
-              <span className="h-2.5 w-2.5 rounded-full bg-[#D9A94A]" />
-              <span className="h-2.5 w-2.5 rounded-full bg-[#D9A94A]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#5A6070]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#1E63FF]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#1E63FF]" />
               <span className="ml-2 font-mono text-[11px] text-soft">
                 admin_auth.secure
               </span>
@@ -730,7 +730,7 @@ export default function AdminClient({ initialAuthenticated }) {
               <button
                 type="submit"
                 disabled={loginLoading}
-                className="flex w-full items-center justify-center gap-2 rounded-xl accent px-5 py-3 text-sm font-bold text-onaccent shadow-glow-accent transition hover:brightness-105 disabled:opacity-60"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-bold text-onaccent shadow-glow-accent transition hover:brightness-105 disabled:opacity-60"
               >
                 <Lock className="h-4 w-4" />
                 <span>{loginLoading ? t.loggingIn : t.loginButton}</span>
@@ -801,7 +801,7 @@ export default function AdminClient({ initialAuthenticated }) {
               disabled={saving || !draft}
               className={`relative inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition ${
                 dirty
-                  ? "accent text-onaccent shadow-glow-accent"
+                  ? "bg-accent text-onaccent shadow-glow-accent"
                   : "border border-accent/40 bg-accent/15 text-accent hover:bg-accent hover:text-onaccent"
               }`}
             >
@@ -857,7 +857,7 @@ export default function AdminClient({ initialAuthenticated }) {
                   onClick={() => setActiveTab(tab.id)}
                   className={`flex shrink-0 items-center gap-2 rounded-xl px-3 py-2 text-xs font-bold transition-colors duration-150 sm:gap-2.5 sm:px-3.5 sm:py-2.5 sm:text-sm ${
                     active
-                      ? "accent text-onaccent shadow-glow-accent"
+                      ? "bg-accent text-onaccent shadow-glow-accent"
                       : "bg-transparent text-soft hover:bg-white/5 hover:text-ink"
                   }`}
                 >
@@ -1123,7 +1123,7 @@ export default function AdminClient({ initialAuthenticated }) {
                     type="button"
                     disabled={uploadingPhoto}
                     onClick={() => profileFileRef.current?.click()}
-                    className="inline-flex items-center gap-2 rounded-xl accent px-5 py-3 text-sm font-bold text-onaccent shadow-glow-accent transition hover:brightness-105 disabled:opacity-60"
+                    className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-bold text-onaccent shadow-glow-accent transition hover:brightness-105 disabled:opacity-60"
                   >
                     <Upload className="h-4 w-4" />
                     <span>{uploadingPhoto ? t.photo.uploading : t.photo.uploadBtn}</span>
@@ -1141,7 +1141,7 @@ export default function AdminClient({ initialAuthenticated }) {
                 <button
                   type="button"
                   onClick={openNewProject}
-                  className="inline-flex items-center gap-2 rounded-xl accent px-4 py-2.5 text-xs font-bold text-onaccent shadow-glow-accent"
+                  className="inline-flex items-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-xs font-bold text-onaccent shadow-glow-accent"
                 >
                   <Plus className="h-4 w-4" />
                   <span>{t.projects.addBtn}</span>
@@ -1532,7 +1532,7 @@ export default function AdminClient({ initialAuthenticated }) {
                 <button
                   type="button"
                   onClick={() => setShowNewExp((v) => !v)}
-                  className="inline-flex items-center gap-2 rounded-xl accent px-4 py-2.5 text-xs font-bold text-onaccent"
+                  className="inline-flex items-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-xs font-bold text-onaccent"
                 >
                   <Plus className="h-4 w-4" />
                   <span>{t.experience.addBtn}</span>

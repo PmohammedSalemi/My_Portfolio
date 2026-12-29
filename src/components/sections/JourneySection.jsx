@@ -35,7 +35,7 @@ export default function JourneySection() {
                   {/* Node dot */}
                   <span
                     aria-hidden="true"
-                    className="absolute start-[5px] top-6 z-10 flex h-4 w-4 items-center justify-center rounded-full border-2 border-accent bg-page shadow-[0_0_14px_rgba(217,169,74,0.75)] sm:start-[9px] md:left-1/2 md:start-auto md:-translate-x-1/2"
+                    className="absolute start-[5px] top-6 z-10 flex h-4 w-4 items-center justify-center rounded-full border-2 border-accent bg-page shadow-[0_0_14px_rgba(30, 99, 255,0.75)] sm:start-[9px] md:left-1/2 md:start-auto md:-translate-x-1/2"
                   />
 
                   <div

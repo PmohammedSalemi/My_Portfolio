@@ -21,7 +21,7 @@ export default function Toast() {
       }`}
     >
       {isSuccess ? (
-        <CheckCircle2 className="h-5 w-5 shrink-0 text-[#D9A94A]" />
+        <CheckCircle2 className="h-5 w-5 shrink-0 text-[#1E63FF]" />
       ) : isError ? (
         <AlertCircle className="h-5 w-5 shrink-0 text-accent" />
       ) : (

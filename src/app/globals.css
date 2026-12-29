@@ -3,46 +3,49 @@
 @tailwind utilities;
 
 /* ==== Single source of truth: the 4-color palette ====
-   Dark mode (default): navy bg, off-white text, slate secondary, gold accent
-   Light mode: same 4 colors inverted */
+   Page bg #F5F2EE · headings/text #0A1E5A · accent #1E63FF · secondary #5A6070
+   Cards are always white with soft shadows; the site is light-only. */
 :root {
-  --bg: #e9edf6;
-  --accent: #d9a94a;
-  --text: #0b1226;
-  --muted: #8b95b0;
-  --c-bg-rgb: 233 237 246;
-  --c-accent-rgb: 217 169 74;
-  --c-text-rgb: 11 18 38;
-  --c-muted-rgb: 139 149 176;
-  --c-onaccent-rgb: 11 18 38;
-  --bg-page: #e9edf6;
-  --c-panel: rgba(11, 18, 38, 0.05);
-  --c-panel-strong: rgba(11, 18, 38, 0.09);
-  --border-subtle: rgba(139, 149, 176, 0.15);
-  --border-hover: rgba(217, 169, 74, 0.6);
-  --shadow-card: 0 14px 36px -14px rgba(0, 0, 0, 0.18);
-  --bg-code-bar: rgba(11, 18, 38, 0.06);
-  --on-accent: #0b1226;
+  --bg: #f5f2ee;
+  --accent: #1e63ff;
+  --text: #0a1e5a;
+  --muted: #5a6070;
+  --c-bg-rgb: 245 242 238;
+  --c-accent-rgb: 30 99 255;
+  --c-text-rgb: 10 30 90;
+  --c-muted-rgb: 90 96 112;
+  --c-onaccent-rgb: 255 255 255;
+  --bg-page: #f5f2ee;
+  --c-card: #ffffff;
+  --c-panel: #ffffff;
+  --c-panel-strong: #ffffff;
+  --border-subtle: rgba(90, 96, 112, 0.16);
+  --border-hover: rgba(30, 99, 255, 0.55);
+  --shadow-card: 0 10px 30px -18px rgba(10, 30, 90, 0.18);
+  --bg-code-bar: rgba(10, 30, 90, 0.06);
+  --on-accent: #ffffff;
 }
 
 .dark {
-  --bg: #0b1226;
-  --accent: #d9a94a;
-  --text: #e9edf6;
-  --muted: #8b95b0;
-  --c-bg-rgb: 11 18 38;
-  --c-accent-rgb: 217 169 74;
-  --c-text-rgb: 233 237 246;
-  --c-muted-rgb: 139 149 176;
-  --c-onaccent-rgb: 11 18 38;
-  --bg-page: #0b1226;
-  --c-panel: rgba(233, 237, 246, 0.05);
-  --c-panel-strong: rgba(233, 237, 246, 0.09);
-  --border-subtle: rgba(139, 149, 176, 0.15);
-  --border-hover: rgba(217, 169, 74, 0.6);
-  --shadow-card: 0 18px 46px -16px rgba(0, 0, 0, 0.65);
-  --bg-code-bar: rgba(0, 0, 0, 0.35);
-  --on-accent: #0b1226;
+  /* Same palette in the legacy dark class so nothing breaks */
+  --bg: #f5f2ee;
+  --accent: #1e63ff;
+  --text: #0a1e5a;
+  --muted: #5a6070;
+  --c-bg-rgb: 245 242 238;
+  --c-accent-rgb: 30 99 255;
+  --c-text-rgb: 10 30 90;
+  --c-muted-rgb: 90 96 112;
+  --c-onaccent-rgb: 255 255 255;
+  --bg-page: #f5f2ee;
+  --c-card: #ffffff;
+  --c-panel: #ffffff;
+  --c-panel-strong: #ffffff;
+  --border-subtle: rgba(90, 96, 112, 0.16);
+  --border-hover: rgba(30, 99, 255, 0.55);
+  --shadow-card: 0 10px 30px -18px rgba(10, 30, 90, 0.18);
+  --bg-code-bar: rgba(10, 30, 90, 0.06);
+  --on-accent: #ffffff;
 }
 
 html {
@@ -81,52 +84,42 @@ html[lang="en"] .font-display {
   font-family: var(--font-space-grotesk), var(--font-poppins), sans-serif;
 }
 
-/* Ambient lighting backdrop, navy/gold only */
+/* Ambient lighting backdrop, palette-only */
 .bg-artboard-dark {
   background-image:
-    radial-gradient(circle at 12% 18%, rgba(217, 169, 74, 0.1), transparent 36%),
-    radial-gradient(circle at 86% 24%, rgba(217, 169, 74, 0.07), transparent 34%);
+    radial-gradient(circle at 12% 18%, rgba(30, 99, 255, 0.07), transparent 36%),
+    radial-gradient(circle at 86% 24%, rgba(10, 30, 90, 0.05), transparent 34%);
 }
 
 .bg-grid-pattern {
   background-size: 48px 48px;
   background-image:
-    linear-gradient(to right, rgba(139, 149, 176, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(139, 149, 176, 0.08) 1px, transparent 1px);
+    linear-gradient(to right, rgba(90, 96, 112, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(90, 96, 112, 0.1) 1px, transparent 1px);
 }
 
 .glass-panel {
   background: var(--c-panel);
   border: 1px solid var(--border-subtle);
   box-shadow: var(--shadow-card);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  border-radius: 1.25rem;
 }
 
 .glass-panel-strong {
   background: var(--c-panel-strong);
   border: 1px solid var(--border-subtle);
   box-shadow: var(--shadow-card);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  border-radius: 1.25rem;
 }
 
-/* On mobile/touch devices, skip heavy per-card backdrop-blur & shadows for silky 60fps scrolling */
 @media (max-width: 767px) {
-  .glass-panel {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    box-shadow: 0 8px 20px -12px rgba(0, 0, 0, 0.35);
-    background: var(--c-panel-strong);
-  }
+  .glass-panel,
   .glass-panel-strong {
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    box-shadow: 0 12px 26px -14px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 6px 18px -12px rgba(10, 30, 90, 0.14);
   }
 }
 
-/* Solid gold heading accent — no gradients */
+/* Solid accent heading emphasis — no gradients */
 .text-gradient-gold {
   color: var(--accent);
 }
@@ -181,14 +174,14 @@ html:not(.dark) .text-gradient-gold {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(139, 149, 176, 0.35);
+  background: rgba(90, 96, 112, 0.35);
   border-radius: 999px;
   border: 2px solid transparent;
   background-clip: padding-box;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(217, 169, 74, 0.65);
+  background: rgba(30, 99, 255, 0.55);
   background-clip: padding-box;
 }
 
@@ -223,7 +216,7 @@ html:not(.dark) .text-gradient-gold {
   }
   body {
     background: #ffffff !important;
-    color: #0b1226 !important;
+    color: #0a1e5a !important;
   }
   body * {
     visibility: hidden !important;
@@ -238,7 +231,7 @@ html:not(.dark) .text-gradient-gold {
     width: 100% !important;
     height: auto !important;
     background: #ffffff !important;
-    color: #0b1226 !important;
+    color: #0a1e5a !important;
     padding: 0 !important;
     margin: 0 !important;
     box-shadow: none !important;

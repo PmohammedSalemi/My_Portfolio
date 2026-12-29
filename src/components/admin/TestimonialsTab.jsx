@@ -122,7 +122,7 @@ export default function TestimonialsTab({ draft, mutateDraft, lang, flash }) {
         <button
           type="button"
           onClick={openNew}
-          className="inline-flex items-center gap-2 rounded-xl accent px-4 py-2.5 text-xs font-bold text-onaccent shadow-glow-accent"
+          className="inline-flex items-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-xs font-bold text-onaccent shadow-glow-accent"
         >
           <Plus className="h-4 w-4" />
           <span>{isAr ? "إضافة رأي جديد" : "Add Testimonial"}</span>

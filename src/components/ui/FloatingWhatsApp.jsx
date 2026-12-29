@@ -37,17 +37,17 @@ export default function FloatingWhatsApp() {
         onMouseEnter={() => setShowTip(true)}
         onMouseLeave={() => setShowTip(false)}
         aria-label={t.controls.whatsappTooltip}
-        className={`relative flex h-12 w-12 items-center justify-center rounded-full bg-[#D9A94A] text-ink shadow-[0_10px_30px_rgba(217,169,74,0.5)] transition-all duration-300 hover:scale-110 hover:shadow-[0_14px_38px_rgba(217,169,74,0.72)] sm:h-14 sm:w-14 ${
+        className={`relative flex h-12 w-12 items-center justify-center rounded-full bg-[#1E63FF] text-ink shadow-[0_10px_30px_rgba(30, 99, 255,0.5)] transition-all duration-300 hover:scale-110 hover:shadow-[0_14px_38px_rgba(30, 99, 255,0.72)] sm:h-14 sm:w-14 ${
           shaking ? "animate-shake" : ""
         }`}
       >
-        <span className="absolute inset-0 rounded-full border-2 border-[#D9A94A] animate-pulse-ring" />
+        <span className="absolute inset-0 rounded-full border-2 border-[#1E63FF] animate-pulse-ring" />
         <MessageCircle className="relative z-10 h-6 w-6 fill-white/15" />
       </button>
 
       {/* Interactive Tooltip (always opens inward toward viewport center) */}
       <div
-        className={`pointer-events-none hidden whitespace-nowrap rounded-xl border border-[#D9A94A]/40 bg-page/95 px-3.5 py-2 text-xs font-semibold text-ink shadow-xl transition-all duration-300 sm:block ${
+        className={`pointer-events-none hidden whitespace-nowrap rounded-xl border border-[#1E63FF]/40 bg-page/95 px-3.5 py-2 text-xs font-semibold text-ink shadow-xl transition-all duration-300 sm:block ${
           showTip ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0"
         }`}
       >

@@ -493,7 +493,7 @@ export function buildAtsHtml(model) {
       margin: 0;
       padding: 0;
       background: #ffffff;
-      color: #0B1226;
+      color: #0A1E5A;
       font-family: ${fontFamily};
       font-size: ${isAr ? "8.8pt" : "8.9pt"};
       line-height: ${isAr ? "1.38" : "1.34"};
@@ -505,30 +505,30 @@ export function buildAtsHtml(model) {
     header {
       margin-bottom: 9pt;
       padding-bottom: 7pt;
-      border-bottom: 1.5pt solid #0B1226;
+      border-bottom: 1.5pt solid #0A1E5A;
     }
     h1 {
       margin: 0 0 2.5pt 0;
       font-size: ${isAr ? "17pt" : "18pt"};
       font-weight: 700;
-      color: #0B1226;
+      color: #0A1E5A;
       line-height: 1.18;
     }
     .job-title {
       margin: 0 0 4pt 0;
       font-size: ${isAr ? "9.5pt" : "9.8pt"};
       font-weight: 600;
-      color: #0B1226;
+      color: #0A1E5A;
     }
     .contact-line {
       margin: 1.5pt 0 0 0;
       font-size: 8.3pt;
-      color: #8B95B0;
+      color: #5A6070;
       line-height: 1.35;
     }
     .contact-line span + span::before {
       content: " | ";
-      color: #8B95B0;
+      color: #5A6070;
     }
     .ltr-inline {
       unicode-bidi: isolate;
@@ -544,10 +544,10 @@ export function buildAtsHtml(model) {
     h2 {
       margin: 0 0 4pt 0;
       padding-bottom: 2pt;
-      border-bottom: 0.75pt solid #8B95B0;
+      border-bottom: 0.75pt solid #5A6070;
       font-size: ${isAr ? "10.2pt" : "10.2pt"};
       font-weight: 700;
-      color: #0B1226;
+      color: #0A1E5A;
       text-transform: ${isAr ? "none" : "uppercase"};
       letter-spacing: ${isAr ? "0" : "0.4pt"};
       break-after: avoid;
@@ -558,12 +558,12 @@ export function buildAtsHtml(model) {
     }
     .summary {
       font-size: 8.7pt;
-      color: #0B1226;
+      color: #0A1E5A;
       line-height: ${isAr ? "1.42" : "1.36"};
     }
     .skills-text {
       font-size: 8.5pt;
-      color: #0B1226;
+      color: #0A1E5A;
       line-height: ${isAr ? "1.45" : "1.4"};
     }
     .entry {
@@ -580,23 +580,23 @@ export function buildAtsHtml(model) {
     .entry-title {
       font-size: 9pt;
       font-weight: 700;
-      color: #0B1226;
+      color: #0A1E5A;
       margin-bottom: 1pt;
     }
     .entry-meta {
       font-size: 8.2pt;
       font-weight: 600;
-      color: #8B95B0;
+      color: #5A6070;
       margin-bottom: 1.5pt;
     }
     .entry-desc {
       font-size: 8.4pt;
-      color: #0B1226;
+      color: #0A1E5A;
       margin-bottom: 1.5pt;
     }
     .entry-tech {
       font-size: 8.1pt;
-      color: #8B95B0;
+      color: #5A6070;
     }
     ul.bullets {
       margin: 1pt 0 0 0;
@@ -606,7 +606,7 @@ export function buildAtsHtml(model) {
     ul.bullets li {
       margin-bottom: 1pt;
       font-size: 8.3pt;
-      color: #0B1226;
+      color: #0A1E5A;
     }
     ul.simple-list {
       margin: 0;
@@ -616,11 +616,11 @@ export function buildAtsHtml(model) {
     ul.simple-list li {
       margin-bottom: 2pt;
       font-size: 8.5pt;
-      color: #0B1226;
+      color: #0A1E5A;
     }
     .inline-text {
       font-size: 8.6pt;
-      color: #0B1226;
+      color: #0A1E5A;
     }
   </style>
 </head>

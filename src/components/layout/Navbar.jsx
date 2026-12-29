@@ -49,7 +49,7 @@ export default function Navbar() {
     <header
       className={`no-print fixed inset-x-0 top-0 z-40 w-full transition-all duration-300 ${
         scrolled
-          ? "border-b border-soft/15 bg-white/80 py-2.5 shadow-lg backdrop-blur-xl dark:bg-page/85"
+          ? "border-b border-soft/15 bg-white/90 py-2.5 shadow-lg backdrop-blur-xl"
           : "bg-transparent py-3 sm:py-4"
       }`}
     >
@@ -59,7 +59,7 @@ export default function Navbar() {
           href="#top"
           className="group flex min-w-0 items-center gap-2 rounded-xl px-0.5 py-1 transition sm:shrink-0 sm:gap-2.5 sm:px-1"
         >
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-accent/45 bg-page text-accent shadow-[0_0_16px_rgba(217,169,74,0.28)] transition-transform duration-300 group-hover:rotate-6 sm:h-9 sm:w-9">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-accent/45 bg-page text-accent shadow-[0_0_16px_rgba(30, 99, 255,0.28)] transition-transform duration-300 group-hover:rotate-6 sm:h-9 sm:w-9">
             <Code2 className="h-4 w-4 sm:h-5 sm:w-5" />
           </span>
           <div className="flex min-w-0 flex-col leading-none">
@@ -104,8 +104,8 @@ export default function Navbar() {
               onClick={() => setLang("ar")}
               className={`rounded-lg px-2 py-1 text-[11px] font-bold transition-all duration-200 sm:px-2.5 sm:text-xs ${
                 lang === "ar"
-                  ? "bg-accent text-ink shadow-sm dark:bg-accent dark:text-onaccent"
-                  : "text-soft hover:text-soft dark:text-soft dark:hover:text-ink"
+                  ? "bg-accent text-onaccent shadow-sm"
+                  : "text-soft hover:text-ink"
               }`}
             >
               عربي
@@ -116,8 +116,8 @@ export default function Navbar() {
               onClick={() => setLang("en")}
               className={`rounded-lg px-2 py-1 font-mono text-[11px] font-bold transition-all duration-200 sm:px-2.5 sm:text-xs ${
                 lang === "en"
-                  ? "bg-accent text-ink shadow-sm dark:bg-accent dark:text-onaccent"
-                  : "text-soft hover:text-soft dark:text-soft dark:hover:text-ink"
+                  ? "bg-accent text-onaccent shadow-sm"
+                  : "text-soft hover:text-ink"
               }`}
             >
               EN
@@ -130,7 +130,7 @@ export default function Navbar() {
             rel="noopener noreferrer"
             aria-label="LinkedIn"
             title="LinkedIn"
-            className="hidden h-9 w-9 items-center justify-center rounded-xl border border-soft/25 bg-white/80 text-[#D9A94A] backdrop-blur-md transition-all duration-300 hover:border-[#D9A94A] hover:bg-[#D9A94A] hover:text-ink dark:bg-page/85 dark:text-[#D9A94A] dark:hover:bg-[#D9A94A] dark:hover:text-ink sm:flex"
+            className="hidden h-9 w-9 items-center justify-center rounded-xl border border-soft/25 bg-white text-[#1E63FF] transition-all duration-300 hover:bg-[#1E63FF] hover:text-white sm:flex"
           >
             <Linkedin className="h-[17px] w-[17px]" />
           </a>
@@ -177,7 +177,7 @@ export default function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileOpen(false)}
-              className="flex items-center justify-center gap-2 rounded-xl border border-[#D9A94A]/30 bg-[#D9A94A]/10 px-3 py-2 text-xs font-semibold text-[#D9A94A] transition hover:bg-[#D9A94A] hover:text-ink dark:text-[#D9A94A]"
+              className="flex items-center justify-center gap-2 rounded-xl border border-[#1E63FF]/30 bg-[#1E63FF]/10 px-3 py-2 text-xs font-semibold text-[#1E63FF] transition hover:bg-[#1E63FF] hover:text-ink dark:text-[#1E63FF]"
             >
               <Linkedin className="h-4 w-4" />
               <span>LinkedIn</span>

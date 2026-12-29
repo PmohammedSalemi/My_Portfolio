@@ -11,12 +11,7 @@ import { getToolIconComponent, getToolName, isPureLatinText } from "@/lib/toolIc
 function SkillBar({ name, level, accent, isRtl, active }) {
   const safeLevel = Math.max(0, Math.min(100, Number(level) || 0));
 
-  const barGradient =
-    accent === "gold"
-      ? "from-accent via-accent to-accent"
-      : accent === "cyan"
-        ? "from-accent via-accent to-accent"
-        : "from-accent via-accent to-accent";
+  const barGradient = "bg-accent";
 
   return (
     <div className="flex min-w-0 flex-col gap-2">
@@ -39,7 +34,7 @@ function SkillBar({ name, level, accent, isRtl, active }) {
         style={{ justifyContent: "flex-start" }}
       >
         <div
-          className={`h-full shrink-0 rounded-full ${isRtl ? "bg-gradient-to-l" : "bg-gradient-to-r"} ${barGradient} transition-[width] duration-700 ease-out`}
+          className={`h-full shrink-0 rounded-full bg-accent transition-[width] duration-700 ease-out`}
           style={{ width: active ? `${safeLevel}%` : "0%" }}
         />
       </div>
@@ -48,7 +43,7 @@ function SkillBar({ name, level, accent, isRtl, active }) {
 }
 
 function ToolBadge({ tool, size = "md" }) {
-  const color = tool.color || "#D9A94A";
+  const color = tool.color || "#1E63FF";
   const boxCls =
     size === "sm"
       ? "h-9 w-9 rounded-lg p-1"

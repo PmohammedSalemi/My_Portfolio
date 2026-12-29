@@ -137,7 +137,7 @@ function buildPaginatedA4Pages(rootEl, lang, fontFamily) {
     pageEl.style.width = `${A4_CSS_WIDTH}px`;
     pageEl.style.height = `${A4_CSS_HEIGHT}px`;
     pageEl.style.backgroundColor = "#ffffff";
-    pageEl.style.color = "#0B1226";
+    pageEl.style.color = "#0A1E5A";
     pageEl.style.fontFamily = fontFamily;
     pageEl.style.letterSpacing = "0px";
     pageEl.style.direction = isAr ? "rtl" : "ltr";
@@ -171,15 +171,15 @@ function buildPaginatedA4Pages(rootEl, lang, fontFamily) {
     footerEl.style.right = "0px";
     footerEl.style.bottom = "0px";
     footerEl.style.height = `${FOOTER_HEIGHT}px`;
-    footerEl.style.borderTop = "1px solid #8B95B0";
-    footerEl.style.backgroundColor = "#E9EDF6";
+    footerEl.style.borderTop = "1px solid #5A6070";
+    footerEl.style.backgroundColor = "#F5F2EE";
     footerEl.style.paddingLeft = `${PAGE_PAD_X}px`;
     footerEl.style.paddingRight = `${PAGE_PAD_X}px`;
     footerEl.style.boxSizing = "border-box";
     footerEl.style.display = "table";
     footerEl.style.width = "100%";
     footerEl.style.fontSize = "11px";
-    footerEl.style.color = "#8B95B0";
+    footerEl.style.color = "#5A6070";
 
     const footerRow = document.createElement("div");
     footerRow.style.display = "table-row";
@@ -195,7 +195,7 @@ function buildPaginatedA4Pages(rootEl, lang, fontFamily) {
     rightCell.style.verticalAlign = "middle";
     rightCell.style.textAlign = isAr ? "left" : "right";
     rightCell.style.fontWeight = "700";
-    rightCell.style.color = "#0B1226";
+    rightCell.style.color = "#0A1E5A";
     rightCell.style.whiteSpace = "nowrap";
     rightCell.textContent = isAr
       ? `صفحة ${pageIndex + 1} من ${totalPages}`

@@ -87,8 +87,8 @@ export default function ProjectsSection() {
                 onClick={() => setFilter(f.id)}
                 className={`rounded-xl border px-4 py-2 text-xs font-bold transition-all duration-300 sm:text-sm ${
                   active
-                    ? "border-accent accent text-ink shadow-glow-accent dark:from-accent dark:to-accent dark:text-onaccent dark:shadow-glow-accent"
-                    : "border-soft/20 bg-white/75 text-soft hover:border-accent/50 hover:text-accent dark:bg-page/75 dark:text-soft dark:hover:border-accent/50 dark:hover:text-accent"
+                    ? "border-ink bg-ink text-onaccent shadow-glass"
+                    : "border-soft/25 bg-white text-soft hover:border-accent/50 hover:text-accent"
                 }`}
               >
                 {f.label}
@@ -174,7 +174,7 @@ export default function ProjectsSection() {
                         onClick={() => openProject(project)}
                         onMouseEnter={() => prefetchProject(project)}
                         onTouchStart={() => prefetchProject(project)}
-                        className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-accent px-3 py-2.5 text-xs font-bold text-ink transition hover:bg-accent dark:bg-accent dark:text-onaccent dark:hover:bg-accent sm:flex-1 sm:py-2"
+                        className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-accent px-3 py-2.5 text-xs font-bold text-onaccent transition hover:brightness-110 sm:flex-1 sm:py-2"
                       >
                         <ExternalLink className="h-3.5 w-3.5 shrink-0" />
                         <span>{s.viewProject}</span>

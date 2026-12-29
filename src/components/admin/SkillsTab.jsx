@@ -116,7 +116,7 @@ export default function SkillsTab({ draft, mutateDraft, lang, flash }) {
         <button
           type="button"
           onClick={() => setShowNewCat((v) => !v)}
-          className="inline-flex items-center gap-2 rounded-xl accent px-4 py-2.5 text-xs font-bold text-onaccent shadow-glow-accent"
+          className="inline-flex items-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-xs font-bold text-onaccent shadow-glow-accent"
         >
           <FolderPlus className="h-4 w-4" />
           <span>{isAr ? "إضافة فئة / عنوان رئيسي جديد" : "Add New Category"}</span>

@@ -116,7 +116,7 @@ export function normalizePortfolioData(raw) {
         id: tool.id || `tool-${idx}-${String(nameObj.en || nameObj.ar).toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
         name: nameObj,
         code: tool.code || String(nameObj.en || nameObj.ar).slice(0, 2).toUpperCase(),
-        color: tool.color || "#D9A94A",
+        color: tool.color || "#1E63FF",
         iconType: tool.iconType || (tool.imageUrl ? "image" : tool.iconName ? "library" : "code"),
         iconName: tool.iconName || "code2",
         imageUrl: tool.imageUrl || "",

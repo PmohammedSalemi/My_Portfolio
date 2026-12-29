@@ -82,10 +82,10 @@ export default function CvModal() {
                 className="h-20 w-20 rounded-2xl border-2 border-accent object-cover"
               />
               <div>
-                <h1 className="font-display text-2xl font-extrabold text-[#0B1226]">
+                <h1 className="font-display text-2xl font-extrabold text-[#0A1E5A]">
                   {personalInfo.name[lang]}
                 </h1>
-                <p className="mt-1 text-sm font-semibold text-[#D9A94A]">
+                <p className="mt-1 text-sm font-semibold text-[#1E63FF]">
                   {personalInfo.jobTitle[lang]}
                 </p>
                 <p className="mt-1 text-xs text-soft">
@@ -95,19 +95,19 @@ export default function CvModal() {
             </div>
             <div className="space-y-1.5 text-xs text-soft">
               <div className="flex items-center gap-2">
-                <MapPin className="h-3.5 w-3.5 text-[#D9A94A]" />
+                <MapPin className="h-3.5 w-3.5 text-[#1E63FF]" />
                 <span>{personalInfo.location[lang]}</span>
               </div>
               <div className="flex items-center gap-2">
-                <Mail className="h-3.5 w-3.5 text-[#D9A94A]" />
+                <Mail className="h-3.5 w-3.5 text-[#1E63FF]" />
                 <span dir="ltr">{personalInfo.email}</span>
               </div>
               <div className="flex items-center gap-2">
-                <Phone className="h-3.5 w-3.5 text-[#D9A94A]" />
+                <Phone className="h-3.5 w-3.5 text-[#1E63FF]" />
                 <span dir="ltr">{personalInfo.whatsappDisplay}</span>
               </div>
               <div className="flex items-center gap-2">
-                <Globe className="h-3.5 w-3.5 text-[#D9A94A]" />
+                <Globe className="h-3.5 w-3.5 text-[#1E63FF]" />
                 <span dir="ltr">{personalInfo.socials.instagram.handle}</span>
               </div>
             </div>
@@ -115,7 +115,7 @@ export default function CvModal() {
 
           {/* Summary */}
           <section className="mt-6">
-            <h2 className="mb-2 text-sm font-extrabold uppercase tracking-wide text-[#0B1226]">
+            <h2 className="mb-2 text-sm font-extrabold uppercase tracking-wide text-[#0A1E5A]">
               {t.cvModal.summaryTitle}
             </h2>
             <p className="text-xs leading-relaxed text-soft">
@@ -125,7 +125,7 @@ export default function CvModal() {
 
           {/* Skills */}
           <section className="mt-6">
-            <h2 className="mb-3 text-sm font-extrabold uppercase tracking-wide text-[#0B1226]">
+            <h2 className="mb-3 text-sm font-extrabold uppercase tracking-wide text-[#0A1E5A]">
               {t.cvModal.skillsTitle}
             </h2>
             <div className="grid gap-3 sm:grid-cols-2">
@@ -138,7 +138,7 @@ export default function CvModal() {
                       : ""
                   }`}
                 >
-                  <p className="mb-1.5 text-xs font-bold text-[#D9A94A]">{cat.title[lang]}</p>
+                  <p className="mb-1.5 text-xs font-bold text-[#1E63FF]">{cat.title[lang]}</p>
                   <div className="flex flex-wrap gap-x-2 gap-y-1 text-xs leading-relaxed text-soft">
                     {cat.skills.map((s, sIdx) => {
                       const label = typeof s.name === "string" ? s.name : s.name[lang];
@@ -160,7 +160,7 @@ export default function CvModal() {
 
           {/* Experience */}
           <section className="mt-6">
-            <h2 className="mb-3 text-sm font-extrabold uppercase tracking-wide text-[#0B1226]">
+            <h2 className="mb-3 text-sm font-extrabold uppercase tracking-wide text-[#0A1E5A]">
               {t.cvModal.experienceTitle}
             </h2>
             <div className="space-y-4">
@@ -168,7 +168,7 @@ export default function CvModal() {
                 <div key={exp.id} className="border-s-2 border-accent ps-3">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <h3 className="text-xs font-bold text-soft">{exp.role[lang]}</h3>
-                    <span className="font-mono text-[11px] font-semibold text-[#D9A94A]">
+                    <span className="font-mono text-[11px] font-semibold text-[#1E63FF]">
                       {exp.date[lang]}
                     </span>
                   </div>
@@ -184,7 +184,7 @@ export default function CvModal() {
           {/* Selected Projects + Certs */}
           <div className="mt-6 grid gap-5 sm:grid-cols-2">
             <section>
-              <h2 className="mb-2 text-sm font-extrabold uppercase tracking-wide text-[#0B1226]">
+              <h2 className="mb-2 text-sm font-extrabold uppercase tracking-wide text-[#0A1E5A]">
                 {t.cvModal.projectsTitle}
               </h2>
               <ul className="space-y-2 text-xs text-soft">
@@ -199,7 +199,7 @@ export default function CvModal() {
               </ul>
             </section>
             <section>
-              <h2 className="mb-2 text-sm font-extrabold uppercase tracking-wide text-[#0B1226]">
+              <h2 className="mb-2 text-sm font-extrabold uppercase tracking-wide text-[#0A1E5A]">
                 {t.cvModal.certsTitle}
               </h2>
               <ul className="space-y-2 text-xs text-soft">

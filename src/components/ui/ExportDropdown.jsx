@@ -141,7 +141,7 @@ export default function ExportDropdown({
                 top: "0px",
                 zIndex: -1,
                 pointerEvents: "none",
-                backgroundColor: "#E9EDF6",
+                backgroundColor: "#F5F2EE",
               }}
             >
               <div ref={setExportHost}>

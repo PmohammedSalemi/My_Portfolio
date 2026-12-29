@@ -12,7 +12,7 @@ const EMPTY_TOOL = {
   id: "",
   name: { ar: "", en: "" },
   code: "TL",
-  color: "#D9A94A",
+  color: "#1E63FF",
   iconType: "library",
   iconName: "code2",
   imageUrl: "",
@@ -26,7 +26,7 @@ function moveItem(arr, index, delta) {
 }
 
 function ToolPreview({ tool }) {
-  const color = tool.color || "#D9A94A";
+  const color = tool.color || "#1E63FF";
   if (tool.iconType === "image" && tool.imageUrl) {
     return (
       <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-soft/15 bg-page p-1.5">
@@ -80,7 +80,7 @@ export default function ToolsTab({ draft, mutateDraft, lang, flash }) {
           ? { ar: tool.name, en: tool.name }
           : { ar: tool.name?.ar || "", en: tool.name?.en || "" },
       code: tool.code || "TL",
-      color: tool.color || "#D9A94A",
+      color: tool.color || "#1E63FF",
       iconType: tool.iconType || (tool.imageUrl ? "image" : tool.iconName ? "library" : "code"),
       iconName: tool.iconName || "code2",
       imageUrl: tool.imageUrl || "",
@@ -164,7 +164,7 @@ export default function ToolsTab({ draft, mutateDraft, lang, flash }) {
         <button
           type="button"
           onClick={openNew}
-          className="inline-flex items-center gap-2 rounded-xl accent px-4 py-2.5 text-xs font-bold text-onaccent shadow-glow-accent"
+          className="inline-flex items-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-xs font-bold text-onaccent shadow-glow-accent"
         >
           <Plus className="h-4 w-4" />
           <span>{isAr ? "إضافة أداة جديدة" : "Add New Tool"}</span>

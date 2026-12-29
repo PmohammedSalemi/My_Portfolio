@@ -37,9 +37,9 @@ export default function CodeWindow({
         style={{ backgroundColor: "var(--bg-code-bar)" }}
       >
         <div className="flex min-w-0 flex-1 items-center gap-1.5 sm:gap-2">
-          <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#8B95B0] shadow-[0_0_8px_rgba(139,149,176,0.55)]" />
-          <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#D9A94A] shadow-[0_0_8px_rgba(139,149,176,0.55)]" />
-          <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#D9A94A] shadow-[0_0_8px_rgba(139,149,176,0.55)]" />
+          <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#5A6070] shadow-[0_0_8px_rgba(90, 96, 112,0.55)]" />
+          <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#1E63FF] shadow-[0_0_8px_rgba(90, 96, 112,0.55)]" />
+          <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#1E63FF] shadow-[0_0_8px_rgba(90, 96, 112,0.55)]" />
           <span className="ml-1.5 min-w-0 truncate font-mono text-[11px] text-soft dark:text-soft sm:ml-2">
             {title}
           </span>

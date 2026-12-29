@@ -142,9 +142,9 @@ export default function AboutSection() {
             </div>
 
             {/* WhatsApp Card */}
-            <div className="glass-panel flex min-w-0 items-start justify-between gap-3 rounded-2xl p-4 transition hover:border-[#D9A94A]/50 sm:gap-4 sm:p-5">
+            <div className="glass-panel flex min-w-0 items-start justify-between gap-3 rounded-2xl p-4 transition hover:border-[#1E63FF]/50 sm:gap-4 sm:p-5">
               <div className="flex min-w-0 flex-1 items-start gap-3 sm:gap-3.5">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#D9A94A]/15 text-[#D9A94A] dark:text-[#D9A94A] sm:h-11 sm:w-11">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#1E63FF]/15 text-[#1E63FF] dark:text-[#1E63FF] sm:h-11 sm:w-11">
                   <MessageCircle className="h-5 w-5" />
                 </span>
                 <div className="min-w-0 flex-1">
@@ -161,7 +161,7 @@ export default function AboutSection() {
                     href={`https://wa.me/${personalInfo.whatsappNumber}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-2.5 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#D9A94A]/15 px-3 py-1.5 text-xs font-semibold text-accent transition hover:bg-[#D9A94A] hover:text-ink dark:text-[#D9A94A] sm:w-auto sm:justify-start"
+                    className="mt-2.5 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#1E63FF]/15 px-3 py-1.5 text-xs font-semibold text-accent transition hover:bg-[#1E63FF] hover:text-ink dark:text-[#1E63FF] sm:w-auto sm:justify-start"
                   >
                     <span>{s.infoCards.chatNow}</span>
                     <ExternalLink className="h-3.5 w-3.5 shrink-0" />

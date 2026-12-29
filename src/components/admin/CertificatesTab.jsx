@@ -87,7 +87,7 @@ async function compressCertificateImage(file) {
   const ctx = canvas.getContext("2d");
   if (!ctx) return file;
 
-  ctx.fillStyle = "#0B1226";
+  ctx.fillStyle = "#0A1E5A";
   ctx.fillRect(0, 0, targetW, targetH);
   ctx.drawImage(img, 0, 0, targetW, targetH);
 
@@ -550,7 +550,7 @@ export default function CertificatesTab({
         <button
           type="button"
           onClick={openCreateForm}
-          className="inline-flex items-center gap-2 rounded-xl accent px-4 py-2.5 text-xs font-bold text-onaccent shadow-glow-accent transition hover:brightness-105"
+          className="inline-flex items-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-xs font-bold text-onaccent shadow-glow-accent transition hover:brightness-105"
         >
           <Plus className="h-4 w-4" />
           <span>{isAr ? "إضافة شهادة" : "Add Certificate"}</span>
@@ -930,7 +930,7 @@ export default function CertificatesTab({
                   type="checkbox"
                   checked={form.featured}
                   onChange={(e) => setForm((p) => ({ ...p, featured: e.target.checked }))}
-                  className="h-4 w-4 accent-[#D9A94A]"
+                  className="h-4 w-4 accent-[#1E63FF]"
                 />
                 <div className="min-w-0">
                   <span className="flex items-center gap-1.5 text-xs font-bold text-ink">
@@ -981,7 +981,7 @@ export default function CertificatesTab({
             <button
               type="submit"
               disabled={submitting || uploadingImage}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl accent px-6 py-2.5 text-xs font-bold text-onaccent shadow-glow-accent transition hover:brightness-105 disabled:opacity-60 sm:w-auto"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-6 py-2.5 text-xs font-bold text-onaccent shadow-glow-accent transition hover:brightness-105 disabled:opacity-60 sm:w-auto"
             >
               {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
               <span>

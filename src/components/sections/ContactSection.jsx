@@ -220,9 +220,9 @@ export default function ContactSection() {
                   href={`https://wa.me/${personalInfo.whatsappNumber}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex min-w-0 items-center gap-3 rounded-2xl border border-soft/15 bg-white/70 p-3 transition hover:border-[#D9A94A]/60 dark:bg-page/60 sm:gap-3.5 sm:p-3.5"
+                  className="flex min-w-0 items-center gap-3 rounded-2xl border border-soft/15 bg-white/70 p-3 transition hover:border-[#1E63FF]/60 dark:bg-page/60 sm:gap-3.5 sm:p-3.5"
                 >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#D9A94A]/15 text-[#D9A94A] dark:text-[#D9A94A]">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#1E63FF]/15 text-[#1E63FF] dark:text-[#1E63FF]">
                     <MessageCircle className="h-5 w-5" />
                   </span>
                   <span dir="ltr" className="min-w-0 flex-1 break-words font-mono text-xs font-bold text-soft dark:text-soft sm:text-sm">
@@ -237,9 +237,9 @@ export default function ContactSection() {
                   }
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex min-w-0 items-center gap-3 rounded-2xl border border-soft/15 bg-white/70 p-3 transition hover:border-[#D9A94A]/60 dark:bg-page/60 sm:gap-3.5 sm:p-3.5"
+                  className="flex min-w-0 items-center gap-3 rounded-2xl border border-soft/15 bg-white/70 p-3 transition hover:border-[#1E63FF]/60 dark:bg-page/60 sm:gap-3.5 sm:p-3.5"
                 >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#D9A94A]/15 text-[#D9A94A] dark:text-[#D9A94A]">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#1E63FF]/15 text-[#1E63FF] dark:text-[#1E63FF]">
                     <Linkedin className="h-5 w-5" />
                   </span>
                   <span dir="ltr" className="min-w-0 flex-1 break-all font-mono text-xs font-semibold text-soft dark:text-soft sm:break-words sm:text-sm">
