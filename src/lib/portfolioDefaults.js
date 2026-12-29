@@ -160,13 +160,123 @@ export function normalizePortfolioData(raw) {
     )
   );
 
+  const normalizeBilingual = (val) => {
+    if (typeof val === "string") return { ar: val, en: val };
+    return {
+      ar: val?.ar || "",
+      en: val?.en || "",
+    };
+  };
+
+  const validStatuses = new Set(["", "live", "in_progress", "completed"]);
+
+  const projects = (Array.isArray(raw.projects) ? raw.projects : []).map((proj, idx) => {
+    const rawMetrics = Array.isArray(proj.metrics) ? proj.metrics : [];
+    const metrics = rawMetrics
+      .map((m) => ({
+        value: typeof m?.value === "string" ? m.value : String(m?.value ?? ""),
+        label: normalizeBilingual(m?.label),
+      }))
+      .filter((m) => m.value.trim() || m.label.ar.trim() || m.label.en.trim());
+
+    const rawTestimonial = proj.testimonial && typeof proj.testimonial === "object" ? proj.testimonial : {};
+
+    return {
+      ...proj,
+      id: proj.id || `proj-${idx + 1}`,
+      role: normalizeBilingual(proj.role),
+      date: typeof proj.date === "string" ? proj.date : "",
+      status: validStatuses.has(proj.status) ? proj.status : "",
+      designDecision: normalizeBilingual(proj.designDecision),
+      constraintProblem: normalizeBilingual(proj.constraintProblem),
+      limitations: normalizeBilingual(proj.limitations),
+      metrics,
+      testimonial: {
+        quote: normalizeBilingual(rawTestimonial.quote),
+        clientName: normalizeBilingual(rawTestimonial.clientName),
+      },
+    };
+  });
+
+  const personalInfo = {
+    ...(raw.personalInfo || {}),
+    heroPositioning: {
+      ar:
+        raw.personalInfo?.heroPositioning?.ar ??
+        "الواجهة الجميلة ما تكفي، لازم تشتغل وتنباع",
+      en:
+        raw.personalInfo?.heroPositioning?.en ??
+        "A pretty interface isn't enough — it has to work and sell",
+      highlightAr: raw.personalInfo?.heroPositioning?.highlightAr ?? "وتنباع",
+      highlightEn: raw.personalInfo?.heroPositioning?.highlightEn ?? "sell",
+    },
+  };
+
+  const DEFAULT_WORK_PRINCIPLES = [
+    {
+      id: "wp-1",
+      title: { ar: "التصميم قبل الكود", en: "Design Before Code" },
+      desc: {
+        ar: "أخذ موافقة العميل على النموذج أولًا قبل كتابة سطر كود واحد.",
+        en: "Getting client approval on the prototype first before writing code.",
+      },
+    },
+    {
+      id: "wp-2",
+      title: { ar: "اختبار على مقاسات الشاشات", en: "Multi-Screen Testing" },
+      desc: {
+        ar: "أختبر على مقاسات شاشات مختلفة قبل التسليم لضمان تجربة متقنة.",
+        en: "Testing across different screen sizes before delivery.",
+      },
+    },
+    {
+      id: "wp-3",
+      title: { ar: "أرقام ونتائج واضحة", en: "Clear Numbers & Results" },
+      desc: {
+        ar: "كل مشروع له أرقام ونتائج واضحة مو وعود.",
+        en: "Every project delivers clear numbers and results, not promises.",
+      },
+    },
+    {
+      id: "wp-4",
+      title: { ar: "تسليم على مراحل", en: "Phased Delivery" },
+      desc: {
+        ar: "أسلّم على مراحل وترى التقدم أولًا بأول.",
+        en: "Delivering in clear milestones so you see progress step by step.",
+      },
+    },
+  ];
+
+  const workPrinciples = Array.isArray(raw.workPrinciples)
+    ? raw.workPrinciples.map((item, idx) => ({
+        id: item?.id || `wp-${idx + 1}`,
+        title: normalizeBilingual(item?.title),
+        desc: normalizeBilingual(item?.desc),
+      }))
+    : DEFAULT_WORK_PRINCIPLES;
+
+  const articles = (Array.isArray(raw.articles) ? raw.articles : []).map((art, idx) => ({
+    id: art?.id || `article-${idx + 1}`,
+    title: normalizeBilingual(art?.title),
+    summary: normalizeBilingual(art?.summary),
+    content: normalizeBilingual(art?.content),
+    coverImage: typeof art?.coverImage === "string" ? art.coverImage : "",
+    category: normalizeBilingual(art?.category),
+    publishedAt: typeof art?.publishedAt === "string" ? art.publishedAt : "",
+    status: art?.status === "published" ? "published" : "draft",
+  }));
+
   return {
     ...raw,
+    personalInfo,
     cv,
     masteredTools,
     testimonials,
     skillCategories,
     certificates,
+    projects,
+    workPrinciples,
+    articles,
   };
 }
 

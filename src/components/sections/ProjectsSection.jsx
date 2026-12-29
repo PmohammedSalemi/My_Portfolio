@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { ExternalLink, Github } from "lucide-react";
@@ -56,6 +56,20 @@ export default function ProjectsSection() {
     },
     [prefetchProject]
   );
+
+  useEffect(() => {
+    const onOpenProject = (event) => {
+      const targetId = event?.detail?.projectId;
+      if (!targetId) return;
+      const found = projects.find((p) => p.id === targetId);
+      if (!found) return;
+      const sectionEl = document.getElementById("projects");
+      if (sectionEl) sectionEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      openProject(found);
+    };
+    window.addEventListener("open-portfolio-project", onOpenProject);
+    return () => window.removeEventListener("open-portfolio-project", onOpenProject);
+  }, [projects, openProject]);
 
   const handleLink = useCallback(
     (url, label) => {
@@ -202,6 +216,7 @@ export default function ProjectsSection() {
           project={selected}
           lang={lang}
           s={s}
+          whatsappNumber={data?.personalInfo?.whatsappNumber}
           onClose={() => setSelected(null)}
           onLink={handleLink}
         />

@@ -221,6 +221,41 @@ export default function HeroSection() {
               </span>
             </h1>
 
+            {/* Positioning Statement */}
+            {(() => {
+              const pos = personalInfo?.heroPositioning || {};
+              const rawSentence =
+                (lang === "ar" ? pos.ar : pos.en) ||
+                (lang === "ar"
+                  ? "الواجهة الجميلة ما تكفي، لازم تشتغل وتنباع"
+                  : "A pretty interface isn't enough — it has to work and sell");
+              const highlightWord = (
+                (lang === "ar" ? pos.highlightAr : pos.highlightEn) || ""
+              ).trim();
+              const words = rawSentence.trim().split(/\s+/).filter(Boolean);
+              if (words.length === 0) return null;
+
+              const matchIdx = highlightWord
+                ? words.findIndex((w) => w.includes(highlightWord))
+                : words.length - 1;
+              const targetIdx = matchIdx >= 0 ? matchIdx : words.length - 1;
+
+              return (
+                <p className="mt-3.5 break-words font-display text-base font-bold leading-relaxed text-slate-800 dark:text-slate-100 sm:text-xl lg:text-2xl">
+                  {words.map((word, idx) => (
+                    <span key={`pos-w-${idx}`}>
+                      {idx > 0 ? " " : ""}
+                      {idx === targetIdx ? (
+                        <span className="text-amber-600 dark:text-gold">{word}</span>
+                      ) : (
+                        word
+                      )}
+                    </span>
+                  ))}
+                </p>
+              );
+            })()}
+
             {/* Job Title */}
             <p className="mt-4 break-words text-sm font-semibold tracking-wide text-body dark:text-body sm:text-base lg:text-lg">
               {jobTitleParts.map((part, index) => (

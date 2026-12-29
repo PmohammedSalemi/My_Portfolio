@@ -4,13 +4,20 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import {
+  AlertTriangle,
+  Briefcase,
+  Calendar,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
   ExternalLink,
   Github,
+  Lightbulb,
   MessageCircle,
+  Quote,
   RotateCcw,
+  ShieldAlert,
+  TrendingUp,
   X,
   ZoomIn,
   ZoomOut,
@@ -31,7 +38,14 @@ function getTouchDistance(touches) {
   return Math.hypot(dx, dy);
 }
 
-export default function ProjectModal({ project, lang, s, onClose, onLink }) {
+export default function ProjectModal({
+  project,
+  lang,
+  s,
+  whatsappNumber,
+  onClose,
+  onLink,
+}) {
   const [activeImgIdx, setActiveImgIdx] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [mainLoaded, setMainLoaded] = useState(false);
@@ -465,122 +479,267 @@ export default function ProjectModal({ project, lang, s, onClose, onLink }) {
 
           {/* Project title & details cleanly below the images */}
           <div className="p-4 sm:p-6 md:p-8">
-            <span className="mb-2 inline-block rounded-full border border-accent/50 bg-accent/10 px-3 py-0.5 font-mono text-[11px] font-semibold uppercase text-accent dark:text-accent sm:hidden">
-              {project.category}
-            </span>
-            <h3 className="break-words font-display text-xl font-extrabold text-soft dark:text-ink sm:text-2xl">
-              {project.title[lang]}
-            </h3>
+            {(() => {
+              const otherLang = lang === "ar" ? "en" : "ar";
+              const pickText = (val) => {
+                if (!val) return "";
+                if (typeof val === "string") return val.trim();
+                return (val[lang] || val[otherLang] || "").trim();
+              };
 
-            <p className="mt-3 break-words text-sm leading-relaxed text-soft dark:text-soft sm:text-[15px]">
-              {project.fullDesc[lang]}
-            </p>
+              const roleText = pickText(project.role);
+              const dateText = (project.date || "").trim();
+              const statusKey = (project.status || "").trim();
+              const statusLabel = statusKey && s.modalStatusLabels?.[statusKey]
+                ? s.modalStatusLabels[statusKey]
+                : "";
+              const statusStyle =
+                statusKey === "live"
+                  ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                  : statusKey === "in_progress"
+                    ? "border-accent/50 bg-accent/15 text-accent"
+                    : "border-accent/40 bg-accent/10 text-accent";
 
-            {detailRows.length > 0 ? (
-              <dl className="mt-5 space-y-2.5 rounded-2xl border border-soft/15 bg-soft/40 p-4">
-                {detailRows.map((row) => (
-                  <div key={row.label} className="grid gap-0.5 sm:grid-cols-[auto,1fr] sm:gap-3">
-                    <dt className="text-xs font-bold text-accent">{row.label}</dt>
-                    <dd className="break-words text-sm leading-relaxed text-ink">{row.value}</dd>
+              const highlightsList = Array.isArray(project.highlights?.[lang]) && project.highlights[lang].length > 0
+                ? project.highlights[lang]
+                : Array.isArray(project.highlights?.[otherLang])
+                  ? project.highlights[otherLang]
+                  : [];
+
+              const techList = Array.isArray(project.technologies)
+                ? project.technologies.filter((t) => Boolean(t && t.trim()))
+                : [];
+
+              const metricsList = (Array.isArray(project.metrics) ? project.metrics : [])
+                .map((m) => ({
+                  value: (m?.value || "").trim(),
+                  label: pickText(m?.label),
+                }))
+                .filter((m) => m.value || m.label);
+
+              const designDecisionText = pickText(project.designDecision);
+              const constraintText = pickText(project.constraintProblem);
+              const limitationsText = pickText(project.limitations);
+
+              const testimonialQuote = pickText(project.testimonial?.quote);
+              const testimonialClient = pickText(project.testimonial?.clientName);
+
+              const liveUrl = (project.liveUrl || "").trim();
+              const githubUrl = (project.githubUrl || "").trim();
+
+              const cleanPhone = String(whatsappNumber || "966501063909").replace(/[^0-9]/g, "");
+              const projectTitle = pickText(project.title);
+              const whatsappMsg = `${s.whatsappProjectMsg} "${projectTitle}"`;
+              const whatsappHref = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(whatsappMsg)}`;
+
+              const caseStudyCards = [
+                {
+                  key: "designDecision",
+                  title: s.modalDesignDecisionTitle,
+                  body: designDecisionText,
+                  Icon: Lightbulb,
+                  accent: "border-accent/30 bg-accent/5 text-accent",
+                },
+                {
+                  key: "constraintProblem",
+                  title: s.modalConstraintTitle,
+                  body: constraintText,
+                  Icon: AlertTriangle,
+                  accent: "border-soft/20 bg-soft/40 text-accent",
+                },
+                {
+                  key: "limitations",
+                  title: s.modalLimitationsTitle,
+                  body: limitationsText,
+                  Icon: ShieldAlert,
+                  accent: "border-soft/20 bg-soft/40 text-ink",
+                },
+              ].filter((c) => Boolean(c.body));
+
+              return (
+                <>
+                  <div className="mb-2 flex flex-wrap items-center gap-2">
+                    <span className="inline-block rounded-full border border-accent/50 bg-accent/10 px-3 py-0.5 font-mono text-[11px] font-semibold uppercase text-accent dark:text-accent sm:hidden">
+                      {project.category}
+                    </span>
+                    {statusLabel ? (
+                      <span
+                        className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-0.5 text-xs font-bold ${statusStyle}`}
+                      >
+                        <span className="h-1.5 w-1.5 rounded-full bg-current" />
+                        <span>{statusLabel}</span>
+                      </span>
+                    ) : null}
                   </div>
-                ))}
-              </dl>
-            ) : null}
 
-            {metrics.length > 0 ? (
-              <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
-                {metrics.map((m, i) => (
-                  <div
-                    key={`metric-${i}`}
-                    className="rounded-xl border border-soft/15 bg-white p-3 text-center shadow-sm"
-                  >
-                    <div dir="ltr" className="break-words font-display text-lg font-extrabold text-accent">
-                      {(m.value || "").trim() || "—"}
+                  <h3 className="break-words font-display text-xl font-extrabold text-soft dark:text-ink sm:text-2xl">
+                    {projectTitle}
+                  </h3>
+
+                  {roleText || dateText ? (
+                    <div className="mt-3 flex flex-wrap gap-2.5">
+                      {roleText ? (
+                        <div className="inline-flex items-center gap-2 rounded-xl border border-soft/20 bg-soft/40 px-3 py-1.5 text-xs text-ink">
+                          <Briefcase className="h-3.5 w-3.5 shrink-0 text-accent" />
+                          <span className="font-semibold text-soft">{s.modalRoleLabel}:</span>
+                          <span className="font-bold">{roleText}</span>
+                        </div>
+                      ) : null}
+                      {dateText ? (
+                        <div className="inline-flex items-center gap-2 rounded-xl border border-soft/20 bg-soft/40 px-3 py-1.5 text-xs text-ink">
+                          <Calendar className="h-3.5 w-3.5 shrink-0 text-accent" />
+                          <span className="font-semibold text-soft">{s.modalDateLabel}:</span>
+                          <span className="font-bold">{dateText}</span>
+                        </div>
+                      ) : null}
                     </div>
-                    <div className="mt-0.5 break-words text-[11px] font-medium leading-snug text-soft">
-                      {pickLocalized(m.label)}
+                  ) : null}
+
+                  {pickText(project.fullDesc) ? (
+                    <p className="mt-3 break-words text-sm leading-relaxed text-soft dark:text-soft sm:text-[15px]">
+                      {pickText(project.fullDesc)}
+                    </p>
+                  ) : null}
+
+                  {metricsList.length > 0 ? (
+                    <div className="mt-6">
+                      <h4 className="mb-2.5 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-soft dark:text-accent">
+                        <TrendingUp className="h-3.5 w-3.5" />
+                        <span>{s.modalMetricsTitle}</span>
+                      </h4>
+                      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                        {metricsList.map((m, idx) => (
+                          <div
+                            key={`proj-metric-${idx}`}
+                            className="rounded-xl border border-soft/15 bg-white p-3 text-center shadow-sm"
+                          >
+                            {m.value ? (
+                              <div
+                                dir="ltr"
+                                className="break-words font-display text-lg font-extrabold text-accent sm:text-xl"
+                              >
+                                {m.value}
+                              </div>
+                            ) : null}
+                            {m.label ? (
+                              <div className="mt-0.5 break-words text-[11px] font-medium leading-snug text-soft">
+                                {m.label}
+                              </div>
+                            ) : null}
+                          </div>
+                        ))}
+                      </div>
                     </div>
+                  ) : null}
+
+                  {highlightsList.length > 0 ? (
+                    <div className="mt-6">
+                      <h4 className="mb-2.5 text-xs font-bold uppercase tracking-wide text-soft dark:text-accent">
+                        {s.modalHighlightsTitle}
+                      </h4>
+                      <ul className="space-y-2">
+                        {highlightsList.map((item, i) => (
+                          <li
+                            key={i}
+                            className="flex min-w-0 items-start gap-2 text-sm text-soft dark:text-soft"
+                          >
+                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                            <span className="min-w-0 break-words">{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ) : null}
+
+                  {techList.length > 0 ? (
+                    <div className="mt-6">
+                      <h4 className="mb-2.5 text-xs font-bold uppercase tracking-wide text-soft dark:text-accent">
+                        {s.modalTechTitle}
+                      </h4>
+                      <div className="flex flex-wrap gap-2">
+                        {techList.map((tech) => (
+                          <span
+                            key={tech}
+                            dir="ltr"
+                            className="max-w-full break-words rounded-lg border border-accent/30 bg-accent/10 px-3 py-1 font-mono text-xs font-semibold text-accent dark:border-accent/30 dark:bg-accent/10 dark:text-accent"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  ) : null}
+
+                  {caseStudyCards.length > 0 ? (
+                    <div className="mt-6 space-y-3">
+                      {caseStudyCards.map(({ key, title, body, Icon, accent }) => (
+                        <div
+                          key={key}
+                          className={`rounded-xl border p-3.5 sm:p-4 ${accent}`}
+                        >
+                          <div className="mb-1.5 flex items-center gap-2 text-xs font-bold uppercase tracking-wide">
+                            <Icon className="h-4 w-4 shrink-0" />
+                            <span>{title}</span>
+                          </div>
+                          <p className="break-words text-sm leading-relaxed text-ink">
+                            {body}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  ) : null}
+
+                  {testimonialQuote ? (
+                    <figure className="mt-6 rounded-2xl border border-soft/15 bg-white p-4 shadow-sm">
+                      <div className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-accent">
+                        <Quote className="h-4 w-4 shrink-0" />
+                        <span>{s.modalTestimonialTitle}</span>
+                      </div>
+                      <blockquote className="break-words text-sm italic leading-relaxed text-ink">
+                        “{testimonialQuote}”
+                      </blockquote>
+                      {testimonialClient ? (
+                        <figcaption className="mt-2 text-xs font-bold text-accent">
+                          — {testimonialClient}
+                        </figcaption>
+                      ) : null}
+                    </figure>
+                  ) : null}
+
+                  <div className="mt-7 flex flex-col gap-3 border-t border-soft/15 pt-5 sm:flex-row sm:flex-wrap">
+                    {liveUrl ? (
+                      <button
+                        type="button"
+                        onClick={() => onLink(liveUrl, s.livePreviewBtn)}
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-sm font-bold text-onaccent transition hover:brightness-105 sm:flex-1"
+                      >
+                        <ExternalLink className="h-4 w-4 shrink-0" />
+                        <span>{s.livePreviewBtn}</span>
+                      </button>
+                    ) : null}
+                    {githubUrl ? (
+                      <button
+                        type="button"
+                        onClick={() => onLink(githubUrl, s.sourceCodeBtn)}
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-soft/25 px-5 py-2.5 text-sm font-semibold text-soft transition hover:border-accent hover:text-accent dark:text-soft dark:hover:border-accent dark:hover:text-accent sm:flex-1"
+                      >
+                        <Github className="h-4 w-4 shrink-0" />
+                        <span>{s.sourceCodeBtn}</span>
+                      </button>
+                    ) : null}
+                    <a
+                      href={whatsappHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#25D366] px-5 py-2.5 text-sm font-bold text-[#0A1E5A] transition hover:brightness-105 sm:flex-1"
+                    >
+                      <MessageCircle className="h-4 w-4 shrink-0" />
+                      <span>{s.whatsappContactBtn}</span>
+                    </a>
                   </div>
-                ))}
-              </div>
-            ) : null}
-
-            {testimonialQuote ? (
-              <figure className="mt-5 rounded-2xl border border-soft/15 bg-white p-4 shadow-sm">
-                <blockquote className="break-words text-sm leading-relaxed text-ink">
-                  “{testimonialQuote}”
-                </blockquote>
-                {testimonialName ? (
-                  <figcaption className="mt-2 text-xs font-bold text-accent">
-                    — {testimonialName}
-                  </figcaption>
-                ) : null}
-              </figure>
-            ) : null}
-
-            <div className="mt-6">
-              <h4 className="mb-2.5 text-xs font-bold uppercase tracking-wide text-soft dark:text-accent">
-                {s.modalHighlightsTitle}
-              </h4>
-              <ul className="space-y-2">
-                {project.highlights[lang].map((item, i) => (
-                  <li
-                    key={i}
-                    className="flex min-w-0 items-start gap-2 text-sm text-soft dark:text-soft"
-                  >
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
-                    <span className="min-w-0 break-words">{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="mt-6">
-              <h4 className="mb-2.5 text-xs font-bold uppercase tracking-wide text-soft dark:text-accent">
-                {s.modalTechTitle}
-              </h4>
-              <div className="flex flex-wrap gap-2">
-                {project.technologies.map((tech) => (
-                  <span
-                    key={tech}
-                    dir="ltr"
-                    className="max-w-full break-words rounded-lg border border-accent/30 bg-accent/10 px-3 py-1 font-mono text-xs font-semibold text-accent dark:border-accent/30 dark:bg-accent/10 dark:text-accent"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div className="mt-7 flex flex-col gap-3 border-t border-soft/15 pt-5 sm:flex-row sm:flex-wrap">
-              {whatsappNumber ? (
-                <a
-                  href={whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#25D366] px-5 py-2.5 text-sm font-bold text-[#0A1E5A] transition hover:brightness-105 sm:flex-1"
-                >
-                  <MessageCircle className="h-4 w-4 shrink-0" />
-                  <span>{isAr ? "تواصل عبر واتساب" : "Chat on WhatsApp"}</span>
-                </a>
-              ) : null}
-              <button
-                type="button"
-                onClick={() => onLink(project.liveUrl, s.livePreviewBtn)}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl accent px-5 py-2.5 text-sm font-bold text-onaccent transition hover:brightness-105 sm:flex-1"
-              >
-                <ExternalLink className="h-4 w-4 shrink-0" />
-                <span>{s.livePreviewBtn}</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => onLink(project.githubUrl, s.sourceCodeBtn)}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-soft/25 px-5 py-2.5 text-sm font-semibold text-soft transition hover:border-accent hover:text-accent dark:text-soft dark:hover:border-accent dark:hover:text-accent sm:flex-1"
-              >
-                <Github className="h-4 w-4 shrink-0" />
-                <span>{s.sourceCodeBtn}</span>
-              </button>
-            </div>
+                </>
+              );
+            })()}
           </div>
         </div>
       </div>

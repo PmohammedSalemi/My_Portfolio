@@ -8,11 +8,14 @@ import ProjectsSection from "@/components/sections/ProjectsSection";
 import CertificatesSection from "@/components/sections/CertificatesSection";
 import AmbitionsSection from "@/components/sections/AmbitionsSection";
 import ServicesSection from "@/components/sections/ServicesSection";
+import WorkPrinciplesSection from "@/components/sections/WorkPrinciplesSection";
 import TestimonialsSection from "@/components/sections/TestimonialsSection";
 import BlogSection from "@/components/sections/BlogSection";
+import ArticlesSection from "@/components/sections/ArticlesSection";
 import ContactSection from "@/components/sections/ContactSection";
 import Footer from "@/components/layout/Footer";
 import FloatingWhatsApp from "@/components/ui/FloatingWhatsApp";
+import PortfolioAssistant from "@/components/ui/PortfolioAssistant";
 import BackToTop from "@/components/ui/BackToTop";
 import Toast from "@/components/ui/Toast";
 
@@ -32,12 +35,15 @@ export default function HomePage() {
         <CertificatesSection />
         <AmbitionsSection />
         <ServicesSection />
+        <WorkPrinciplesSection />
         <TestimonialsSection />
         <BlogSection />
+        <ArticlesSection />
         <ContactSection />
       </main>
       <Footer />
       <FloatingWhatsApp />
+      <PortfolioAssistant />
       <BackToTop />
       <Toast />
     </>

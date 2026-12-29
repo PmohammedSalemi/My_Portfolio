@@ -398,6 +398,9 @@ export function buildAtsHtml(model) {
 
   const dir = isAr ? "rtl" : "ltr";
   const fontFamily = isAr ? FONT_PDF_AR : FONT_PDF_EN;
+  const effectiveFontFamily = isAr
+    ? `"IBM Plex Sans Arabic", ${fontFamily}`
+    : fontFamily;
   const separator = isAr ? "، " : ", ";
 
   const contactLine1Parts = [
@@ -481,6 +484,11 @@ export function buildAtsHtml(model) {
 <head>
   <meta charset="utf-8" />
   <title>${escapeHtml(fullName)} - ${isAr ? "السيرة الذاتية ATS" : "ATS Resume"}</title>
+  ${
+    isAr
+      ? '<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />'
+      : ""
+  }
   <style>
     @page {
       size: A4 portrait;
@@ -494,13 +502,27 @@ export function buildAtsHtml(model) {
       padding: 0;
       background: #ffffff;
       color: #0A1E5A;
-      font-family: ${fontFamily};
+      font-family: ${effectiveFontFamily};
       font-size: ${isAr ? "8.8pt" : "8.9pt"};
       line-height: ${isAr ? "1.38" : "1.34"};
       direction: ${dir};
       text-align: ${isAr ? "right" : "left"};
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
+    }
+    @media screen {
+      body {
+        max-width: 210mm;
+        margin: 0 auto;
+        padding: 11mm 13mm;
+      }
+    }
+    @media print {
+      body {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+      }
     }
     header {
       margin-bottom: 9pt;
@@ -734,15 +756,27 @@ async function findBrowserExecutable() {
 }
 
 /**
+ * Generates clean, printable single-column ATS HTML (true selectable/searchable text)
+ * used as a zero-binary vector PDF fallback on serverless hosts like Vercel.
+ */
+export function buildAtsPrintableHtml(data, lang = "en") {
+  const model = buildAtsResumeData(data, lang);
+  return buildAtsHtml(model);
+}
+
+/**
  * Generates a TRUE text-based, selectable, copyable, searchable PDF using headless Chromium.
  * ZERO html2canvas, ZERO images, pure vector text layer with proper Arabic RTL shaping & ToUnicode CMap.
  */
 export async function generateAtsPdfBuffer(data, lang = "en") {
   const browserPath = await findBrowserExecutable();
   if (!browserPath) {
-    throw new Error(
-      "Headless browser (Chrome/Edge/Chromium) not found for ATS PDF text generation. Set CHROME_PATH env variable."
+    const err = new Error(
+      "Headless browser (Chrome/Edge/Chromium) is not available on this server environment."
     );
+    err.code = "ATS_PDF_BROWSER_UNAVAILABLE";
+    err.status = 503;
+    throw err;
   }
 
   const model = buildAtsResumeData(data, lang);

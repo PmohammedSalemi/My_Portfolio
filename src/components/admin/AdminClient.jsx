@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   Award,
+  BookOpen,
   Briefcase,
   Camera,
   CheckCircle2,
@@ -14,6 +15,7 @@ import {
   FileText,
   FolderKanban,
   ImagePlus,
+  Layers,
   LayoutDashboard,
   Loader2,
   Lock,
@@ -40,6 +42,8 @@ import SkillsTab from "./SkillsTab";
 import ToolsTab from "./ToolsTab";
 import TestimonialsTab from "./TestimonialsTab";
 import CertificatesTab from "./CertificatesTab";
+import WorkPrinciplesTab from "./WorkPrinciplesTab";
+import ArticlesTab from "./ArticlesTab";
 
 const MAX_PROJECT_IMAGES = 5;
 const SERVER_ALLOWED_IMAGE_TYPES = new Set(["image/jpeg", "image/jpg", "image/png", "image/webp"]);
@@ -58,13 +62,16 @@ const EMPTY_PROJECT = {
   technologies: [],
   highlights: { ar: [], en: [] },
   role: { ar: "", en: "" },
-  projectDate: { ar: "", en: "" },
-  status: { ar: "", en: "" },
-  decision: { ar: "", en: "" },
-  constraint: { ar: "", en: "" },
+  date: "",
+  status: "",
+  designDecision: { ar: "", en: "" },
+  constraintProblem: { ar: "", en: "" },
   limitations: { ar: "", en: "" },
   metrics: [],
-  clientTestimonial: { quote: { ar: "", en: "" }, clientName: { ar: "", en: "" } },
+  testimonial: {
+    quote: { ar: "", en: "" },
+    clientName: { ar: "", en: "" },
+  },
   liveUrl: "",
   githubUrl: "",
 };
@@ -439,7 +446,10 @@ export default function AdminClient({ initialAuthenticated }) {
   };
 
   const openNewProject = () => {
-    setEditingProject({ ...EMPTY_PROJECT, id: `proj-${Date.now()}` });
+    setEditingProject({
+      ...structuredClone(EMPTY_PROJECT),
+      id: `proj-${Date.now()}`,
+    });
     setTechInput("Next.js, Tailwind CSS");
     setHlArInput("");
     setHlEnInput("");
@@ -449,7 +459,45 @@ export default function AdminClient({ initialAuthenticated }) {
   };
 
   const openEditProject = (proj) => {
-    setEditingProject(structuredClone(proj));
+    const cloned = structuredClone(proj);
+    setEditingProject({
+      ...structuredClone(EMPTY_PROJECT),
+      ...cloned,
+      title: { ar: cloned.title?.ar || "", en: cloned.title?.en || "" },
+      shortDesc: { ar: cloned.shortDesc?.ar || "", en: cloned.shortDesc?.en || "" },
+      fullDesc: { ar: cloned.fullDesc?.ar || "", en: cloned.fullDesc?.en || "" },
+      role: { ar: cloned.role?.ar || "", en: cloned.role?.en || "" },
+      date: cloned.date || "",
+      status: cloned.status || "",
+      designDecision: {
+        ar: cloned.designDecision?.ar || "",
+        en: cloned.designDecision?.en || "",
+      },
+      constraintProblem: {
+        ar: cloned.constraintProblem?.ar || "",
+        en: cloned.constraintProblem?.en || "",
+      },
+      limitations: {
+        ar: cloned.limitations?.ar || "",
+        en: cloned.limitations?.en || "",
+      },
+      metrics: Array.isArray(cloned.metrics)
+        ? cloned.metrics.map((m) => ({
+            value: m?.value || "",
+            label: { ar: m?.label?.ar || "", en: m?.label?.en || "" },
+          }))
+        : [],
+      testimonial: {
+        quote: {
+          ar: cloned.testimonial?.quote?.ar || "",
+          en: cloned.testimonial?.quote?.en || "",
+        },
+        clientName: {
+          ar: cloned.testimonial?.clientName?.ar || "",
+          en: cloned.testimonial?.clientName?.en || "",
+        },
+      },
+    });
     setTechInput((proj.technologies || []).join(", "));
     setHlArInput((proj.highlights?.ar || []).join("\n"));
     setHlEnInput((proj.highlights?.en || []).join("\n"));
@@ -583,6 +631,16 @@ export default function AdminClient({ initialAuthenticated }) {
 
     const finalImages = projectImageSlots.map((url) => url.trim()).filter(Boolean);
 
+    const cleanedMetrics = (editingProject.metrics || [])
+      .map((m) => ({
+        value: (m.value || "").trim(),
+        label: {
+          ar: (m.label?.ar || "").trim(),
+          en: (m.label?.en || "").trim(),
+        },
+      }))
+      .filter((m) => m.value || m.label.ar || m.label.en);
+
     const finalized = {
       ...editingProject,
       image: finalImages[0],
@@ -610,6 +668,7 @@ export default function AdminClient({ initialAuthenticated }) {
           .map((x) => x.trim())
           .filter(Boolean),
       },
+      metrics: cleanedMetrics,
     };
     mutateDraft((d) => {
       const idx = d.projects.findIndex((p) => p.id === finalized.id);
@@ -774,6 +833,8 @@ export default function AdminClient({ initialAuthenticated }) {
     { id: "experience", label: t.tabs.experience, icon: Briefcase },
     { id: "testimonials", label: t.tabs.testimonials, icon: MessageSquareQuote },
     { id: "ambitions", label: t.tabs.ambitions, icon: Target },
+    { id: "workPrinciples", label: t.tabs.workPrinciples, icon: Layers },
+    { id: "articles", label: t.tabs.articles, icon: BookOpen },
   ];
 
   const totalSkills = draft
@@ -992,6 +1053,76 @@ export default function AdminClient({ initialAuthenticated }) {
                     className={inputCls}
                     value={draft.personalInfo.jobTitle.en}
                     onChange={(e) => mutateDraft((d) => { d.personalInfo.jobTitle.en = e.target.value; })}
+                  />
+                </div>
+                <div>
+                  <label className={labelCls}>
+                    {isRtl ? "جملة التموضع تحت الاسم (عربي)" : "Hero Positioning Statement (Arabic)"}
+                  </label>
+                  <input
+                    className={inputCls}
+                    value={draft.personalInfo.heroPositioning?.ar ?? ""}
+                    onChange={(e) =>
+                      mutateDraft((d) => {
+                        d.personalInfo.heroPositioning = {
+                          ...(d.personalInfo.heroPositioning || {}),
+                          ar: e.target.value,
+                        };
+                      })
+                    }
+                  />
+                </div>
+                <div>
+                  <label className={labelCls}>
+                    {isRtl ? "الكلمة المميزة باللون (عربي)" : "Highlighted Word (Arabic)"}
+                  </label>
+                  <input
+                    className={inputCls}
+                    value={draft.personalInfo.heroPositioning?.highlightAr ?? ""}
+                    onChange={(e) =>
+                      mutateDraft((d) => {
+                        d.personalInfo.heroPositioning = {
+                          ...(d.personalInfo.heroPositioning || {}),
+                          highlightAr: e.target.value,
+                        };
+                      })
+                    }
+                  />
+                </div>
+                <div>
+                  <label className={labelCls}>
+                    {isRtl ? "جملة التموضع تحت الاسم (إنجليزي)" : "Hero Positioning Statement (English)"}
+                  </label>
+                  <input
+                    dir="ltr"
+                    className={inputCls}
+                    value={draft.personalInfo.heroPositioning?.en ?? ""}
+                    onChange={(e) =>
+                      mutateDraft((d) => {
+                        d.personalInfo.heroPositioning = {
+                          ...(d.personalInfo.heroPositioning || {}),
+                          en: e.target.value,
+                        };
+                      })
+                    }
+                  />
+                </div>
+                <div>
+                  <label className={labelCls}>
+                    {isRtl ? "الكلمة المميزة باللون (إنجليزي)" : "Highlighted Word (English)"}
+                  </label>
+                  <input
+                    dir="ltr"
+                    className={inputCls}
+                    value={draft.personalInfo.heroPositioning?.highlightEn ?? ""}
+                    onChange={(e) =>
+                      mutateDraft((d) => {
+                        d.personalInfo.heroPositioning = {
+                          ...(d.personalInfo.heroPositioning || {}),
+                          highlightEn: e.target.value,
+                        };
+                      })
+                    }
                   />
                 </div>
                 <div>
@@ -1439,268 +1570,330 @@ export default function AdminClient({ initialAuthenticated }) {
                       />
                     </div>
                     <div>
-                      <label className={labelCls}>{isRtl ? "دورك في المشروع (عربي)" : "Your Role (Arabic)"}</label>
+                      <label className={labelCls}>{t.projects.roleAr}</label>
                       <input
                         className={inputCls}
                         value={editingProject.role?.ar || ""}
-                        onChange={(e) => setEditingProject((p) => ({ ...p, role: { ...p.role, ar: e.target.value } }))}
+                        onChange={(e) =>
+                          setEditingProject((p) => ({
+                            ...p,
+                            role: { ...p.role, ar: e.target.value },
+                          }))
+                        }
                       />
                     </div>
                     <div>
-                      <label className={labelCls}>{isRtl ? "دورك في المشروع (إنجليزي)" : "Your Role (English)"}</label>
+                      <label className={labelCls}>{t.projects.roleEn}</label>
                       <input
                         dir="ltr"
                         className={inputCls}
                         value={editingProject.role?.en || ""}
-                        onChange={(e) => setEditingProject((p) => ({ ...p, role: { ...p.role, en: e.target.value } }))}
+                        onChange={(e) =>
+                          setEditingProject((p) => ({
+                            ...p,
+                            role: { ...p.role, en: e.target.value },
+                          }))
+                        }
                       />
                     </div>
+
                     <div>
-                      <label className={labelCls}>{isRtl ? "تاريخ المشروع (عربي)" : "Project Date (Arabic)"}</label>
+                      <label className={labelCls}>{t.projects.projectDate}</label>
                       <input
                         className={inputCls}
-                        placeholder={isRtl ? "مثال: صيف 2025" : "e.g. Summer 2025"}
-                        value={editingProject.projectDate?.ar || ""}
-                        onChange={(e) => setEditingProject((p) => ({ ...p, projectDate: { ...p.projectDate, ar: e.target.value } }))}
+                        placeholder={t.projects.projectDatePlaceholder}
+                        value={editingProject.date || ""}
+                        onChange={(e) =>
+                          setEditingProject((p) => ({ ...p, date: e.target.value }))
+                        }
                       />
                     </div>
                     <div>
-                      <label className={labelCls}>{isRtl ? "تاريخ المشروع (إنجليزي)" : "Project Date (English)"}</label>
-                      <input
-                        dir="ltr"
+                      <label className={labelCls}>{t.projects.statusLabel}</label>
+                      <select
                         className={inputCls}
-                        value={editingProject.projectDate?.en || ""}
-                        onChange={(e) => setEditingProject((p) => ({ ...p, projectDate: { ...p.projectDate, en: e.target.value } }))}
-                      />
+                        value={editingProject.status || ""}
+                        onChange={(e) =>
+                          setEditingProject((p) => ({ ...p, status: e.target.value }))
+                        }
+                      >
+                        <option value="">{t.projects.statusNone}</option>
+                        <option value="live">{t.projects.statusLive}</option>
+                        <option value="in_progress">{t.projects.statusInProgress}</option>
+                        <option value="completed">{t.projects.statusCompleted}</option>
+                      </select>
                     </div>
+
                     <div>
-                      <label className={labelCls}>{isRtl ? "حالة المشروع (عربي) — مثل: متاح الآن، قيد التطوير، مكتمل" : "Project Status (Arabic)"}</label>
-                      <input
-                        className={inputCls}
-                        placeholder={isRtl ? "متاح الآن / قيد التطوير / مكتمل" : "Available / In Development / Completed"}
-                        value={editingProject.status?.ar || ""}
-                        onChange={(e) => setEditingProject((p) => ({ ...p, status: { ...p.status, ar: e.target.value } }))}
-                      />
-                    </div>
-                    <div>
-                      <label className={labelCls}>{isRtl ? "حالة المشروع (إنجليزي)" : "Project Status (English)"}</label>
-                      <input
-                        dir="ltr"
-                        className={inputCls}
-                        value={editingProject.status?.en || ""}
-                        onChange={(e) => setEditingProject((p) => ({ ...p, status: { ...p.status, en: e.target.value } }))}
-                      />
-                    </div>
-                    <div>
-                      <label className={labelCls}>{isRtl ? "قرار تصميمي/تقني وسببه (عربي)" : "Design/Technical Decision (Arabic)"}</label>
+                      <label className={labelCls}>{t.projects.designDecisionAr}</label>
                       <textarea
                         rows={2}
                         className={inputCls}
-                        value={editingProject.decision?.ar || ""}
-                        onChange={(e) => setEditingProject((p) => ({ ...p, decision: { ...p.decision, ar: e.target.value } }))}
+                        value={editingProject.designDecision?.ar || ""}
+                        onChange={(e) =>
+                          setEditingProject((p) => ({
+                            ...p,
+                            designDecision: { ...p.designDecision, ar: e.target.value },
+                          }))
+                        }
                       />
                     </div>
                     <div>
-                      <label className={labelCls}>{isRtl ? "قرار تصميمي/تقني وسببه (إنجليزي)" : "Design/Technical Decision (English)"}</label>
-                      <textarea
-                        rows={2}
-                        dir="ltr"
-                        className={inputCls}
-                        value={editingProject.decision?.en || ""}
-                        onChange={(e) => setEditingProject((p) => ({ ...p, decision: { ...p.decision, en: e.target.value } }))}
-                      />
-                    </div>
-                    <div>
-                      <label className={labelCls}>{isRtl ? "قيد أو مشكلة واجهتك (عربي)" : "Constraint / Challenge (Arabic)"}</label>
-                      <textarea
-                        rows={2}
-                        className={inputCls}
-                        value={editingProject.constraint?.ar || ""}
-                        onChange={(e) => setEditingProject((p) => ({ ...p, constraint: { ...p.constraint, ar: e.target.value } }))}
-                      />
-                    </div>
-                    <div>
-                      <label className={labelCls}>{isRtl ? "قيد أو مشكلة واجهتك (إنجليزي)" : "Constraint / Challenge (English)"}</label>
+                      <label className={labelCls}>{t.projects.designDecisionEn}</label>
                       <textarea
                         rows={2}
                         dir="ltr"
                         className={inputCls}
-                        value={editingProject.constraint?.en || ""}
-                        onChange={(e) => setEditingProject((p) => ({ ...p, constraint: { ...p.constraint, en: e.target.value } }))}
+                        value={editingProject.designDecision?.en || ""}
+                        onChange={(e) =>
+                          setEditingProject((p) => ({
+                            ...p,
+                            designDecision: { ...p.designDecision, en: e.target.value },
+                          }))
+                        }
+                      />
+                    </div>
+
+                    <div>
+                      <label className={labelCls}>{t.projects.constraintProblemAr}</label>
+                      <textarea
+                        rows={2}
+                        className={inputCls}
+                        value={editingProject.constraintProblem?.ar || ""}
+                        onChange={(e) =>
+                          setEditingProject((p) => ({
+                            ...p,
+                            constraintProblem: { ...p.constraintProblem, ar: e.target.value },
+                          }))
+                        }
                       />
                     </div>
                     <div>
-                      <label className={labelCls}>{isRtl ? "حدود المشروع — ما لا يفعله بصراحة (عربي)" : "Limitations — What it doesn't do (Arabic)"}</label>
+                      <label className={labelCls}>{t.projects.constraintProblemEn}</label>
+                      <textarea
+                        rows={2}
+                        dir="ltr"
+                        className={inputCls}
+                        value={editingProject.constraintProblem?.en || ""}
+                        onChange={(e) =>
+                          setEditingProject((p) => ({
+                            ...p,
+                            constraintProblem: { ...p.constraintProblem, en: e.target.value },
+                          }))
+                        }
+                      />
+                    </div>
+
+                    <div>
+                      <label className={labelCls}>{t.projects.limitationsAr}</label>
                       <textarea
                         rows={2}
                         className={inputCls}
                         value={editingProject.limitations?.ar || ""}
-                        onChange={(e) => setEditingProject((p) => ({ ...p, limitations: { ...p.limitations, ar: e.target.value } }))}
+                        onChange={(e) =>
+                          setEditingProject((p) => ({
+                            ...p,
+                            limitations: { ...p.limitations, ar: e.target.value },
+                          }))
+                        }
                       />
                     </div>
                     <div>
-                      <label className={labelCls}>{isRtl ? "حدود المشروع (إنجليزي)" : "Limitations (English)"}</label>
+                      <label className={labelCls}>{t.projects.limitationsEn}</label>
                       <textarea
                         rows={2}
                         dir="ltr"
                         className={inputCls}
                         value={editingProject.limitations?.en || ""}
-                        onChange={(e) => setEditingProject((p) => ({ ...p, limitations: { ...p.limitations, en: e.target.value } }))}
-                      />
-                    </div>
-                    <div>
-                      <label className={labelCls}>{isRtl ? "نص شهادة العميل (عربي) — اختياري" : "Client Testimonial (Arabic) — optional"}</label>
-                      <textarea
-                        rows={2}
-                        className={inputCls}
-                        value={editingProject.clientTestimonial?.quote?.ar || ""}
                         onChange={(e) =>
                           setEditingProject((p) => ({
                             ...p,
-                            clientTestimonial: {
-                              ...p.clientTestimonial,
-                              quote: { ...p.clientTestimonial?.quote, ar: e.target.value },
-                            },
+                            limitations: { ...p.limitations, en: e.target.value },
                           }))
                         }
                       />
                     </div>
-                    <div>
-                      <label className={labelCls}>{isRtl ? "نص شهادة العميل (إنجليزي)" : "Client Testimonial (English)"}</label>
-                      <textarea
-                        rows={2}
-                        dir="ltr"
-                        className={inputCls}
-                        value={editingProject.clientTestimonial?.quote?.en || ""}
-                        onChange={(e) =>
-                          setEditingProject((p) => ({
-                            ...p,
-                            clientTestimonial: {
-                              ...p.clientTestimonial,
-                              quote: { ...p.clientTestimonial?.quote, en: e.target.value },
-                            },
-                          }))
-                        }
-                      />
-                    </div>
-                    <div>
-                      <label className={labelCls}>{isRtl ? "اسم العميل (عربي)" : "Client Name (Arabic)"}</label>
-                      <input
-                        className={inputCls}
-                        value={editingProject.clientTestimonial?.clientName?.ar || ""}
-                        onChange={(e) =>
-                          setEditingProject((p) => ({
-                            ...p,
-                            clientTestimonial: {
-                              ...p.clientTestimonial,
-                              clientName: { ...p.clientTestimonial?.clientName, ar: e.target.value },
-                            },
-                          }))
-                        }
-                      />
-                    </div>
-                    <div>
-                      <label className={labelCls}>{isRtl ? "اسم العميل (إنجليزي)" : "Client Name (English)"}</label>
-                      <input
-                        dir="ltr"
-                        className={inputCls}
-                        value={editingProject.clientTestimonial?.clientName?.en || ""}
-                        onChange={(e) =>
-                          setEditingProject((p) => ({
-                            ...p,
-                            clientTestimonial: {
-                              ...p.clientTestimonial,
-                              clientName: { ...p.clientTestimonial?.clientName, en: e.target.value },
-                            },
-                          }))
-                        }
-                      />
-                    </div>
-                  </div>
 
-                  {/* Project metrics editor */}
-                  <div className="rounded-2xl border border-soft/20 bg-page/60 p-4">
-                    <div className="mb-3 flex items-center justify-between gap-2">
-                      <label className="text-xs font-bold text-ink">
-                        {isRtl ? "أرقام المشروع (رقم + وصف)" : "Project Metrics (number + description)"}
-                      </label>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setEditingProject((p) => ({
-                            ...p,
-                            metrics: [...(p.metrics || []), { value: "", label: { ar: "", en: "" } }],
-                          }))
-                        }
-                        className="inline-flex items-center gap-1 rounded-lg bg-accent/15 px-3 py-1.5 text-xs font-bold text-accent transition hover:bg-accent hover:text-onaccent"
-                      >
-                        <Plus className="h-3.5 w-3.5" />
-                        <span>{isRtl ? "إضافة رقم" : "Add Metric"}</span>
-                      </button>
-                    </div>
-                    {(editingProject.metrics || []).length === 0 ? (
-                      <p className="text-[11px] text-soft">
-                        {isRtl ? "لا توجد أرقام بعد. اضغط «إضافة رقم» لبدء إضافة أرقام المشروع." : "No metrics yet. Click “Add Metric” to start."}
-                      </p>
-                    ) : (
-                      <div className="space-y-2.5">
-                        {editingProject.metrics.map((metric, mIdx) => (
-                          <div key={`metric-${mIdx}`} className="grid items-center gap-2 sm:grid-cols-12">
-                            <input
-                              dir="ltr"
-                              placeholder={isRtl ? "الرقم — مثال: 1200+" : "Value — e.g. 1,200+"}
-                              className={`${inputCls} sm:col-span-3`}
-                              value={metric.value || ""}
-                              onChange={(e) =>
-                                setEditingProject((p) => {
-                                  const next = [...(p.metrics || [])];
-                                  next[mIdx] = { ...next[mIdx], value: e.target.value };
-                                  return { ...p, metrics: next };
-                                })
-                              }
-                            />
-                            <input
-                              placeholder={isRtl ? "الوصف (عربي)" : "Label (AR)"}
-                              className={`${inputCls} sm:col-span-4`}
-                              value={metric.label?.ar || ""}
-                              onChange={(e) =>
-                                setEditingProject((p) => {
-                                  const next = [...(p.metrics || [])];
-                                  next[mIdx] = { ...next[mIdx], label: { ...next[mIdx].label, ar: e.target.value } };
-                                  return { ...p, metrics: next };
-                                })
-                              }
-                            />
-                            <input
-                              dir="ltr"
-                              placeholder="Label (EN)"
-                              className={`${inputCls} sm:col-span-4`}
-                              value={metric.label?.en || ""}
-                              onChange={(e) =>
-                                setEditingProject((p) => {
-                                  const next = [...(p.metrics || [])];
-                                  next[mIdx] = { ...next[mIdx], label: { ...next[mIdx].label, en: e.target.value } };
-                                  return { ...p, metrics: next };
-                                })
-                              }
-                            />
-                            <button
-                              type="button"
-                              onClick={() =>
-                                setEditingProject((p) => ({
-                                  ...p,
-                                  metrics: (p.metrics || []).filter((_, i) => i !== mIdx),
-                                }))
-                              }
-                              className="flex h-9 w-9 items-center justify-center rounded-lg bg-accent/15 text-accent transition hover:bg-accent hover:text-ink sm:col-span-1"
-                              aria-label="Delete metric"
-                            >
-                              <Trash2 className="h-4 w-4" />
-                            </button>
-                          </div>
-                        ))}
+                    {/* Dynamic Project Metrics */}
+                    <div className="sm:col-span-2 rounded-2xl border border-soft/20 bg-page/60 p-4">
+                      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                        <label className="text-xs font-bold text-ink">
+                          {t.projects.metricsTitle}
+                        </label>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setEditingProject((p) => ({
+                              ...p,
+                              metrics: [
+                                ...(p.metrics || []),
+                                { value: "", label: { ar: "", en: "" } },
+                              ],
+                            }))
+                          }
+                          className="inline-flex items-center gap-1.5 rounded-xl bg-accent/15 px-3 py-1.5 text-xs font-bold text-accent transition hover:bg-accent hover:text-onaccent"
+                        >
+                          <Plus className="h-3.5 w-3.5" />
+                          <span>{t.projects.addMetricBtn}</span>
+                        </button>
                       </div>
-                    )}
+                      {(editingProject.metrics || []).length > 0 ? (
+                        <div className="space-y-2.5">
+                          {(editingProject.metrics || []).map((metric, mIdx) => (
+                            <div
+                              key={`metric-${mIdx}`}
+                              className="grid gap-2 rounded-xl border border-soft/20 bg-page/60 p-3 sm:grid-cols-[1fr_1.4fr_1.4fr_auto]"
+                            >
+                              <input
+                                dir="ltr"
+                                className={inputCls}
+                                placeholder={t.projects.metricValuePlaceholder}
+                                value={metric.value || ""}
+                                onChange={(e) => {
+                                  const val = e.target.value;
+                                  setEditingProject((p) => ({
+                                    ...p,
+                                    metrics: (p.metrics || []).map((item, idx) =>
+                                      idx === mIdx ? { ...item, value: val } : item
+                                    ),
+                                  }));
+                                }}
+                              />
+                              <input
+                                className={inputCls}
+                                placeholder={t.projects.metricLabelArPlaceholder}
+                                value={metric.label?.ar || ""}
+                                onChange={(e) => {
+                                  const val = e.target.value;
+                                  setEditingProject((p) => ({
+                                    ...p,
+                                    metrics: (p.metrics || []).map((item, idx) =>
+                                      idx === mIdx
+                                        ? { ...item, label: { ...item.label, ar: val } }
+                                        : item
+                                    ),
+                                  }));
+                                }}
+                              />
+                              <input
+                                dir="ltr"
+                                className={inputCls}
+                                placeholder={t.projects.metricLabelEnPlaceholder}
+                                value={metric.label?.en || ""}
+                                onChange={(e) => {
+                                  const val = e.target.value;
+                                  setEditingProject((p) => ({
+                                    ...p,
+                                    metrics: (p.metrics || []).map((item, idx) =>
+                                      idx === mIdx
+                                        ? { ...item, label: { ...item.label, en: val } }
+                                        : item
+                                    ),
+                                  }));
+                                }}
+                              />
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setEditingProject((p) => ({
+                                    ...p,
+                                    metrics: (p.metrics || []).filter((_, idx) => idx !== mIdx),
+                                  }))
+                                }
+                                aria-label={t.projects.removeMetricBtn}
+                                className="inline-flex items-center justify-center gap-1 rounded-xl bg-accent/15 px-3 py-2 text-xs font-bold text-accent transition hover:bg-accent hover:text-onaccent"
+                              >
+                                <Trash2 className="h-3.5 w-3.5" />
+                                <span className="sm:hidden">{t.projects.removeMetricBtn}</span>
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                      ) : null}
+                    </div>
+
+                    {/* Optional Client Testimonial */}
+                    <div className="sm:col-span-2 rounded-2xl border border-soft/20 bg-page/60 p-4">
+                      <label className="mb-3 block text-xs font-bold text-ink">
+                        {t.projects.testimonialTitle}
+                      </label>
+                      <div className="grid gap-3 sm:grid-cols-2">
+                        <div>
+                          <label className={labelCls}>{t.projects.testimonialQuoteAr}</label>
+                          <textarea
+                            rows={2}
+                            className={inputCls}
+                            value={editingProject.testimonial?.quote?.ar || ""}
+                            onChange={(e) =>
+                              setEditingProject((p) => ({
+                                ...p,
+                                testimonial: {
+                                  ...p.testimonial,
+                                  quote: { ...p.testimonial?.quote, ar: e.target.value },
+                                },
+                              }))
+                            }
+                          />
+                        </div>
+                        <div>
+                          <label className={labelCls}>{t.projects.testimonialQuoteEn}</label>
+                          <textarea
+                            rows={2}
+                            dir="ltr"
+                            className={inputCls}
+                            value={editingProject.testimonial?.quote?.en || ""}
+                            onChange={(e) =>
+                              setEditingProject((p) => ({
+                                ...p,
+                                testimonial: {
+                                  ...p.testimonial,
+                                  quote: { ...p.testimonial?.quote, en: e.target.value },
+                                },
+                              }))
+                            }
+                          />
+                        </div>
+                        <div>
+                          <label className={labelCls}>{t.projects.testimonialClientAr}</label>
+                          <input
+                            className={inputCls}
+                            value={editingProject.testimonial?.clientName?.ar || ""}
+                            onChange={(e) =>
+                              setEditingProject((p) => ({
+                                ...p,
+                                testimonial: {
+                                  ...p.testimonial,
+                                  clientName: {
+                                    ...p.testimonial?.clientName,
+                                    ar: e.target.value,
+                                  },
+                                },
+                              }))
+                            }
+                          />
+                        </div>
+                        <div>
+                          <label className={labelCls}>{t.projects.testimonialClientEn}</label>
+                          <input
+                            dir="ltr"
+                            className={inputCls}
+                            value={editingProject.testimonial?.clientName?.en || ""}
+                            onChange={(e) =>
+                              setEditingProject((p) => ({
+                                ...p,
+                                testimonial: {
+                                  ...p.testimonial,
+                                  clientName: {
+                                    ...p.testimonial?.clientName,
+                                    en: e.target.value,
+                                  },
+                                },
+                              }))
+                            }
+                          />
+                        </div>
+                      </div>
+                    </div>
                   </div>
                   <div className="flex flex-wrap gap-2.5 pt-2">
                     <button
@@ -2050,6 +2243,27 @@ export default function AdminClient({ initialAuthenticated }) {
                 </div>
               ))}
             </div>
+          ) : null}
+
+          {draft && activeTab === "workPrinciples" ? (
+            <WorkPrinciplesTab
+              draft={draft}
+              mutateDraft={mutateDraft}
+              isRtl={isRtl}
+              inputCls={inputCls}
+              labelCls={labelCls}
+            />
+          ) : null}
+
+          {draft && activeTab === "articles" ? (
+            <ArticlesTab
+              draft={draft}
+              mutateDraft={mutateDraft}
+              isRtl={isRtl}
+              inputCls={inputCls}
+              labelCls={labelCls}
+              compressImageForUpload={compressImageForUpload}
+            />
           ) : null}
         </main>
       </div>

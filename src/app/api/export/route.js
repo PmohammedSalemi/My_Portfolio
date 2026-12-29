@@ -2,12 +2,14 @@ import { NextResponse } from "next/server";
 import { readPortfolioData } from "@/lib/dataStore";
 import { generateDocxBuffer } from "@/lib/docxExport";
 import {
+  buildAtsPrintableHtml,
   generateAtsDocxBuffer,
   generateAtsPdfBuffer,
   getAtsFilename,
 } from "@/lib/atsExport";
 import { getExportFilename } from "@/lib/portfolioDefaults";
 
+export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function GET(request) {
@@ -19,7 +21,7 @@ export async function GET(request) {
   const format = (searchParams.get("format") || (type === "ats" ? "pdf" : "docx")).toLowerCase();
 
   if (type === "ats") {
-    if (format !== "pdf" && format !== "docx") {
+    if (format !== "pdf" && format !== "docx" && format !== "html") {
       return NextResponse.json(
         { error: "ATS_ONLY_SUPPORTS_PDF_AND_DOCX" },
         { status: 400 }
@@ -28,6 +30,18 @@ export async function GET(request) {
 
     try {
       const data = await readPortfolioData();
+
+      if (format === "html") {
+        const html = buildAtsPrintableHtml(data, lang);
+        return new NextResponse(html, {
+          status: 200,
+          headers: {
+            "Content-Type": "text/html; charset=utf-8",
+            "Cache-Control": "no-store",
+          },
+        });
+      }
+
       const buffer =
         format === "pdf"
           ? await generateAtsPdfBuffer(data, lang)
@@ -47,10 +61,16 @@ export async function GET(request) {
         },
       });
     } catch (err) {
-      console.error("ATS export failed:", err);
+      const status = Number.isInteger(err?.status) ? err.status : 500;
+      const code = err?.code || "ATS_EXPORT_FAILED";
+      console.error("ATS export failed:", { code, status, message: err?.message });
       return NextResponse.json(
-        { error: err.message || "ATS_EXPORT_FAILED" },
-        { status: 500 }
+        {
+          ok: false,
+          code,
+          error: err?.message || "ATS_EXPORT_FAILED",
+        },
+        { status }
       );
     }
   }
