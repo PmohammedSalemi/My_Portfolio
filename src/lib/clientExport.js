@@ -118,6 +118,8 @@ function buildPaginatedA4Pages(rootEl, lang, fontFamily) {
     current.usedHeight += block.height + (i < blocks.length - 1 ? block.gapAfter : 0);
   }
 
+  const pageBgColor = rootEl.getAttribute("data-export-bg") || "#ffffff";
+
   // Render real DOM page shells with exact A4 dimensions & true page numbers
   const wrapper = document.createElement("div");
   wrapper.setAttribute("aria-hidden", "true");
@@ -125,7 +127,7 @@ function buildPaginatedA4Pages(rootEl, lang, fontFamily) {
   wrapper.style.left = "-14000px";
   wrapper.style.top = "0px";
   wrapper.style.width = `${A4_CSS_WIDTH}px`;
-  wrapper.style.backgroundColor = "#ffffff";
+  wrapper.style.backgroundColor = pageBgColor;
   wrapper.style.zIndex = "-1";
   wrapper.style.pointerEvents = "none";
 
@@ -136,8 +138,8 @@ function buildPaginatedA4Pages(rootEl, lang, fontFamily) {
     pageEl.setAttribute("dir", isAr ? "rtl" : "ltr");
     pageEl.style.width = `${A4_CSS_WIDTH}px`;
     pageEl.style.height = `${A4_CSS_HEIGHT}px`;
-    pageEl.style.backgroundColor = "#ffffff";
-    pageEl.style.color = "#0A1E5A";
+    pageEl.style.backgroundColor = pageBgColor;
+    pageEl.style.color = "#111827";
     pageEl.style.fontFamily = fontFamily;
     pageEl.style.letterSpacing = "0px";
     pageEl.style.direction = isAr ? "rtl" : "ltr";
@@ -287,7 +289,7 @@ export async function exportRenderedContainer({ container, type, lang, format, d
         windowHeight: A4_CSS_HEIGHT,
         useCORS: true,
         allowTaint: false,
-        backgroundColor: "#ffffff",
+        backgroundColor: pageBgColor,
         logging: false,
       });
       a4Canvases.push(normalizeCanvasToExactA4(rawCanvas));

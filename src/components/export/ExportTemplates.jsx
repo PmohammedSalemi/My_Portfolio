@@ -176,10 +176,10 @@ function HeaderBanner({ badge, name, title, education, photoSrc, info, lang, isP
     <div
       dir={isAr ? "rtl" : "ltr"}
       style={{
-        background: "#0A1E5A",
-        color: "#ffffff",
+        background: "#F5F2EE",
+        color: "#111827",
         padding: isPortfolio ? "32px 36px 26px 36px" : "26px 36px 22px 36px",
-        borderBottom: "5px solid #1E63FF",
+        borderBottom: "4px solid #1E63FF",
         width: "100%",
         boxSizing: "border-box",
       }}
@@ -198,9 +198,9 @@ function HeaderBanner({ badge, name, title, education, photoSrc, info, lang, isP
             <div
               style={{
                 display: "inline-block",
-                backgroundColor: "rgba(245, 242, 238, 0.14)",
-                border: "1px solid rgba(245, 242, 238, 0.55)",
-                color: "#F5F2EE",
+                backgroundColor: "rgba(30, 99, 255, 0.1)",
+                border: "1px solid rgba(30, 99, 255, 0.35)",
+                color: "#1E63FF",
                 fontSize: "11px",
                 fontWeight: 700,
                 padding: "4px 12px",
@@ -217,7 +217,7 @@ function HeaderBanner({ badge, name, title, education, photoSrc, info, lang, isP
                 margin: 0,
                 fontSize: isPortfolio ? "29px" : "26px",
                 fontWeight: 800,
-                color: "#ffffff",
+                color: "#111827",
                 lineHeight: 1.35,
                 letterSpacing: "0px",
               }}
@@ -229,7 +229,7 @@ function HeaderBanner({ badge, name, title, education, photoSrc, info, lang, isP
                 margin: "6px 0 0 0",
                 fontSize: isPortfolio ? "14px" : "13px",
                 fontWeight: 600,
-                color: "#F5F2EE",
+                color: "#1E293B",
                 lineHeight: 1.5,
               }}
             >
@@ -240,7 +240,7 @@ function HeaderBanner({ badge, name, title, education, photoSrc, info, lang, isP
                 style={{
                   margin: "6px 0 0 0",
                   fontSize: "11.5px",
-                  color: "#5A6070",
+                  color: "#475569",
                   lineHeight: 1.55,
                 }}
               >
@@ -252,25 +252,25 @@ function HeaderBanner({ badge, name, title, education, photoSrc, info, lang, isP
               style={{
                 marginTop: "12px",
                 fontSize: "11.5px",
-                color: "#F5F2EE",
+                color: "#1E293B",
                 lineHeight: 1.7,
               }}
             >
               {info?.location?.[lang] ? (
                 <span style={{ display: "inline-block", marginLeft: isAr ? "16px" : "0px", marginRight: isAr ? "0px" : "16px" }}>
-                  <strong style={{ color: "#F5F2EE" }}>{labels.location}: </strong>
+                  <strong style={{ color: "#111827" }}>{labels.location}: </strong>
                   {info.location[lang]}
                 </span>
               ) : null}
               {info?.email ? (
                 <span style={{ display: "inline-block", marginLeft: isAr ? "16px" : "0px", marginRight: isAr ? "0px" : "16px" }}>
-                  <strong style={{ color: "#F5F2EE" }}>{labels.email}: </strong>
+                  <strong style={{ color: "#111827" }}>{labels.email}: </strong>
                   <span dir="ltr">{info.email}</span>
                 </span>
               ) : null}
               {info?.whatsappDisplay ? (
                 <span style={{ display: "inline-block" }}>
-                  <strong style={{ color: "#F5F2EE" }}>{labels.whatsapp}: </strong>
+                  <strong style={{ color: "#111827" }}>{labels.whatsapp}: </strong>
                   <span dir="ltr">{info.whatsappDisplay}</span>
                 </span>
               ) : null}
@@ -926,11 +926,12 @@ export function CvExportView({ data, lang }) {
       data-export-root="true"
       data-export-lang={lang}
       data-export-footer={footerNote}
+      data-export-bg="#F5F2EE"
       dir={isAr ? "rtl" : "ltr"}
       style={{
         width: `${A4_WIDTH}px`,
-        backgroundColor: "#ffffff",
-        color: "#0A1E5A",
+        backgroundColor: "#F5F2EE",
+        color: "#111827",
         fontFamily: getFallbackFontFamily(lang),
         letterSpacing: "0px",
         direction: isAr ? "rtl" : "ltr",
@@ -1144,8 +1145,8 @@ function ToolGridCard({ tool, lang }) {
   return (
     <div
       style={{
-        backgroundColor: "#0A1E5A",
-        border: "1px solid rgba(90, 96, 112, 0.22)",
+        backgroundColor: "#ffffff",
+        border: "1px solid rgba(17, 24, 39, 0.12)",
         borderRadius: "13px",
         padding: "13px 6px 11px",
         textAlign: "center",
@@ -1154,15 +1155,15 @@ function ToolGridCard({ tool, lang }) {
         height: "100%",
       }}
     >
-      {/* Centered dark square icon box matching the live site */}
+      {/* Centered light square icon box */}
       <div
         style={{
           width: "42px",
           height: "42px",
           margin: "0 auto",
           borderRadius: "11px",
-          backgroundColor: "#0A1E5A",
-          border: "1px solid rgba(255, 255, 255, 0.16)",
+          backgroundColor: "#F5F2EE",
+          border: "1px solid rgba(17, 24, 39, 0.14)",
           overflow: "hidden",
           boxSizing: "border-box",
           display: "table",
@@ -1230,7 +1231,7 @@ function ToolGridCard({ tool, lang }) {
           fontSize: "10.5px",
           fontWeight: 600,
           lineHeight: 1.3,
-          color: "#F5F2EE",
+          color: "#111827",
           textAlign: "center",
           fontFamily: isPureLatinText(label)
             ? '"JetBrains Mono", "Inter", monospace'
@@ -1253,10 +1254,10 @@ function ToolsMasterGridPanel({ tools, lang, isAr }) {
     <div
       dir={isAr ? "rtl" : "ltr"}
       style={{
-        backgroundColor: "#0A1E5A",
+        backgroundColor: "#F5F2EE",
         borderRadius: "14px",
         padding: "12px",
-        border: "1px solid #0A1E5A",
+        border: "1px solid rgba(17, 24, 39, 0.12)",
         boxSizing: "border-box",
         width: "100%",
       }}
@@ -1347,11 +1348,12 @@ export function PortfolioExportView({ data, lang }) {
       data-export-root="true"
       data-export-lang={lang}
       data-export-footer={footerNote}
+      data-export-bg="#F5F2EE"
       dir={isAr ? "rtl" : "ltr"}
       style={{
         width: `${A4_WIDTH}px`,
-        backgroundColor: "#ffffff",
-        color: "#0A1E5A",
+        backgroundColor: "#F5F2EE",
+        color: "#111827",
         fontFamily: getFallbackFontFamily(lang),
         letterSpacing: "0px",
         direction: isAr ? "rtl" : "ltr",
@@ -1393,11 +1395,12 @@ export function PortfolioExportView({ data, lang }) {
                 <div
                   style={{
                     display: "table-cell",
-                    backgroundColor: "#0A1E5A",
-                    color: "#ffffff",
+                    backgroundColor: "#ffffff",
+                    color: "#111827",
                     borderRadius: "10px",
                     padding: "11px 8px",
                     textAlign: "center",
+                    border: "1px solid rgba(17, 24, 39, 0.1)",
                     borderBottom: "3px solid #1E63FF",
                     verticalAlign: "middle",
                   }}
@@ -1405,7 +1408,7 @@ export function PortfolioExportView({ data, lang }) {
                   <div dir="ltr" style={{ fontSize: "21px", fontWeight: 800, color: "#1E63FF", lineHeight: 1.2 }}>
                     {st.val}
                   </div>
-                  <div style={{ fontSize: "10.5px", color: "#5A6070", marginTop: "3px", lineHeight: 1.35 }}>
+                  <div style={{ fontSize: "10.5px", color: "#475569", marginTop: "3px", lineHeight: 1.35 }}>
                     {st.label}
                   </div>
                 </div>
@@ -1526,10 +1529,11 @@ export function PortfolioExportView({ data, lang }) {
         <SectionTitle title={labels.contact} isAr={isAr} />
         <div
           style={{
-            backgroundColor: "#0A1E5A",
-            color: "#ffffff",
+            backgroundColor: "#ffffff",
+            color: "#111827",
             borderRadius: "14px",
             padding: "18px 22px",
+            border: "1px solid rgba(17, 24, 39, 0.12)",
             borderTop: "4px solid #1E63FF",
           }}
         >

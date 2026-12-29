@@ -276,6 +276,15 @@ export function buildAtsResumeData(data, lang = "en") {
       ? cleanText(githubSocial.url)
       : "";
 
+  const rawPortfolioUrl = cleanText(
+    info.websiteUrl ||
+      info.portfolioUrl ||
+      socials.website?.url ||
+      socials.portfolio?.url ||
+      "https://mohammed-alsalmi.vercel.app"
+  );
+  const portfolioUrl = !isPlaceholderUrl(rawPortfolioUrl) ? rawPortfolioUrl : "";
+
   const summary = stripPercentages(getLocalizedText(cv.summary, lang));
   const education = formatEducationForAts(getLocalizedText(cv.education, lang), lang);
 
@@ -387,6 +396,7 @@ export function buildAtsHtml(model) {
     email,
     linkedinUrl,
     githubUrl,
+    portfolioUrl,
     summary,
     skills,
     experiences,
@@ -403,20 +413,22 @@ export function buildAtsHtml(model) {
     : fontFamily;
   const separator = isAr ? "، " : ", ";
 
-  const contactLine1Parts = [
-    location ? `<span>${escapeHtml(location)}</span>` : "",
-    phone ? `<span>${escapeHtml(labels.phone)}: <bdi dir="ltr">${escapeHtml(phone)}</bdi></span>` : "",
-    email ? `<span>${escapeHtml(labels.email)}: <bdi dir="ltr">${escapeHtml(email)}</bdi></span>` : "",
-  ].filter(Boolean);
+  const stripUrlProtocol = (u) =>
+    String(u || "")
+      .trim()
+      .replace(/^https?:\/\/(www\.)?/i, "")
+      .replace(/\/+$/, "");
 
-  const contactLine2Parts = [
-    linkedinUrl
-      ? `<bdi dir="ltr" class="ltr-inline">${escapeHtml(labels.linkedin)}: ${escapeHtml(linkedinUrl)}</bdi>`
-      : "",
-    githubUrl
-      ? `<bdi dir="ltr" class="ltr-inline">${escapeHtml(labels.github)}: ${escapeHtml(githubUrl)}</bdi>`
-      : "",
-  ].filter(Boolean);
+  const ensureHttpsUrl = (u) => {
+    const val = String(u || "").trim();
+    if (!val) return "";
+    return /^https?:\/\//i.test(val) ? val : `https://${val}`;
+  };
+
+  const phoneHref = phone ? `tel:${phone.replace(/[^+\d]/g, "")}` : "";
+  const linkedinHref = ensureHttpsUrl(linkedinUrl);
+  const githubHref = ensureHttpsUrl(githubUrl);
+  const portfolioHref = ensureHttpsUrl(portfolioUrl);
 
   const experienceHtml = experiences
     .map((exp) => {
@@ -483,7 +495,7 @@ export function buildAtsHtml(model) {
 <html lang="${escapeHtml(lang)}" dir="${dir}">
 <head>
   <meta charset="utf-8" />
-  <title>${escapeHtml(fullName)} - ${isAr ? "السيرة الذاتية ATS" : "ATS Resume"}</title>
+  <title>${escapeHtml(fullName)}</title>
   ${
     isAr
       ? '<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />'
@@ -501,7 +513,7 @@ export function buildAtsHtml(model) {
       margin: 0;
       padding: 0;
       background: #ffffff;
-      color: #0A1E5A;
+      color: #111827;
       font-family: ${effectiveFontFamily};
       font-size: ${isAr ? "8.8pt" : "8.9pt"};
       line-height: ${isAr ? "1.38" : "1.34"};
@@ -527,30 +539,54 @@ export function buildAtsHtml(model) {
     header {
       margin-bottom: 9pt;
       padding-bottom: 7pt;
-      border-bottom: 1.5pt solid #0A1E5A;
+      border-bottom: 1.5pt solid #111827;
     }
     h1 {
-      margin: 0 0 2.5pt 0;
+      margin: 0 0 4pt 0;
       font-size: ${isAr ? "17pt" : "18pt"};
       font-weight: 700;
-      color: #0A1E5A;
+      color: #111827;
       line-height: 1.18;
     }
-    .job-title {
-      margin: 0 0 4pt 0;
-      font-size: ${isAr ? "9.5pt" : "9.8pt"};
-      font-weight: 600;
-      color: #0A1E5A;
+    .ats-header-grid-3 {
+      display: table;
+      width: 100%;
+      table-layout: fixed;
+      margin-top: 2pt;
+      font-size: 8.6pt;
+      color: #111827;
+      line-height: 1.4;
     }
-    .contact-line {
-      margin: 1.5pt 0 0 0;
-      font-size: 8.3pt;
-      color: #5A6070;
-      line-height: 1.35;
+    .ats-header-grid-3 > div {
+      display: table-cell;
+      vertical-align: middle;
     }
-    .contact-line span + span::before {
-      content: " | ";
-      color: #5A6070;
+    .ats-header-grid-2 {
+      display: table;
+      width: 100%;
+      table-layout: fixed;
+      margin-top: 2pt;
+      font-size: 8.6pt;
+      color: #111827;
+      line-height: 1.4;
+    }
+    .ats-header-grid-2 > div {
+      display: table-cell;
+      vertical-align: middle;
+    }
+    .ats-header-row {
+      margin-top: 2pt;
+      font-size: 8.6pt;
+      color: #111827;
+      line-height: 1.4;
+    }
+    .ats-link {
+      color: #111827;
+      text-decoration: underline;
+    }
+    .ats-loc {
+      font-weight: 700;
+      color: #111827;
     }
     .ltr-inline {
       unicode-bidi: isolate;
@@ -566,10 +602,10 @@ export function buildAtsHtml(model) {
     h2 {
       margin: 0 0 4pt 0;
       padding-bottom: 2pt;
-      border-bottom: 0.75pt solid #5A6070;
+      border-bottom: 0.75pt solid #374151;
       font-size: ${isAr ? "10.2pt" : "10.2pt"};
       font-weight: 700;
-      color: #0A1E5A;
+      color: #111827;
       text-transform: ${isAr ? "none" : "uppercase"};
       letter-spacing: ${isAr ? "0" : "0.4pt"};
       break-after: avoid;
@@ -580,12 +616,12 @@ export function buildAtsHtml(model) {
     }
     .summary {
       font-size: 8.7pt;
-      color: #0A1E5A;
+      color: #111827;
       line-height: ${isAr ? "1.42" : "1.36"};
     }
     .skills-text {
       font-size: 8.5pt;
-      color: #0A1E5A;
+      color: #111827;
       line-height: ${isAr ? "1.45" : "1.4"};
     }
     .entry {
@@ -602,23 +638,23 @@ export function buildAtsHtml(model) {
     .entry-title {
       font-size: 9pt;
       font-weight: 700;
-      color: #0A1E5A;
+      color: #111827;
       margin-bottom: 1pt;
     }
     .entry-meta {
       font-size: 8.2pt;
       font-weight: 600;
-      color: #5A6070;
+      color: #374151;
       margin-bottom: 1.5pt;
     }
     .entry-desc {
       font-size: 8.4pt;
-      color: #0A1E5A;
+      color: #111827;
       margin-bottom: 1.5pt;
     }
     .entry-tech {
       font-size: 8.1pt;
-      color: #5A6070;
+      color: #374151;
     }
     ul.bullets {
       margin: 1pt 0 0 0;
@@ -628,7 +664,7 @@ export function buildAtsHtml(model) {
     ul.bullets li {
       margin-bottom: 1pt;
       font-size: 8.3pt;
-      color: #0A1E5A;
+      color: #111827;
     }
     ul.simple-list {
       margin: 0;
@@ -638,20 +674,57 @@ export function buildAtsHtml(model) {
     ul.simple-list li {
       margin-bottom: 2pt;
       font-size: 8.5pt;
-      color: #0A1E5A;
+      color: #111827;
     }
     .inline-text {
       font-size: 8.6pt;
-      color: #0A1E5A;
+      color: #111827;
     }
   </style>
 </head>
 <body>
   <header>
     <h1>${escapeHtml(fullName)}</h1>
-    ${jobTitle ? `<p class="job-title">${escapeHtml(jobTitle)}</p>` : ""}
-    ${contactLine1Parts.length ? `<p class="contact-line">${contactLine1Parts.join("")}</p>` : ""}
-    ${contactLine2Parts.length ? `<p class="contact-line">${contactLine2Parts.join(" | ")}</p>` : ""}
+    ${
+      location || phone || email
+        ? `<div class="ats-header-grid-3">
+      <div class="ats-loc" style="text-align: ${isAr ? "right" : "left"};">${escapeHtml(location)}</div>
+      <div style="text-align: center;">${
+        phone
+          ? `<a class="ats-link" href="${escapeHtml(phoneHref)}"><bdi dir="ltr">${escapeHtml(phone)}</bdi></a>`
+          : ""
+      }</div>
+      <div style="text-align: ${isAr ? "left" : "right"};">${
+        email
+          ? `<a class="ats-link" href="mailto:${escapeHtml(email)}"><bdi dir="ltr">${escapeHtml(email)}</bdi></a>`
+          : ""
+      }</div>
+    </div>`
+        : ""
+    }
+    ${
+      linkedinUrl
+        ? `<div class="ats-header-row">
+      <bdi dir="ltr" class="ltr-inline">LinkedIn: <a class="ats-link" href="${escapeHtml(linkedinHref)}" target="_blank" rel="noopener noreferrer">${escapeHtml(stripUrlProtocol(linkedinUrl))}</a></bdi>
+    </div>`
+        : ""
+    }
+    ${
+      githubUrl || portfolioUrl
+        ? `<div class="ats-header-grid-2">
+      <div style="text-align: ${isAr ? "right" : "left"};">${
+        githubUrl
+          ? `<bdi dir="ltr" class="ltr-inline">GitHub: <a class="ats-link" href="${escapeHtml(githubHref)}" target="_blank" rel="noopener noreferrer">${escapeHtml(stripUrlProtocol(githubUrl))}</a></bdi>`
+          : ""
+      }</div>
+      <div style="text-align: ${isAr ? "left" : "right"};">${
+        portfolioUrl
+          ? `<bdi dir="ltr" class="ltr-inline">Portfolio: <a class="ats-link" href="${escapeHtml(portfolioHref)}" target="_blank" rel="noopener noreferrer">${escapeHtml(stripUrlProtocol(portfolioUrl))}</a></bdi>`
+          : ""
+      }</div>
+    </div>`
+        : ""
+    }
   </header>
 
   ${
@@ -1114,7 +1187,7 @@ export async function generateAtsDocxBuffer(data, lang = "en") {
 
   const doc = new Document({
     creator: fullName,
-    title: `${fullName} - ${isAr ? "السيرة الذاتية ATS" : "ATS Resume"}`,
+    title: fullName,
     sections: [
       {
         properties: {
