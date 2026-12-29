@@ -9,6 +9,7 @@ import {
   ChevronRight,
   ExternalLink,
   Github,
+  MessageCircle,
   RotateCcw,
   X,
   ZoomIn,
@@ -290,6 +291,32 @@ export default function ProjectModal({ project, lang, s, onClose, onLink }) {
   if (!project) return null;
 
   const activeSrc = galleryImages[activeImgIdx] || project.image;
+  const isAr = lang === "ar";
+  const pickLocalized = (obj) => {
+    if (!obj) return "";
+    if (typeof obj === "string") return obj;
+    return obj[lang] || obj.ar || obj.en || "";
+  };
+  const detailRows = [
+    { label: isAr ? "دوري في المشروع" : "My Role", value: pickLocalized(project.role) },
+    { label: isAr ? "تاريخ المشروع" : "Date", value: pickLocalized(project.projectDate) },
+    { label: isAr ? "حالة المشروع" : "Status", value: pickLocalized(project.status) },
+    { label: isAr ? "قرار تصميمي/تقني" : "Key Decision", value: pickLocalized(project.decision) },
+    { label: isAr ? "قيد أو تحدٍّ" : "Constraint", value: pickLocalized(project.constraint) },
+    { label: isAr ? "حدود المشروع" : "Limitations", value: pickLocalized(project.limitations) },
+  ].filter((row) => row.value && row.value.trim());
+  const metrics = Array.isArray(project.metrics)
+    ? project.metrics.filter((m) => (m?.value || "").trim() || (pickLocalized(m?.label) || "").trim())
+    : [];
+  const testimonial = project.clientTestimonial;
+  const testimonialQuote = pickLocalized(testimonial?.quote).trim();
+  const testimonialName = pickLocalized(testimonial?.clientName).trim();
+  const whatsappMessage = encodeURIComponent(
+    isAr
+      ? `مرحباً، شاهدت مشروع «${project.title?.ar || project.title?.en || ""}» وأرغب في الاستفسار عنه.`
+      : `Hello, I saw the “${project.title?.en || project.title?.ar || ""}” project and would like to ask about it.`
+  );
+  const whatsappHref = `https://wa.me/${(project.whatsappNumber || "").replace(/\D/g, "")}?text=${whatsappMessage}`;
 
   return (
     <>
@@ -449,6 +476,48 @@ export default function ProjectModal({ project, lang, s, onClose, onLink }) {
               {project.fullDesc[lang]}
             </p>
 
+            {detailRows.length > 0 ? (
+              <dl className="mt-5 space-y-2.5 rounded-2xl border border-soft/15 bg-soft/40 p-4">
+                {detailRows.map((row) => (
+                  <div key={row.label} className="grid gap-0.5 sm:grid-cols-[auto,1fr] sm:gap-3">
+                    <dt className="text-xs font-bold text-accent">{row.label}</dt>
+                    <dd className="break-words text-sm leading-relaxed text-ink">{row.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            ) : null}
+
+            {metrics.length > 0 ? (
+              <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                {metrics.map((m, i) => (
+                  <div
+                    key={`metric-${i}`}
+                    className="rounded-xl border border-soft/15 bg-white p-3 text-center shadow-sm"
+                  >
+                    <div dir="ltr" className="break-words font-display text-lg font-extrabold text-accent">
+                      {(m.value || "").trim() || "—"}
+                    </div>
+                    <div className="mt-0.5 break-words text-[11px] font-medium leading-snug text-soft">
+                      {pickLocalized(m.label)}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : null}
+
+            {testimonialQuote ? (
+              <figure className="mt-5 rounded-2xl border border-soft/15 bg-white p-4 shadow-sm">
+                <blockquote className="break-words text-sm leading-relaxed text-ink">
+                  “{testimonialQuote}”
+                </blockquote>
+                {testimonialName ? (
+                  <figcaption className="mt-2 text-xs font-bold text-accent">
+                    — {testimonialName}
+                  </figcaption>
+                ) : null}
+              </figure>
+            ) : null}
+
             <div className="mt-6">
               <h4 className="mb-2.5 text-xs font-bold uppercase tracking-wide text-soft dark:text-accent">
                 {s.modalHighlightsTitle}
@@ -484,6 +553,17 @@ export default function ProjectModal({ project, lang, s, onClose, onLink }) {
             </div>
 
             <div className="mt-7 flex flex-col gap-3 border-t border-soft/15 pt-5 sm:flex-row sm:flex-wrap">
+              {whatsappNumber ? (
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#25D366] px-5 py-2.5 text-sm font-bold text-[#0A1E5A] transition hover:brightness-105 sm:flex-1"
+                >
+                  <MessageCircle className="h-4 w-4 shrink-0" />
+                  <span>{isAr ? "تواصل عبر واتساب" : "Chat on WhatsApp"}</span>
+                </a>
+              ) : null}
               <button
                 type="button"
                 onClick={() => onLink(project.liveUrl, s.livePreviewBtn)}
