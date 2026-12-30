@@ -4,7 +4,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   Award,
-  BookOpen,
   Briefcase,
   Camera,
   CheckCircle2,
@@ -43,7 +42,6 @@ import ToolsTab from "./ToolsTab";
 import TestimonialsTab from "./TestimonialsTab";
 import CertificatesTab from "./CertificatesTab";
 import WorkPrinciplesTab from "./WorkPrinciplesTab";
-import ArticlesTab from "./ArticlesTab";
 
 const MAX_PROJECT_IMAGES = 5;
 const SERVER_ALLOWED_IMAGE_TYPES = new Set(["image/jpeg", "image/jpg", "image/png", "image/webp"]);
@@ -834,7 +832,6 @@ export default function AdminClient({ initialAuthenticated }) {
     { id: "testimonials", label: t.tabs.testimonials, icon: MessageSquareQuote },
     { id: "ambitions", label: t.tabs.ambitions, icon: Target },
     { id: "workPrinciples", label: t.tabs.workPrinciples, icon: Layers },
-    { id: "articles", label: t.tabs.articles, icon: BookOpen },
   ];
 
   const totalSkills = draft
@@ -2255,16 +2252,6 @@ export default function AdminClient({ initialAuthenticated }) {
             />
           ) : null}
 
-          {draft && activeTab === "articles" ? (
-            <ArticlesTab
-              draft={draft}
-              mutateDraft={mutateDraft}
-              isRtl={isRtl}
-              inputCls={inputCls}
-              labelCls={labelCls}
-              compressImageForUpload={compressImageForUpload}
-            />
-          ) : null}
         </main>
       </div>
     </div>

@@ -11,7 +11,6 @@ import ServicesSection from "@/components/sections/ServicesSection";
 import WorkPrinciplesSection from "@/components/sections/WorkPrinciplesSection";
 import TestimonialsSection from "@/components/sections/TestimonialsSection";
 import BlogSection from "@/components/sections/BlogSection";
-import ArticlesSection from "@/components/sections/ArticlesSection";
 import ContactSection from "@/components/sections/ContactSection";
 import Footer from "@/components/layout/Footer";
 import FloatingWhatsApp from "@/components/ui/FloatingWhatsApp";
@@ -38,7 +37,6 @@ export default function HomePage() {
         <WorkPrinciplesSection />
         <TestimonialsSection />
         <BlogSection />
-        <ArticlesSection />
         <ContactSection />
       </main>
       <Footer />

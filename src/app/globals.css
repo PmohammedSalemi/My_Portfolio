@@ -4,7 +4,7 @@
 
 /* ==== Single source of truth: the 4-color palette ====
    Page bg #F5F2EE · headings/text #0A1E5A · accent #1E63FF · secondary #5A6070
-   Cards are always white with soft shadows; the site is light-only. */
+   Light values in :root; deep navy values under .dark below. */
 :root {
   --bg: #f5f2ee;
   --accent: #1e63ff;
@@ -27,24 +27,23 @@
 }
 
 .dark {
-  /* Same palette in the legacy dark class so nothing breaks */
-  --bg: #f5f2ee;
-  --accent: #1e63ff;
-  --text: #0a1e5a;
-  --muted: #5a6070;
-  --c-bg-rgb: 245 242 238;
-  --c-accent-rgb: 30 99 255;
-  --c-text-rgb: 10 30 90;
-  --c-muted-rgb: 90 96 112;
+  --bg: #0a1f42;
+  --accent: #4d84ff;
+  --text: #f5f2ee;
+  --muted: #aab4c8;
+  --c-bg-rgb: 7 22 51;
+  --c-accent-rgb: 77 132 255;
+  --c-text-rgb: 245 242 238;
+  --c-muted-rgb: 170 180 200;
   --c-onaccent-rgb: 255 255 255;
-  --bg-page: #f5f2ee;
-  --c-card: #ffffff;
-  --c-panel: #ffffff;
-  --c-panel-strong: #ffffff;
-  --border-subtle: rgba(90, 96, 112, 0.16);
-  --border-hover: rgba(30, 99, 255, 0.55);
-  --shadow-card: 0 10px 30px -18px rgba(10, 30, 90, 0.18);
-  --bg-code-bar: rgba(10, 30, 90, 0.06);
+  --bg-page: #071633;
+  --c-card: #0a1f42;
+  --c-panel: #0a1f42;
+  --c-panel-strong: #0d254e;
+  --border-subtle: rgba(170, 180, 200, 0.16);
+  --border-hover: rgba(77, 132, 255, 0.6);
+  --shadow-card: 0 10px 30px -18px rgba(0, 0, 0, 0.55);
+  --bg-code-bar: rgba(170, 180, 200, 0.08);
   --on-accent: #ffffff;
 }
 
@@ -91,11 +90,23 @@ html[lang="en"] .font-display {
     radial-gradient(circle at 86% 24%, rgba(10, 30, 90, 0.05), transparent 34%);
 }
 
+.dark .bg-artboard-dark {
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(77, 132, 255, 0.1), transparent 36%),
+    radial-gradient(circle at 86% 24%, rgba(77, 132, 255, 0.06), transparent 34%);
+}
+
 .bg-grid-pattern {
   background-size: 48px 48px;
   background-image:
     linear-gradient(to right, rgba(90, 96, 112, 0.1) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(90, 96, 112, 0.1) 1px, transparent 1px);
+}
+
+.dark .bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(170, 180, 200, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(170, 180, 200, 0.08) 1px, transparent 1px);
 }
 
 .glass-panel {
@@ -117,6 +128,10 @@ html[lang="en"] .font-display {
   .glass-panel-strong {
     box-shadow: 0 6px 18px -12px rgba(10, 30, 90, 0.14);
   }
+  .dark .glass-panel,
+  .dark .glass-panel-strong {
+    box-shadow: 0 6px 18px -12px rgba(0, 0, 0, 0.5);
+  }
 }
 
 /* Solid accent heading emphasis — no gradients */
@@ -125,6 +140,10 @@ html[lang="en"] .font-display {
 }
 
 html:not(.dark) .text-gradient-gold {
+  color: var(--accent);
+}
+
+.dark .text-gradient-gold {
   color: var(--accent);
 }
 
@@ -177,6 +196,11 @@ html:not(.dark) .text-gradient-gold {
   background: rgba(90, 96, 112, 0.35);
   border-radius: 999px;
   border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(170, 180, 200, 0.35);
   background-clip: padding-box;
 }
 

@@ -101,8 +101,8 @@ export default function ProjectsSection() {
                 onClick={() => setFilter(f.id)}
                 className={`rounded-xl border px-4 py-2 text-xs font-bold transition-all duration-300 sm:text-sm ${
                   active
-                    ? "border-ink bg-ink text-onaccent shadow-glass"
-                    : "border-soft/25 bg-white text-soft hover:border-accent/50 hover:text-accent"
+                    ? "border-ink bg-ink text-onaccent shadow-glass dark:border-accent dark:bg-accent"
+                    : "border-soft/25 bg-white text-soft hover:border-accent/50 hover:text-accent dark:bg-transparent dark:text-soft"
                 }`}
               >
                 {f.label}
@@ -174,7 +174,7 @@ export default function ProjectsSection() {
                         <span
                           key={tech}
                           dir="ltr"
-                          className="max-w-full break-words rounded-md border border-soft/20 bg-soft px-2 py-0.5 font-mono text-[11px] font-medium text-soft dark:bg-page/70 dark:text-accent"
+                          className="max-w-full break-words rounded-md border border-soft/20 bg-soft px-2 py-0.5 font-mono text-[11px] font-medium text-soft dark:border-white/15 dark:bg-white/10 dark:text-ink"
                         >
                           {tech}
                         </span>

@@ -309,7 +309,7 @@ export default function HeroSection() {
                 <button
                   type="button"
                   onClick={() => handleExternalSocial("github")}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-soft/25 bg-white px-4 py-2.5 text-xs font-semibold text-ink transition-all duration-300 hover:-translate-y-0.5 hover:border-soft sm:w-auto sm:py-2"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-soft/25 bg-white px-4 py-2.5 text-xs font-semibold text-ink transition-all duration-300 hover:-translate-y-0.5 hover:border-soft dark:bg-transparent dark:text-soft sm:w-auto sm:py-2"
                 >
                   <Github className="h-4 w-4 shrink-0" />
                   <span>{t.hero.buttons.visitGithub}</span>

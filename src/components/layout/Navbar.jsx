@@ -49,7 +49,7 @@ export default function Navbar() {
     <header
       className={`no-print fixed inset-x-0 top-0 z-40 w-full transition-all duration-300 ${
         scrolled
-          ? "border-b border-soft/15 bg-white/90 py-2.5 shadow-lg backdrop-blur-xl"
+          ? "border-b border-soft/15 bg-white/90 py-2.5 shadow-lg backdrop-blur-xl dark:bg-page/90"
           : "bg-transparent py-3 sm:py-4"
       }`}
     >
@@ -130,7 +130,7 @@ export default function Navbar() {
             rel="noopener noreferrer"
             aria-label="LinkedIn"
             title="LinkedIn"
-            className="hidden h-9 w-9 items-center justify-center rounded-xl border border-soft/25 bg-white text-[#1E63FF] transition-all duration-300 hover:bg-[#1E63FF] hover:text-white sm:flex"
+            className="hidden h-9 w-9 items-center justify-center rounded-xl border border-soft/25 bg-white text-[#1E63FF] transition-all duration-300 hover:bg-[#1E63FF] hover:text-white dark:bg-transparent dark:text-accent sm:flex"
           >
             <Linkedin className="h-[17px] w-[17px]" />
           </a>

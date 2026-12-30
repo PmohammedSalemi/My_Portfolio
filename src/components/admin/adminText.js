@@ -32,7 +32,6 @@ export const adminText = {
       testimonials: "آراء العملاء",
       ambitions: "طموحاتي",
       workPrinciples: "كيف أشتغل",
-      articles: "مقالات وأدلة",
     },
     overview: {
       title: "مرحباً محمد — تحكم كامل بموقعك",
@@ -214,7 +213,6 @@ export const adminText = {
       testimonials: "Testimonials",
       ambitions: "Ambitions",
       workPrinciples: "How I Work",
-      articles: "Articles & Guides",
     },
     overview: {
       title: "Welcome Mohammed — Full Portfolio Control",

@@ -94,6 +94,13 @@ export default async function RootLayout({ children }) {
 
   return (
     <html lang="ar" dir="rtl" className={`dark ${fontVars}`} suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var t=localStorage.getItem("ms-portfolio-theme");if(t==="light"){document.documentElement.classList.remove("dark");}else{document.documentElement.classList.add("dark");}}catch(e){}`,
+          }}
+        />
+      </head>
       <body className="min-h-screen antialiased selection:bg-accent/30 selection:text-ink">
         <AppProvider initialData={initialData}>{children}</AppProvider>
       </body>
