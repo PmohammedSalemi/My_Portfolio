@@ -255,17 +255,6 @@ export function normalizePortfolioData(raw) {
       }))
     : DEFAULT_WORK_PRINCIPLES;
 
-  const articles = (Array.isArray(raw.articles) ? raw.articles : []).map((art, idx) => ({
-    id: art?.id || `article-${idx + 1}`,
-    title: normalizeBilingual(art?.title),
-    summary: normalizeBilingual(art?.summary),
-    content: normalizeBilingual(art?.content),
-    coverImage: typeof art?.coverImage === "string" ? art.coverImage : "",
-    category: normalizeBilingual(art?.category),
-    publishedAt: typeof art?.publishedAt === "string" ? art.publishedAt : "",
-    status: art?.status === "published" ? "published" : "draft",
-  }));
-
   return {
     ...raw,
     personalInfo,
@@ -276,7 +265,6 @@ export function normalizePortfolioData(raw) {
     certificates,
     projects,
     workPrinciples,
-    articles,
   };
 }
 

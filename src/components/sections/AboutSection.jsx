@@ -1,34 +1,15 @@
 "use client";
 
-import { useState } from "react";
-import {
-  Check,
-  Copy,
-  ExternalLink,
-  GraduationCap,
-  Mail,
-  MapPin,
-  MessageCircle,
-} from "lucide-react";
+import { GraduationCap, Mail, MapPin, MessageCircle } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 import CodeWindow from "@/components/ui/CodeWindow";
 import Reveal from "@/components/ui/Reveal";
 import SectionHeader from "@/components/ui/SectionHeader";
 
 export default function AboutSection() {
-  const { data, lang, t, showToast } = useApp();
+  const { data, lang, t } = useApp();
   const { personalInfo } = data;
-  const [copied, setCopied] = useState(false);
   const s = t.sections.about;
-
-  const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(personalInfo.email);
-    } catch {}
-    setCopied(true);
-    showToast(t.socialTooltips.email, "success");
-    window.setTimeout(() => setCopied(false), 2200);
-  };
 
   return (
     <section id="about" className="relative w-full py-16 sm:py-20 md:py-28">
@@ -46,140 +27,107 @@ export default function AboutSection() {
               </div>
 
               {/* Code-like quick facts summary */}
-              <div
-                dir="ltr"
-                className="mt-6 max-w-full overflow-x-auto rounded-xl border border-soft/20 bg-page/70 p-3.5 text-left font-mono text-[11px] text-soft sm:mt-7 sm:p-4 sm:text-[13px]"
-              >
-                <p className="text-soft">
-                  <span className="text-accent">const</span>{" "}
-                  <span className="text-accent">developer</span> = {"{"}
-                </p>
-                <div className="ml-3 mt-1.5 space-y-1.5 sm:ml-4">
-                  {s.quickFacts.map((fact) => (
-                    <div
-                      key={fact.key}
-                      dir="ltr"
-                      className="flex min-w-0 flex-wrap items-baseline"
-                    >
-                      <span
-                        className="break-words text-accent"
-                        style={{ unicodeBidi: "isolate" }}
+              <div dir="ltr" className="mt-6 flex justify-end sm:mt-7">
+                <div className="w-fit max-w-full overflow-x-auto rounded-xl border border-soft/20 bg-page/70 p-3.5 text-left font-mono text-[11px] text-soft sm:p-4 sm:text-[13px]">
+                  <p className="text-soft">
+                    <span className="text-accent">const</span>{" "}
+                    <span className="text-accent">developer</span> = {"{"}
+                  </p>
+                  <div className="ml-3 mt-1.5 space-y-1.5 sm:ml-4">
+                    {s.quickFacts.map((fact) => (
+                      <div
+                        key={fact.key}
+                        dir="ltr"
+                        className="flex min-w-0 flex-wrap items-baseline"
                       >
-                        {fact.key}
-                      </span>
-                      <span className="mr-1.5 text-soft">:</span>
-                      <span className="text-accent">&quot;</span>
-                      <span
-                        className="break-words text-accent"
-                        style={{ unicodeBidi: "isolate" }}
-                      >
-                        {fact.val}
-                      </span>
-                      <span className="text-accent">&quot;</span>
-                      <span className="text-soft">,</span>
-                    </div>
-                  ))}
+                        <span
+                          className="break-words text-accent"
+                          style={{ unicodeBidi: "isolate" }}
+                        >
+                          {fact.key}
+                        </span>
+                        <span className="mr-1.5 text-soft">:</span>
+                        <span className="text-accent">&quot;</span>
+                        <span
+                          className="break-words text-accent"
+                          style={{ unicodeBidi: "isolate" }}
+                        >
+                          {fact.val}
+                        </span>
+                        <span className="text-accent">&quot;</span>
+                        <span className="text-soft">,</span>
+                      </div>
+                    ))}
+                  </div>
+                  <p className="mt-1.5 text-soft">{"};"}</p>
                 </div>
-                <p className="mt-1.5 text-soft">{"};"}</p>
               </div>
             </CodeWindow>
           </Reveal>
 
           {/* Info Cards */}
-          <Reveal delay={100} className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
-            {/* Location Card + Google Maps Riyadh Button */}
-            <div className="glass-panel flex min-w-0 items-start justify-between gap-3 rounded-2xl p-4 transition hover:border-accent/45 sm:gap-4 sm:p-5">
-              <div className="flex min-w-0 flex-1 items-start gap-3 sm:gap-3.5">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent/15 text-accent dark:bg-accent/15 dark:text-accent sm:h-11 sm:w-11">
-                  <MapPin className="h-5 w-5" />
-                </span>
-                <div className="min-w-0 flex-1">
-                  <p className="text-xs font-medium text-soft dark:text-soft">
-                    {s.infoCards.locationLabel}
-                  </p>
-                  <p className="mt-1 break-words font-display text-sm font-bold text-soft dark:text-ink sm:text-base">
-                    {personalInfo.location[lang]}
-                  </p>
-                  <a
-                    href={personalInfo.googleMapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-2.5 inline-flex w-full flex-wrap items-center justify-center gap-1.5 rounded-lg bg-accent/10 px-3 py-1.5 text-center text-xs font-semibold text-accent transition hover:bg-accent hover:text-ink dark:bg-accent/20 dark:text-accent sm:w-auto sm:justify-start"
-                  >
-                    <span className="break-words">{s.infoCards.openMaps}</span>
-                    <ExternalLink className="h-3.5 w-3.5 shrink-0" />
-                  </a>
-                </div>
+          <Reveal delay={100} className="grid min-w-0 content-start grid-cols-1 gap-3 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
+            {/* Location Card */}
+            <div className="glass-panel flex min-w-0 items-center gap-3 rounded-2xl p-3.5 transition hover:border-accent/45 sm:gap-3.5 sm:px-4 sm:py-3.5">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent/15 text-accent dark:bg-accent/15 dark:text-accent">
+                <MapPin className="h-5 w-5" />
+              </span>
+              <div className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-3 gap-y-0.5">
+                <p className="shrink-0 text-xs font-medium text-soft dark:text-soft">
+                  {s.infoCards.locationLabel}
+                </p>
+                <p className="min-w-0 break-words font-display text-sm font-bold text-soft dark:text-ink sm:text-base">
+                  {personalInfo.location[lang]}
+                </p>
               </div>
             </div>
 
-            {/* Email Card + Copy button */}
-            <div className="glass-panel flex min-w-0 items-start justify-between gap-3 rounded-2xl p-4 transition hover:border-accent/45 sm:gap-4 sm:p-5">
-              <div className="flex min-w-0 flex-1 items-start gap-3 sm:gap-3.5">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent/15 text-accent dark:text-accent sm:h-11 sm:w-11">
-                  <Mail className="h-5 w-5" />
-                </span>
-                <div className="min-w-0 flex-1">
-                  <p className="text-xs font-medium text-soft dark:text-soft">
-                    {s.infoCards.emailLabel}
-                  </p>
-                  <p
-                    dir="ltr"
-                    className="mt-1 break-all font-mono text-xs font-semibold text-soft dark:text-ink sm:break-words sm:text-sm"
-                  >
-                    {personalInfo.email}
-                  </p>
-                  <button
-                    type="button"
-                    onClick={copyEmail}
-                    className="mt-2.5 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-accent/15 px-3 py-1.5 text-xs font-semibold text-accent transition hover:bg-accent hover:text-onaccent dark:text-accent sm:w-auto sm:justify-start"
-                  >
-                    {copied ? <Check className="h-3.5 w-3.5 shrink-0" /> : <Copy className="h-3.5 w-3.5 shrink-0" />}
-                    <span>{copied ? s.infoCards.copied : s.infoCards.copyEmail}</span>
-                  </button>
-                </div>
+            {/* Email Card */}
+            <div className="glass-panel flex min-w-0 items-center gap-3 rounded-2xl p-3.5 transition hover:border-accent/45 sm:gap-3.5 sm:px-4 sm:py-3.5">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent/15 text-accent dark:text-accent">
+                <Mail className="h-5 w-5" />
+              </span>
+              <div className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-3 gap-y-0.5">
+                <p className="shrink-0 text-xs font-medium text-soft dark:text-soft">
+                  {s.infoCards.emailLabel}
+                </p>
+                <p
+                  dir="ltr"
+                  className="min-w-0 break-all font-mono text-xs font-semibold text-soft dark:text-ink sm:break-words sm:text-sm"
+                >
+                  {personalInfo.email}
+                </p>
               </div>
             </div>
 
             {/* WhatsApp Card */}
-            <div className="glass-panel flex min-w-0 items-start justify-between gap-3 rounded-2xl p-4 transition hover:border-[#1E63FF]/50 sm:gap-4 sm:p-5">
-              <div className="flex min-w-0 flex-1 items-start gap-3 sm:gap-3.5">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#1E63FF]/15 text-[#1E63FF] dark:text-[#1E63FF] sm:h-11 sm:w-11">
-                  <MessageCircle className="h-5 w-5" />
-                </span>
-                <div className="min-w-0 flex-1">
-                  <p className="text-xs font-medium text-soft dark:text-soft">
-                    {s.infoCards.whatsappLabel}
-                  </p>
-                  <p
-                    dir="ltr"
-                    className="mt-1 break-words font-mono text-sm font-bold text-soft dark:text-ink"
-                  >
-                    {personalInfo.whatsappDisplay}
-                  </p>
-                  <a
-                    href={`https://wa.me/${personalInfo.whatsappNumber}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-2.5 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#1E63FF]/15 px-3 py-1.5 text-xs font-semibold text-accent transition hover:bg-[#1E63FF] hover:text-ink dark:text-[#1E63FF] sm:w-auto sm:justify-start"
-                  >
-                    <span>{s.infoCards.chatNow}</span>
-                    <ExternalLink className="h-3.5 w-3.5 shrink-0" />
-                  </a>
-                </div>
+            <div className="glass-panel flex min-w-0 items-center gap-3 rounded-2xl p-3.5 transition hover:border-[#1E63FF]/50 sm:gap-3.5 sm:px-4 sm:py-3.5">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#1E63FF]/15 text-[#1E63FF] dark:text-[#1E63FF]">
+                <MessageCircle className="h-5 w-5" />
+              </span>
+              <div className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-3 gap-y-0.5">
+                <p className="shrink-0 text-xs font-medium text-soft dark:text-soft">
+                  {s.infoCards.whatsappLabel}
+                </p>
+                <p
+                  dir="ltr"
+                  className="min-w-0 break-words font-mono text-sm font-bold text-soft dark:text-ink"
+                >
+                  {personalInfo.whatsappDisplay}
+                </p>
               </div>
             </div>
 
             {/* Major Card */}
-            <div className="glass-panel flex min-w-0 items-start gap-3 rounded-2xl p-4 transition hover:border-accent/50 sm:gap-3.5 sm:p-5">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent/15 text-accent dark:text-accent sm:h-11 sm:w-11">
+            <div className="glass-panel flex min-w-0 items-center gap-3 rounded-2xl p-3.5 transition hover:border-accent/50 sm:gap-3.5 sm:px-4 sm:py-3.5">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent/15 text-accent dark:text-accent">
                 <GraduationCap className="h-5 w-5" />
               </span>
-              <div className="min-w-0 flex-1">
-                <p className="text-xs font-medium text-soft dark:text-soft">
+              <div className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-3 gap-y-0.5">
+                <p className="shrink-0 text-xs font-medium text-soft dark:text-soft">
                   {s.infoCards.majorLabel}
                 </p>
-                <p className="mt-1 break-words font-display text-sm font-bold text-soft dark:text-ink sm:text-base">
+                <p className="min-w-0 break-words font-display text-sm font-bold text-soft dark:text-ink sm:text-base">
                   {personalInfo.major[lang]}
                 </p>
               </div>

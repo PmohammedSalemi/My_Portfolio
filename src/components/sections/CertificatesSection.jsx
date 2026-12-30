@@ -116,7 +116,7 @@ export default function CertificatesSection() {
                             <button
                               type="button"
                               onClick={() => setPreviewImg(cert)}
-                              className="pointer-events-auto inline-flex items-center gap-1.5 rounded-xl bg-white/95 px-3.5 py-2 text-xs font-bold text-onaccent shadow-lg"
+                              className="pointer-events-auto inline-flex items-center gap-1.5 rounded-xl bg-page/95 px-3.5 py-2 text-xs font-bold text-ink shadow-lg"
                             >
                               <ZoomIn className="h-4 w-4" />
                               <span>{s.viewImage}</span>
@@ -173,7 +173,7 @@ export default function CertificatesSection() {
                             <span
                               key={`${cert.id}-tag-${i}`}
                               dir="auto"
-                              className="max-w-full break-words rounded-md border border-soft/20 bg-soft px-2 py-0.5 font-mono text-[10px] font-medium text-soft dark:bg-page/70 dark:text-accent"
+                              className="max-w-full break-words rounded-md border border-soft/25 bg-page px-2 py-0.5 font-mono text-[10px] font-medium text-ink dark:border-white/15 dark:bg-white/10 dark:text-ink"
                             >
                               {tag}
                             </span>

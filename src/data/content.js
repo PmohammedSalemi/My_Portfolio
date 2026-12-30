@@ -190,10 +190,6 @@ export const uiText = {
           emailLabel: "البريد الإلكتروني",
           whatsappLabel: "واتساب",
           majorLabel: "التخصص",
-          openMaps: "عرض الرياض على خرائط جوجل",
-          copyEmail: "نسخ البريد الإلكتروني",
-          copied: "تم النسخ ✓",
-          chatNow: "محادثة مباشرة",
         },
         quickFactsTitle: "ملخص سريع",
         quickFacts: [
@@ -406,10 +402,6 @@ export const uiText = {
           emailLabel: "Email Address",
           whatsappLabel: "WhatsApp",
           majorLabel: "Major",
-          openMaps: "Open Riyadh in Google Maps",
-          copyEmail: "Copy Email",
-          copied: "Copied ✓",
-          chatNow: "Chat Directly",
         },
         quickFactsTitle: "Quick Profile",
         quickFacts: [

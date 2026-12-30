@@ -42,7 +42,7 @@ export default function WorkPrinciplesSection() {
                   className="flex h-full flex-col"
                   bodyClassName="flex flex-1 flex-col p-5 sm:p-6"
                 >
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-gold/35 bg-gold/10 font-mono text-sm font-extrabold text-amber-700 dark:text-gold">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-gold/35 bg-gold/10 font-mono text-sm font-extrabold text-amber-700 dark:border-accent/35 dark:bg-accent/15 dark:text-accent">
                     0{idx + 1}
                   </span>
                   <h3 className="mt-4 break-words font-display text-base font-bold text-slate-900 dark:text-white sm:text-lg">

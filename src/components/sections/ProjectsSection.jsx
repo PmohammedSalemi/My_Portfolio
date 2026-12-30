@@ -174,7 +174,7 @@ export default function ProjectsSection() {
                         <span
                           key={tech}
                           dir="ltr"
-                          className="max-w-full break-words rounded-md border border-soft/20 bg-soft px-2 py-0.5 font-mono text-[11px] font-medium text-soft dark:border-white/15 dark:bg-white/10 dark:text-ink"
+                          className="max-w-full break-words rounded-md border border-soft/25 bg-page px-2 py-0.5 font-mono text-[11px] font-medium text-ink dark:border-white/15 dark:bg-white/10 dark:text-ink"
                         >
                           {tech}
                         </span>

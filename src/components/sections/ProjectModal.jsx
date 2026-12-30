@@ -545,14 +545,14 @@ export default function ProjectModal({
                   title: s.modalConstraintTitle,
                   body: constraintText,
                   Icon: AlertTriangle,
-                  accent: "border-soft/20 bg-soft/40 text-accent",
+                  accent: "border-soft/20 bg-page text-accent dark:border-white/15 dark:bg-white/10",
                 },
                 {
                   key: "limitations",
                   title: s.modalLimitationsTitle,
                   body: limitationsText,
                   Icon: ShieldAlert,
-                  accent: "border-soft/20 bg-soft/40 text-ink",
+                  accent: "border-soft/20 bg-page text-ink dark:border-white/15 dark:bg-white/10",
                 },
               ].filter((c) => Boolean(c.body));
 
@@ -579,14 +579,14 @@ export default function ProjectModal({
                   {roleText || dateText ? (
                     <div className="mt-3 flex flex-wrap gap-2.5">
                       {roleText ? (
-                        <div className="inline-flex items-center gap-2 rounded-xl border border-soft/20 bg-soft/40 px-3 py-1.5 text-xs text-ink">
+                        <div className="inline-flex items-center gap-2 rounded-xl border border-soft/25 bg-page px-3 py-1.5 text-xs text-ink dark:border-white/15 dark:bg-white/10">
                           <Briefcase className="h-3.5 w-3.5 shrink-0 text-accent" />
                           <span className="font-semibold text-soft">{s.modalRoleLabel}:</span>
                           <span className="font-bold">{roleText}</span>
                         </div>
                       ) : null}
                       {dateText ? (
-                        <div className="inline-flex items-center gap-2 rounded-xl border border-soft/20 bg-soft/40 px-3 py-1.5 text-xs text-ink">
+                        <div className="inline-flex items-center gap-2 rounded-xl border border-soft/25 bg-page px-3 py-1.5 text-xs text-ink dark:border-white/15 dark:bg-white/10">
                           <Calendar className="h-3.5 w-3.5 shrink-0 text-accent" />
                           <span className="font-semibold text-soft">{s.modalDateLabel}:</span>
                           <span className="font-bold">{dateText}</span>
@@ -611,7 +611,7 @@ export default function ProjectModal({
                         {metricsList.map((m, idx) => (
                           <div
                             key={`proj-metric-${idx}`}
-                            className="rounded-xl border border-soft/15 bg-white p-3 text-center shadow-sm"
+                            className="rounded-xl border border-soft/15 bg-white p-3 text-center shadow-sm dark:border-white/15 dark:bg-white/10"
                           >
                             {m.value ? (
                               <div
@@ -690,7 +690,7 @@ export default function ProjectModal({
                   ) : null}
 
                   {testimonialQuote ? (
-                    <figure className="mt-6 rounded-2xl border border-soft/15 bg-white p-4 shadow-sm">
+                    <figure className="mt-6 rounded-2xl border border-soft/15 bg-white p-4 shadow-sm dark:border-white/15 dark:bg-white/10">
                       <div className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-accent">
                         <Quote className="h-4 w-4 shrink-0" />
                         <span>{s.modalTestimonialTitle}</span>
